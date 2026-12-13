@@ -66,6 +66,21 @@ table {
   border-collapse: collapse;
 }
 
+/* Mode switch (drawing <-> render): a short material cross-fade,
+   like a CAD viewport changing from wireframe to shaded. */
+.mode-switching,
+.mode-switching *,
+.mode-switching *::before,
+.mode-switching *::after {
+  transition:
+    background-color 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    color 0.35s var(--ease),
+    fill 0.35s var(--ease),
+    stroke 0.35s var(--ease),
+    box-shadow 0.35s var(--ease) !important;
+}
+
 /* ---------- Drafting-paper grid ----------
  * Painted on a fixed pseudo-element so it never repaints on scroll
  * (cheaper than background-attachment: fixed, especially on mobile).

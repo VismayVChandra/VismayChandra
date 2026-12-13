@@ -12,18 +12,22 @@ import '../styles/global.css';
 import SheetFrame from '../components/sheet/SheetFrame.astro';
 import SheetNav from '../components/sheet/SheetNav.astro';
 import TitleBlock from '../components/sheet/TitleBlock.astro';
-import { site } from '../lib/data';
+import { site, TOTAL_SHEETS } from '../lib/data';
 
 interface Props {
   title?: string;
   description?: string;
   sheetTitle?: string;
+  sheet?: number;
+  scale?: string;
 }
 
 const {
   title = `${site.name}: ${site.role}`,
   description = `${site.name} is a mechanical engineering student at ${site.education.short} and a developer who designs physical products and ships web and Android apps.`,
   sheetTitle,
+  sheet = 1,
+  scale = '1:1',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -37,6 +41,27 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#0b2545" />
+    <meta name="color-scheme" content="dark light" />
+    <script is:inline>
+      // Set drawing/render mode before first paint (no flash).
+      // Stored choice wins; otherwise follow the system colour scheme.
+      (function () {
+        var d = document.documentElement;
+        var mode = null;
+        try {
+          mode = localStorage.getItem('vvc-mode');
+        } catch (e) {}
+        if (mode !== 'drawing' && mode !== 'render') {
+          mode = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'render' : 'drawing';
+        }
+        d.dataset.mode = mode;
+        d.classList.add('js');
+        if (mode === 'render') {
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', '#e9e6e1');
+        }
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
@@ -48,7 +73,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         <slot />
       </main>
     </div>
-    <TitleBlock title={sheetTitle} />
+    <TitleBlock title={sheetTitle} sheet={sheet} of={TOTAL_SHEETS} scale={scale} />
   </body>
 </html>
 

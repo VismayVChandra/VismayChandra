@@ -2,7 +2,7 @@
 /**
  * Title block, fixed in the bottom-right corner like a real drawing sheet.
  * On phones it collapses into a one-line strip along the bottom edge.
- * Wave 2 adds the drawing/render toggle into the reserved `mode` cell.
+ * The VIEW cell holds the drawing/render mode switch (wireframe ↔ shaded).
  */
 import { site } from '../../lib/data';
 import { getRev } from '../../lib/rev';
@@ -39,13 +39,87 @@ const rev = getRev();
       <dt>Rev</dt>
       <dd>{rev}</dd>
     </div>
-    <div class="cell cell--mode" aria-hidden="true">
-      <!-- Wave 2: drawing / render mode switch lives here -->
-      <dt>View</dt>
-      <dd>Wireframe</dd>
+    <div class="cell cell--mode">
+      <dt id="tb-view-label">View</dt>
+      <dd>
+        <span class="mode-static">Wireframe</span>
+        <button
+          class="mode-toggle"
+          type="button"
+          role="switch"
+          aria-checked="false"
+          aria-labelledby="tb-view-label tb-view-value"
+          data-mode-toggle
+        >
+          <span class="track" aria-hidden="true"><span class="knob"></span></span>
+          <span id="tb-view-value" class="mode-value">Shaded</span>
+        </button>
+      </dd>
     </div>
   </dl>
 </footer>
+
+<script>
+  const KEY = 'vvc-mode';
+  const THEME = { drawing: '#0b2545', render: '#e9e6e1' } as const;
+  type Mode = keyof typeof THEME;
+
+  const root = document.documentElement;
+  const toggles = document.querySelectorAll<HTMLButtonElement>('[data-mode-toggle]');
+  const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const systemLight = window.matchMedia('(prefers-color-scheme: light)');
+
+  const current = (): Mode => (root.dataset.mode === 'render' ? 'render' : 'drawing');
+
+  function reflect(mode: Mode) {
+    toggles.forEach((btn) => btn.setAttribute('aria-checked', String(mode === 'render')));
+    themeMeta?.setAttribute('content', THEME[mode]);
+  }
+
+  let fadeTimer: number | undefined;
+
+  function apply(mode: Mode, animate: boolean) {
+    // Brief colour cross-fade (CSS transitions only, so the switch itself is
+    // synchronous and can never get stuck). Skipped under reduced motion.
+    if (animate && !reduceMotion.matches) {
+      root.classList.add('mode-switching');
+      window.clearTimeout(fadeTimer);
+      fadeTimer = window.setTimeout(() => root.classList.remove('mode-switching'), 400);
+    }
+    root.dataset.mode = mode;
+    reflect(mode);
+    document.dispatchEvent(new CustomEvent('vvc:mode', { detail: { mode } }));
+  }
+
+  function stored(): Mode | null {
+    try {
+      const v = localStorage.getItem(KEY);
+      return v === 'drawing' || v === 'render' ? v : null;
+    } catch {
+      return null;
+    }
+  }
+
+  reflect(current());
+
+  toggles.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const next: Mode = current() === 'render' ? 'drawing' : 'render';
+      try {
+        localStorage.setItem(KEY, next);
+      } catch {
+        /* private mode / storage disabled: still switch for this page */
+      }
+      apply(next, true);
+    }),
+  );
+
+  // Until the visitor picks a mode, follow live changes to the system scheme.
+  systemLight.addEventListener('change', (e) => {
+    if (!stored()) apply(e.matches ? 'render' : 'drawing', true);
+  });
+</script>
 
 <style>
   .title-block {
@@ -111,8 +185,68 @@ const rev = getRev();
     text-transform: none;
   }
 
-  .cell--mode dd {
+  /* Without JS the switch cannot work, so show the static value instead */
+  .mode-toggle,
+  :global(.js) .mode-static {
+    display: none;
+  }
+
+  :global(.js) .mode-toggle {
+    display: inline-flex;
+  }
+
+  .mode-static {
     color: var(--ink-muted);
+  }
+
+  .cell--mode dd {
+    overflow: visible;
+  }
+
+  .mode-toggle {
+    align-items: center;
+    gap: 0.6ch;
+    min-height: 24px;
+    margin: -4px 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .mode-toggle:hover {
+    color: var(--accent);
+  }
+
+  .track {
+    position: relative;
+    flex: none;
+    width: 24px;
+    height: 12px;
+    border: var(--stroke-thin) solid currentColor;
+    border-radius: 6px;
+  }
+
+  .knob {
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    width: 8px;
+    height: 8px;
+    border: var(--stroke-thin) solid currentColor;
+    border-radius: 50%;
+    transition: translate 0.2s var(--ease), background-color 0.2s var(--ease);
+  }
+
+  [aria-checked='true'] .knob {
+    translate: 12px 0;
+    background: currentColor;
   }
 
   /* ---- Phone: compact strip along the bottom edge ---- */
@@ -145,11 +279,21 @@ const rev = getRev();
       border-right: 0;
     }
 
-    /* keep the essentials: initials-length name, sheet and rev */
+    /* keep the essentials: name, sheet, rev and the mode switch */
     .cell--title,
-    .cell--scale,
-    .cell--mode {
+    .cell--scale {
       display: none;
+    }
+
+    .cell--mode dt {
+      display: none;
+    }
+
+    .mode-toggle {
+      min-height: 30px;
+      margin: 0;
+      padding: 0 2px;
+      font-size: 10px;
     }
 
     .cell--drawn {
