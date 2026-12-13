@@ -2,13 +2,15 @@
 /**
  * Bill of Materials: the accessible, no-3D way to browse every project.
  * Rows carry data-slug / data-part so Wave 3 can sync hover with the 3D parts.
+ * The whole row opens the project's detail sheet (stretched link on the name);
+ * the external LINK cell sits above it and stays independently clickable.
  * On phones each row reflows into a card (explicit ARIA roles keep table semantics).
  */
 import Balloon from '../drawing/Balloon.astro';
 import SectionLabel from '../drawing/SectionLabel.astro';
 import StatusStamp from '../StatusStamp.astro';
 import Val from '../Val.astro';
-import { isTodo, primaryLink, projects } from '../../lib/data';
+import { isTodo, primaryLink, projectHref, projects, sheetOf } from '../../lib/data';
 ---
 
 <section id="projects" class="bom-section" aria-labelledby="projects-title">
@@ -45,7 +47,10 @@ import { isTodo, primaryLink, projects } from '../../lib/data';
                   {p.partNo}
                 </td>
                 <th role="rowheader" scope="row" class="c-name">
-                  {p.name}
+                  <a class="row-link" href={projectHref(p)}>
+                    {p.name}
+                    <span class="visually-hidden">: detail sheet {sheetOf(p)}</span>
+                  </a>
                 </th>
                 <td role="cell" class="c-desc" data-label="Description">
                   <Val value={p.tagline} />
@@ -137,13 +142,46 @@ import { isTodo, primaryLink, projects } from '../../lib/data';
   }
 
   tbody tr {
+    position: relative;
+    cursor: pointer;
     transition: background-color 0.15s var(--ease);
+  }
+
+  .row-link {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  /* stretch the name link over the whole row */
+  .row-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .row-link:focus-visible {
+    outline: none;
+  }
+
+  tbody tr:has(.row-link:focus-visible) {
+    outline: var(--stroke-med) dashed var(--accent);
+    outline-offset: -3px;
+  }
+
+  tbody tr:hover .row-link {
+    color: var(--accent);
+    text-decoration: underline dashed;
+  }
+
+  .c-link a {
+    position: relative;
+    z-index: 1;
   }
 
   /* .is-active is set by the 3D view in Wave 3 for two-way hover sync */
   tbody tr:hover,
   tbody tr.is-active {
-    background: rgb(91 192 235 / 0.08);
+    background: var(--row-hover);
   }
 
   tbody tr:hover :global(.balloon),
