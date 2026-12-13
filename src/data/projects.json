@@ -79,20 +79,27 @@
     "partNo": "IS-003",
     "name": "innselfpro",
     "tagline": "Book trusted local technicians and home services.",
-    "description": "A home-services marketplace app connecting customers with technicians, with in-app payments and push notifications.",
+    "description": "A home-services marketplace app connecting customers with technicians through a quotation and bidding workflow, with in-app payments and push notifications. I founded it and built it as the product developer; it is live on Google Play.",
     "type": [
       "Mobile app (Android)"
     ],
     "stack": [
-      "TODO: stack",
+      "Flutter",
+      "Supabase",
       "Payments integration",
       "Push notifications"
     ],
     "highlights": [
+      "Quotation and bidding workflow between customers and service professionals",
+      "Authentication, job management and database integration",
+      "Real-time features",
       "Payments flow",
-      "Push notifications"
+      "Push notifications",
+      "Shipped to Google Play",
+      "Reached the final stage of FKCCI Inno Manthan",
+      "Developed as the MARVEL R&D Lab Level 3 project"
     ],
-    "status": "TODO",
+    "status": "Live on Google Play",
     "links": {
       "live": "",
       "playStore": "TODO",

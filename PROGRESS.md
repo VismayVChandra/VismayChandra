@@ -164,16 +164,15 @@ You'll see a harmless "WASI is an experimental feature" warning.
 
 ## Needed from Vismay
 
-**Open question:** your resume describes **InnSelf** (Flutter + Supabase, live on Google
-Play, quotation/bidding workflow, FKCCI Inno Manthan finalist, MARVEL Level 3 project),
-but PROJECTS.md says InnSelf is archived and superseded by **innselfpro**. Is innselfpro
-the same app (so those facts and the Flutter/Supabase stack apply to it)?
+Settled: innselfpro is the same app as the resume's InnSelf, so its page carries the
+Flutter + Supabase stack, the bidding workflow, "Live on Google Play", FKCCI Inno Manthan
+and the MARVEL Level 3 project.
 
 Remaining TODOs in the data (fields still marked `TODO` or empty):
 
 - **jokercad**: rest of stack, status, live URL, GitHub, media
 - **Hexagon**: live URL, Play Store URL, GitHub, media
-- **innselfpro**: stack, status, Play Store URL, GitHub, media
+- **innselfpro**: Play Store URL (it is live, but the link is not known yet), GitHub, media
 - **MahaCode**: stack, GitHub, media
 - **Damaru**: frontend stack, status, live URL, GitHub, media
 - **Busgo**: stack, status, links, GitHub, media
