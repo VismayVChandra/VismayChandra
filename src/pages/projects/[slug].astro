@@ -34,9 +34,13 @@ const { prev, next } = neighbours(p);
 const links = projectLinks(p);
 const launch = links[0];
 const stack = p.stack.filter((s) => s.trim() !== '');
-// problem / built are optional; fall back to the description when absent
-const problem = p.problem?.trim() ? p.problem : p.description;
-const built = p.built?.trim() ? p.built : p.description;
+// Notes: Problem / What I built when given, otherwise a single Overview from the description.
+const notes: { title: string; text: string }[] = [];
+if (p.problem?.trim()) notes.push({ title: 'Problem', text: p.problem });
+if (p.built?.trim()) notes.push({ title: 'What I built', text: p.built });
+if (notes.length === 0) notes.push({ title: 'Overview', text: p.description });
+else if (p.description?.trim()) notes.push({ title: 'Summary', text: p.description });
+const highlights = (p.highlights ?? []).filter((h) => h.trim() !== '');
 const itemNo = projects.indexOf(p) + 1;
 
 const metaDescription = isTodo(p.tagline)
@@ -91,30 +95,50 @@ const metaDescription = isTodo(p.tagline)
 
     <div class="body-grid">
       <div class="notes">
-        <section aria-labelledby="problem-title">
-          <h2 id="problem-title" class="note-head">
-            <Balloon n={1} size={26} />
-            <span>Problem</span>
-          </h2>
-          <p><Val value={problem} /></p>
-        </section>
-        <section aria-labelledby="built-title">
-          <h2 id="built-title" class="note-head">
-            <Balloon n={2} size={26} />
-            <span>What I built</span>
-          </h2>
-          <p><Val value={built} /></p>
-        </section>
         {
-          p.description && p.description !== problem && p.description !== built && (
-            <section aria-labelledby="outcome-title">
-              <h2 id="outcome-title" class="note-head">
-                <Balloon n={3} size={26} />
-                <span>Summary</span>
+          notes.map((n, i) => (
+            <section aria-labelledby={`note-${i}`}>
+              <h2 id={`note-${i}`} class="note-head">
+                <Balloon n={i + 1} size={26} />
+                <span>{n.title}</span>
               </h2>
               <p>
-                <Val value={p.description} />
+                <Val value={n.text} />
               </p>
+            </section>
+          ))
+        }
+
+        {
+          highlights.length > 0 && (
+            <section aria-labelledby="qc-title" class="qc">
+              <h2 id="qc-title" class="note-head">
+                <Balloon n={notes.length + 1} size={26} />
+                <span>Inspection report</span>
+              </h2>
+              <table class="qc-table">
+                <caption class="visually-hidden">Engineering highlights for {p.name}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">No.</th>
+                    <th scope="col">Characteristic</th>
+                    <th scope="col">Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {highlights.map((h, i) => (
+                    <tr>
+                      <td class="qc-no">QC-{String(i + 1).padStart(2, '0')}</td>
+                      <td>
+                        <Val value={h} />
+                      </td>
+                      <td class="qc-ok">
+                        <span aria-hidden="true">✓ </span>OK
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </section>
           )
         }
@@ -337,6 +361,58 @@ const metaDescription = isTodo(p.tagline)
     max-width: 62ch;
     font-size: var(--fs-md);
     color: var(--ink-muted);
+  }
+
+  .qc-table {
+    width: 100%;
+    border: var(--stroke-med) solid var(--line);
+    background: var(--bg-raised);
+    box-shadow: var(--shadow);
+    font-size: 0.9375rem;
+  }
+
+  .qc-table th,
+  .qc-table td {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: var(--stroke-thin) solid var(--line-faint);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .qc-table td + td,
+  .qc-table th + th {
+    border-left: var(--stroke-thin) solid var(--line-faint);
+  }
+
+  .qc-table thead th {
+    border-bottom: var(--stroke-med) solid var(--line);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .qc-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .qc-no,
+  .qc-ok {
+    width: 1%;
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+  }
+
+  .qc-no {
+    color: var(--ink-muted);
+  }
+
+  .qc-ok {
+    color: var(--accent);
+    font-weight: 600;
   }
 
   .side {

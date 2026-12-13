@@ -27,6 +27,13 @@ const tone = isTodo(status) ? 'todo' : s === 'live' || s === 'ongoing' ? 'live' 
     white-space: nowrap;
   }
 
+  /* long placeholder statuses must wrap instead of overflowing on phones */
+  [data-tone='todo'] {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
   [data-tone='live'] {
     color: var(--accent);
   }

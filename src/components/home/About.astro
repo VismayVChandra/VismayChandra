@@ -10,8 +10,9 @@ import Val from '../Val.astro';
 import { site } from '../../lib/data';
 
 const notes = [
-  `${site.education.degree}, ${site.education.institution}. ${site.education.year}.`,
-  `${site.currentRole.title}, ${site.currentRole.org} (${site.currentRole.note}).`,
+  `${site.education.degree}, ${site.education.institution}. ${site.education.year}, graduating ${site.education.graduation}.`,
+  `${site.recentRole.title}, ${site.recentRole.org} (${site.recentRole.note}), ${site.recentRole.dates}.`,
+  ...site.achievements,
   `Based in ${site.location}.`,
 ];
 ---

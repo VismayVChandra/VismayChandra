@@ -29,11 +29,16 @@ export interface Project {
   built?: string;
   type: string[];
   stack: string[];
+  /** Engineering highlights: shown as the detail sheet's inspection (QC) table. */
+  highlights?: string[];
   status: string;
   links: { live?: string; playStore?: string; github?: string };
   part: PartKind;
   media: Media;
+  /** Featured projects become parts of the hero assembly. */
   featured: boolean;
+  /** Hidden projects are kept in the data but not shown anywhere. */
+  hidden?: boolean;
   order: number;
 }
 
@@ -45,8 +50,11 @@ export interface HardwareItem {
   description: string;
   type: string[];
   tools: string[];
+  highlights?: string[];
   status: string;
   role: string;
+  team?: string[];
+  mentor?: string;
   links: { live?: string; github?: string; writeup?: string };
   part: PartKind;
   media: Media;
@@ -74,6 +82,7 @@ function toPart(value: unknown): PartKind {
 const byOrder = (a: { order: number }, b: { order: number }) => a.order - b.order;
 
 export const projects: Project[] = (projectsRaw as unknown as Project[])
+  .filter((p) => !p.hidden)
   .map((p) => ({ ...p, part: toPart(p.part), media: p.media ?? {} }))
   .sort(byOrder);
 
@@ -82,6 +91,14 @@ export const hardware: HardwareItem[] = (hardwareRaw as unknown as HardwareItem[
   .sort(byOrder);
 
 export const site: Site = siteRaw;
+
+/** BOM item number (1-based, in order). */
+export function itemNo(p: Project): number {
+  return projects.indexOf(p) + 1;
+}
+
+/** Parts of the hero assembly: featured projects, in BOM order. */
+export const heroProjects: Project[] = projects.filter((p) => p.featured);
 
 /** Best single outbound link for a project (used by the BOM LINK column). */
 export function primaryLink(p: Project): { href: string; label: string } | null {

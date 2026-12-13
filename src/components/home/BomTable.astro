@@ -16,7 +16,7 @@ import { isTodo, primaryLink, projectHref, projects, sheetOf } from '../../lib/d
 <section id="projects" class="bom-section" aria-labelledby="projects-title">
   <SectionLabel letter="A" title="Projects" id="projects-title" note={`${projects.length} parts · software`} />
   <p class="intro">
-    Bill of materials. Every part in the assembly above is something I have built and shipped.
+    Bill of materials: everything I have built in software. The featured parts make up the assembly above.
   </p>
 
   <div class="bom-wrap drawing-frame">
@@ -306,6 +306,10 @@ import { isTodo, primaryLink, projectHref, projects, sheetOf } from '../../lib/d
     .c-part {
       grid-area: part;
       color: var(--ink-muted);
+    }
+
+    .c-status {
+      white-space: normal;
     }
 
     .c-desc { grid-area: desc; }

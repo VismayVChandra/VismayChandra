@@ -35,6 +35,15 @@ import { hardware } from '../../lib/data';
             <p class="desc">
               <Val value={h.description} />
             </p>
+            {h.highlights && h.highlights.length > 0 && (
+              <ul class="hl" role="list">
+                {h.highlights.map((x) => (
+                  <li>
+                    <Val value={x} />
+                  </li>
+                ))}
+              </ul>
+            )}
             <dl class="spec">
               <div>
                 <dt>Role</dt>
@@ -42,6 +51,18 @@ import { hardware } from '../../lib/data';
                   <Val value={h.role} />
                 </dd>
               </div>
+              {h.team && h.team.length > 0 && (
+                <div>
+                  <dt>Team</dt>
+                  <dd>{h.team.join(', ')}</dd>
+                </div>
+              )}
+              {h.mentor && (
+                <div>
+                  <dt>Mentor</dt>
+                  <dd>{h.mentor}</dd>
+                </div>
+              )}
               <div>
                 <dt>Tools</dt>
                 <dd>
@@ -124,6 +145,31 @@ import { hardware } from '../../lib/data';
 
   .desc {
     color: var(--ink-muted);
+  }
+
+  .hl {
+    display: grid;
+    gap: var(--space-1);
+    padding: 0;
+    list-style: none;
+    font-size: 0.9375rem;
+  }
+
+  .hl li {
+    position: relative;
+    padding-left: 1.4em;
+  }
+
+  /* small balloon-style tick */
+  .hl li::before {
+    content: '';
+    position: absolute;
+    left: 0.2em;
+    top: 0.55em;
+    width: 0.5em;
+    height: 0.5em;
+    border: var(--stroke-thin) solid var(--accent);
+    border-radius: 50%;
   }
 
   .spec {
