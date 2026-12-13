@@ -465,7 +465,6 @@
     },
     "part": "gear",
     "featured": false,
-    "hidden": true,
     "order": 11
   },
   {
@@ -475,7 +474,8 @@
       "gallery": [
         "/projects/pauseresume/2.webp",
         "/projects/pauseresume/3.webp"
-      ]
+      ],
+      "caption": "Screenshots from the latest build: the student layout and placement checklist shown here are not on the live site yet."
     },
     "slug": "pauseresume",
     "partNo": "PR-012",
@@ -511,7 +511,6 @@
     },
     "part": "gear",
     "featured": false,
-    "order": 12,
-    "hidden": true
+    "order": 12
   }
 ]

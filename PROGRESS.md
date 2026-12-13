@@ -275,7 +275,8 @@ live URLs, and 31 screenshots. Screenshots are optimised to WebP by
 and shown on each detail sheet as View A (cover), View B, View C; phone apps side by side.
 Held back on purpose: Swell's landing shot (its "200k+ decks weekly" is in-app marketing copy,
 not a real figure). MahaCode's shots carry an "illustration" caption (scripted sample run).
-PauseResume added with `"hidden": true` (PROJECTS.md had it archived) pending a decision.
+WhyQ and PauseResume are now shown (Vismay's call, 2026-12-13): 12 projects, 13 sheets.
+PauseResume's screenshots carry a caption: the student mode they show is not deployed yet.
 
 Remaining TODOs:
 
@@ -289,7 +290,6 @@ Remaining TODOs:
 - **Translead**: which CAD software; anything publicly shareable (default: keep as is)
 - **Hydraulic cylinder**: solo or team, your role, CAD software
 - **CanSat**: your role, what you did, tools
-- **Decide**: show WhyQ (now a live demo) and PauseResume, or keep them hidden?
 - Confirm part shapes are as you want (from PROJECTS.md) and which 6 are featured.
 - Media goes in `public/projects/<slug>/` (e.g. `poster.webp`, `demo.mp4`), then set
   `media.poster` / `media.video`. Keep demo videos short (≤10 s), muted, ~720p, < 2 MB.
