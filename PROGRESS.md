@@ -53,7 +53,7 @@
 ## Wave 3: what was built
 
 - **Part library** (`src/hero/parts3d.ts`): all ten kinds built procedurally
-  (extrude: hexnut, gear, plate, washer-less shapes, bracket; lathe: drum, shaft, pulley,
+  (extrude: hexnut, gear, plate, bracket; lathe: drum, shaft, pulley,
   washer, bearing rings; tube: spring; icosahedron balls). Shared dimensions live in
   `src/hero/partSpecs.ts`, so the 3D scene and the SVG fallback always match.
 - **Scene** (`src/hero/scene.ts`): orthographic camera at a 28° dimetric angle;
