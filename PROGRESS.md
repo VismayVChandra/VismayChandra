@@ -4,7 +4,7 @@
 |---|---|---|
 | 1 | Foundation and drawing sheet | ✅ Done (2026-12-13) |
 | 2 | Project detail sheets + mode toggle | ✅ Done (2026-12-13) |
-| 3 | Exploded assembly hero (3D) | ⏳ Not started |
+| 3 | Exploded assembly hero (3D) | ✅ Done (2026-12-13) |
 | 4 | Signature interactions and polish | ⏳ Not started |
 | 5 | SEO, performance and deploy | ⏳ Not started |
 
@@ -50,6 +50,42 @@
   before first paint (no flash) and sets `theme-color`. Every change fires a
   `vvc:mode` DOM event for the Wave 3 scene to listen to.
 
+## Wave 3: what was built
+
+- **Part library** (`src/hero/parts3d.ts`): all ten kinds built procedurally
+  (extrude: hexnut, gear, plate, washer-less shapes, bracket; lathe: drum, shaft, pulley,
+  washer, bearing rings; tube: spring; icosahedron balls). Shared dimensions live in
+  `src/hero/partSpecs.ts`, so the 3D scene and the SVG fallback always match.
+- **Scene** (`src/hero/scene.ts`): orthographic camera at a 28° dimetric angle;
+  fat edge lines (crisp ~1.25 px at any DPR); invisible depth occluders give real
+  hidden-line removal; an inverted-hull pass draws silhouettes of curved surfaces.
+  Render mode swaps occluders for shaded metal materials.
+- **Explode**: hero pinned with ScrollTrigger (`center center` → +120% of viewport,
+  scrub 0.6, reversible). 0–0.1 assembled, 0.1–0.7 parts slide apart outer-first and
+  turn ±15°, 0.4–0.85 dashed centre line + balloons + leaders fade in; the camera
+  frustum eases out to fit. Slow idle spin (slows almost to a stop while hovering).
+- **Interaction**: raycast hover → accent edges + callout card (part no., name,
+  tagline, stack); click (canvas or balloon) → camera zoom → navigate to the sheet;
+  modifier-click on a balloon opens normally. Balloons are real links (keyboard
+  reachable). Two-way hover sync with the BOM via `src/hero/sync.ts`.
+- **Fallback** (`HeroFallback.astro`): build-time SVG side-elevation exploded view
+  with hidden lines, centre line, balloons and part numbers, linked to sheets, with
+  a CSS stagger. It is the default content; the WebGL canvas fades in over it.
+- **Loading** (`src/hero/capability.ts`): WebGL only with a fine pointer, width ≥ 900 px,
+  no reduced motion, no Save-Data, ≥ 4 cores / ≥ 4 GB where reported, a working
+  context and no software rasteriser. Then the chunk loads after `load` on idle.
+  DPR capped at 2; render loop paused off-screen / tab hidden; full dispose on
+  `pagehide` or when the media query stops matching (falls back to SVG live).
+
+### Wave 3 performance (measured)
+
+- 1440×900, DPR 1.25, scroll-scrubbing the explode: **143 fps average, p95 frame
+  7.4 ms, worst 14 ms** (well under the 16.7 ms budget for 60 fps).
+  Measured on this machine (16 cores, high-refresh display), **not** on a real
+  mid-range laptop; 7 ms frames leave ~2× headroom.
+- Phone (375 px): no WebGL, no three.js download; SVG only.
+- Bundle: page script 2 KB gzip; lazy hero chunk (three.js + GSAP) **198 KB gzip**.
+
 ## Decisions
 
 1. **Section order and letters follow the page**: A–A Projects, B–B Hardware & Design,
@@ -76,8 +112,23 @@
     In testing the API could freeze mid-swap in a background tab; the CSS route can
     never block the switch. Skipped under reduced motion.
 12. **Hardware items stay on the home page**: the brief only routes `/projects/<slug>`.
-13. **Client JS** is inlined by Astro (about 3 KB per page: mode switch + media); no
-    external JS files are shipped yet.
+13. **Client JS**: about 3 KB per page inline; the home page adds a 2 KB hero loader.
+14. **Hero = featured projects only** (6 of 10). With all 10 the exploded stack gets too
+    tall to read. Balloons keep their BOM item numbers. Toggle with `featured` in the JSON.
+15. **Camera at 28°** instead of true isometric 35.26°: at isometric the Damaru's top
+    head hid its waist completely. Damaru waist widened to 0.5 × head radius.
+16. **Data from PROJECTS.md + resume** (2026-12-13): nothing invented. "Planned"
+    subdomains are stored as `TODO: planned https://…` and are not shown as links
+    until they're live. WhyQ is in the data with `"hidden": true`.
+17. **Engineering highlights** render as an "Inspection report" (QC-01…) table on each
+    detail sheet, as PROJECTS.md asks. Notes show "Overview" from `description` unless
+    `problem` / `built` are given.
+18. **Hardware**: MOTION-X, Translead internship, hydraulic cylinder and CanSat
+    (the last two from the resume). Part numbers TM-H02, HC-H03 and CS-H04 are mine.
+    The robotic-arm repair and Robo Rush results went into About → Notes, not cards.
+19. **Translead is shown as "Recent" (May–Jul 2026)**, not "Now".
+20. **Phone number from the resume is deliberately not on the site.** Email and
+    LinkedIn are.
 
 ## Contrast (WCAG AA, checked)
 
@@ -101,18 +152,43 @@ You'll see a harmless "WASI is an experimental feature" warning.
 
 - `npm audit` reports 4 moderate advisories in `svgo` (a build-time dependency of
   Astro). Nothing from it ships to visitors; revisit when Astro updates it.
-- Hero viewport is intentionally empty until Wave 3 (3D balloons come with it).
+- Hero chunk is 198 KB gzip. It never blocks first paint, but check desktop Lighthouse
+  TBT in Wave 5; if needed, trim three.js imports or delay the load until the hero is
+  interacted with or scrolled.
+- Reduced-motion and low-power paths were verified by logic and on a phone-sized
+  viewport, not with an emulated `prefers-reduced-motion` (the test browser can't toggle it).
+- After a camera "fly" the page navigates; on back/forward-cache restore the camera resets.
 - Video playback was tested with a clip recorded in the browser; no real project
   video exists yet.
 - SEO meta is minimal (title, description, canonical); full SEO is Wave 5.
 
 ## Needed from Vismay
 
-- Real copy for every `TODO` in the three JSON files (taglines, descriptions,
-  problem/built notes, stacks, statuses, links, bio, availability).
-- Email address, LinkedIn, GitHub and Play Store developer URLs.
-- `public/resume.pdf` and a portrait photo.
-- Project media in `public/projects/<slug>/` (e.g. `poster.webp`, `demo.mp4`), then set
-  `media.poster` / `media.video`. Keep demo videos short (≤10 s), muted, ~720p, under ~2 MB.
-- Confirm part shapes: Hexagon → hexnut, Damaru → drum, Vastra → gear, Ata → bearing
-  (the last two were my guesses).
+**Open question:** your resume describes **InnSelf** (Flutter + Supabase, live on Google
+Play, quotation/bidding workflow, FKCCI Inno Manthan finalist, MARVEL Level 3 project),
+but PROJECTS.md says InnSelf is archived and superseded by **innselfpro**. Is innselfpro
+the same app (so those facts and the Flutter/Supabase stack apply to it)?
+
+Remaining TODOs in the data (fields still marked `TODO` or empty):
+
+- **jokercad**: rest of stack, status, live URL, GitHub, media
+- **Hexagon**: live URL, Play Store URL, GitHub, media
+- **innselfpro**: stack, status, Play Store URL, GitHub, media
+- **MahaCode**: stack, GitHub, media
+- **Damaru**: frontend stack, status, live URL, GitHub, media
+- **Busgo**: stack, status, links, GitHub, media
+- **sugam**: stack, demo URL, GitHub, media
+- **vastr**: rest of stack, status, live URL, GitHub, media
+- **Swell (omicron)**: live demo URL, GitHub, media
+- **AATAA**: live URL, one line on what the game is, media
+- **WhyQ** (hidden): part no., description, stack
+- **MOTION-X**: GitHub, photos / CAD renders
+- **Translead**: media (only what you may share)
+- **Hydraulic cylinder**: your role (solo or team?), media
+- **CanSat**: your role and contribution, tools, media
+- **site**: availability line, GitHub URL, Play Store developer URL,
+  `public/resume.pdf`, `public/me.webp` (photo)
+- **Bio**: currently adapted from the resume summary; rewrite in your own voice if you like.
+- Confirm part shapes are as you want (from PROJECTS.md) and which 6 are featured.
+- Media goes in `public/projects/<slug>/` (e.g. `poster.webp`, `demo.mp4`), then set
+  `media.poster` / `media.video`. Keep demo videos short (≤10 s), muted, ~720p, < 2 MB.
