@@ -6,7 +6,7 @@
 | 2 | Project detail sheets + mode toggle | ✅ Done (2026-12-13) |
 | 3 | Exploded assembly hero (3D) | ✅ Done (2026-12-13) |
 | 4 | Signature interactions and polish | ✅ Done (2026-12-13) |
-| 5 | SEO, performance and deploy | ⏳ Not started |
+| 5 | SEO, performance and deploy | ✅ Done (2026-12-13), not deployed yet (see DEPLOY.md) |
 
 ---
 
@@ -119,6 +119,44 @@
   balloons are `visibility: hidden`, so they are not tab stops.
 - Intro frame times at 1280×800: p50 6.9 ms, p95 7.2 ms, worst 8.3 ms (this machine).
 
+## Wave 5: what was built
+
+- **SEO** (`SheetLayout.astro`): canonical (clean URL), author, Open Graph (type, title,
+  description, url, image 1200×630 + alt, locale) and Twitter `summary_large_image` on every
+  page; `noindex` and no canonical on the 404. Exactly one `h1` per page (checked).
+- **JSON-LD** (`src/lib/schema.ts`): home has `Person` (name, alternateName "Vismay Chandra" /
+  "Vismay V Chandra", jobTitle, alumniOf UVCE, address, email, sameAs) + `WebSite`; each project
+  sheet has `SoftwareApplication` + `BreadcrumbList`. Only real values are emitted: `sameAs`
+  is just LinkedIn until the GitHub / Play Store URLs stop being TODO.
+- **OG images** (`src/lib/og.ts`, `src/pages/og/[slug].png.ts`): built at build time as PNGs:
+  `/og/home.png` (exploded assembly on its side + a big title block with your name) and one per
+  project (the part's side elevation + a DETAIL title block: name, tagline, stack, sheet,
+  status). Text is outlined with opentype.js from the Plex WOFF files and rasterised with
+  resvg's WebAssembly build: no native binaries, no system fonts, same output on Cloudflare.
+- **sitemap.xml / robots.txt** generated from the data (home + all project sheets).
+- **Clean URLs**: `build.format: 'file'` + `trailingSlash: 'never'`, so pages are
+  `/projects/<slug>` with no redirect on Cloudflare Pages, matching canonicals and the sitemap.
+- **Perf fix**: the Wave 4 reveal script measured every section during load (forced layout);
+  it now uses the IntersectionObserver's first callback. The plotter measures after the first
+  paint; the cursor reads its CSS variable lazily. Home mobile TBT went 550 ms → 0–200 ms.
+- **Deploy**: `public/_headers` (1-year immutable cache for `/_astro/*`, security headers),
+  `.node-version` (24), `engines` in package.json, and `DEPLOY.md` (GitHub → Cloudflare Pages
+  → domain → project subdomains → Search Console).
+
+### Lighthouse (production build, served locally with brotli and clean URLs like Cloudflare)
+
+| Page | Mode | Perf | A11y | Best practices | SEO | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|---|
+| Home | Mobile | 100 | 100 | 100 | 100 | 1.1 s | 0 ms | 0.015 |
+| Home | Desktop | 100 | 100 | 100 | 100 | 0.7 s | 20 ms | 0.001 |
+| innselfpro | Mobile | 100 | 100 | 100 | 100 | 0.9 s | 90 ms | 0.001 |
+| innselfpro | Desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 ms | 0 |
+
+Home mobile varied 97–100 across runs (before the fix: 86). Lighthouse 13, Chrome headless,
+on this machine; real-network numbers will differ. Headless Chrome uses a software WebGL
+renderer, so the capability gate keeps the 3D hero off in these runs: the scores cover the
+page and the SVG fallback, not the lazy three.js chunk (which loads after `load`, on idle).
+
 ## Decisions
 
 1. **Section order and letters follow the page**: A–A Projects, B–B Hardware & Design,
@@ -169,6 +207,12 @@
 23. **Section reveals only touch sections that start below the fold**, so nothing visible at
     load ever blinks out.
 24. **The palette has no CAD-mode entry**, to keep the easter egg an easter egg.
+25. **Cloudflare Pages** (not Vercel), per the brief; static output, no adapter needed.
+26. **OG images without satori/sharp**: hand-drawn SVG + opentype.js + resvg-wasm, because
+    native image libraries are blocked on this PC and the images should match the site exactly.
+    Unknown values print as "—" (e.g. Damaru's status), never a guess.
+27. **No Content-Security-Policy yet**: the inline mode script and JSON-LD would need hashes;
+    worth adding later with Cloudflare's header once the site is stable.
 
 ## Contrast (WCAG AA, checked)
 
@@ -206,7 +250,10 @@ You'll see a harmless "WASI is an experimental feature" warning.
   screen reader; reduced motion is handled in code but could not be emulated here.
 - Keyboard users reach the 3D balloons only after scrolling the explode (before that they
   are hidden); the BOM right below has the same links.
-- axe-core was installed with `--no-save` just for the audit; it is not a project dependency.
+- axe-core and Lighthouse were installed with `--no-save` just for audits; they are not
+  project dependencies.
+- Not deployed yet: no git remote exists. DEPLOY.md has the steps; pushing and creating the
+  Cloudflare account are yours to do.
 
 ## Needed from Vismay
 
