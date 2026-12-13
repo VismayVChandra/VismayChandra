@@ -278,9 +278,16 @@ not a real figure). MahaCode's shots carry an "illustration" caption (scripted s
 WhyQ and PauseResume are now shown (Vismay's call, 2026-12-13): 12 projects, 13 sheets.
 PauseResume's screenshots carry a caption: the student mode they show is not deployed yet.
 
+Photos and resume added (2026-12-14): portrait (`public/me.webp`), MOTION-X (prototype, SOLIDWORKS
+model, concept render), hydraulic cylinder (Fusion 360 assembly) and CanSat (touchdown, team
+photo, descent). Hardware cards now show View B/C thumbnails and a caption. `public/resume.pdf`
+is exported from Vismay’s .docx with the phone number removed (kept off the site on purpose).
+To update it: open the .docx in Word, delete the number, Save As PDF over `public/resume.pdf`.
+Photos are re-encoded through System.Drawing, which also strips EXIF/GPS.
+
 Remaining TODOs:
 
-- **Files**: `public/resume.pdf`, `public/me.webp` (photo), hardware photos
+- **Files**: Translead images (only if the NDA allows)
 - **Better screenshots (optional)**: Busgo (only a login screen), Damaru (a generated brief),
   innselfpro (current UI), Swell (a third screen)
 - **jokercad**: live URL (the old Vercel deploy returns 404)
@@ -288,8 +295,9 @@ Remaining TODOs:
 - **sugam**: hackathon name and result (optional)
 - **MOTION-X**: GitHub / CAD link (or none)
 - **Translead**: which CAD software; anything publicly shareable (default: keep as is)
-- **Hydraulic cylinder**: solo or team, your role, CAD software
+- **Hydraulic cylinder**: solo or team, your role (Fusion 360 read off the screenshot: confirm)
 - **CanSat**: your role, what you did, tools
+- **Bio**: “Product design intern at Translead” is present tense; the internship ended Jul 2026
 - Confirm part shapes are as you want (from PROJECTS.md) and which 6 are featured.
 - Media goes in `public/projects/<slug>/` (e.g. `poster.webp`, `demo.mp4`), then set
   `media.poster` / `media.video`. Keep demo videos short (≤10 s), muted, ~720p, < 2 MB.

@@ -1,8 +1,13 @@
 [
   {
     "media": {
-      "poster": "",
-      "video": ""
+      "poster": "/hardware/motion-x/1.webp",
+      "video": "",
+      "gallery": [
+        "/hardware/motion-x/2.webp",
+        "/hardware/motion-x/3.webp"
+      ],
+      "caption": "The 3D-printed prototype, the SOLIDWORKS model and a concept render."
     },
     "links": {
       "live": "",
@@ -19,6 +24,7 @@
       "Medical device"
     ],
     "tools": [
+      "SOLIDWORKS",
       "3D printing",
       "Carbon-fibre rod shafts",
       "ESP32 + motor + ESC",
@@ -72,8 +78,10 @@
   },
   {
     "media": {
-      "poster": "",
-      "video": ""
+      "poster": "/hardware/hydraulic-cylinder/1.webp",
+      "video": "",
+      "portrait": true,
+      "caption": "CAD assembly in Fusion 360."
     },
     "links": {
       "live": "",
@@ -90,6 +98,7 @@
       "Competition"
     ],
     "tools": [
+      "Fusion 360",
       "Design calculations",
       "CAD assembly",
       "Detailed drawings"
@@ -105,8 +114,13 @@
   },
   {
     "media": {
-      "poster": "",
-      "video": ""
+      "poster": "/hardware/cansat/1.webp",
+      "video": "",
+      "gallery": [
+        "/hardware/cansat/2.webp",
+        "/hardware/cansat/3.webp"
+      ],
+      "caption": "After touchdown, with the team’s CanSat, and under parachute during descent (photographed off the camera screen)."
     },
     "links": {
       "live": "",

@@ -2,6 +2,8 @@
  * Turns raw PNG screenshots into small WebP files for the site.
  *
  *   incoming/<folder>/<n>.png  →  public/projects/<slug>/<n>.webp
+ *   incoming/hw-<slug>/<n>.png →  public/hardware/<slug>/<n>.webp
+ *   incoming/me/me.png         →  public/me.webp
  *
  * Landscape shots are capped at 1600 px wide, portrait (phone) shots at 1400 px
  * tall. Uses WebAssembly codecs (jsquash), so it runs anywhere Node does,
@@ -35,7 +37,13 @@ initResize(await wasm('@jsquash/resize/lib/resize/pkg/squoosh_resize_bg.wasm'));
 for (const folder of fs.readdirSync(inDir)) {
   if (only && folder !== only) continue;
   const slug = SLUG[folder] ?? folder;
-  const outDir = path.join(root, 'public', 'projects', slug);
+  // incoming/me → public/ (portrait), incoming/hw-<slug> → public/hardware/<slug>
+  const outDir =
+    folder === 'me'
+      ? path.join(root, 'public')
+      : folder.startsWith('hw-')
+        ? path.join(root, 'public', 'hardware', folder.slice(3))
+        : path.join(root, 'public', 'projects', slug);
   fs.mkdirSync(outDir, { recursive: true });
   for (const file of fs.readdirSync(path.join(inDir, folder)).filter((f) => f.endsWith('.png')).sort()) {
     const src = path.join(inDir, folder, file);
@@ -49,6 +57,6 @@ for (const folder of fs.readdirSync(inDir)) {
     const dest = path.join(outDir, file.replace(/\.png$/, '.webp'));
     fs.writeFileSync(dest, Buffer.from(out));
     const kb = (n) => `${Math.round(n / 1024)} KB`;
-    console.log(`${folder}/${file} → projects/${slug}/${path.basename(dest)}  ${img.width}×${img.height}  ${kb(fs.statSync(src).size)} → ${kb(out.byteLength)}`);
+    console.log(`${folder}/${file} → ${path.relative(root, dest)}  ${img.width}×${img.height}  ${kb(fs.statSync(src).size)} → ${kb(out.byteLength)}`);
   }
 }

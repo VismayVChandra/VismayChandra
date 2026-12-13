@@ -8,7 +8,7 @@ import SectionLabel from '../drawing/SectionLabel.astro';
 import Media from '../Media.astro';
 import StatusStamp from '../StatusStamp.astro';
 import Val from '../Val.astro';
-import { hardware } from '../../lib/data';
+import { assetUrl, hardware } from '../../lib/data';
 ---
 
 <section id="hardware" class="hw-section" aria-labelledby="hardware-title">
@@ -21,7 +21,28 @@ import { hardware } from '../../lib/data';
     {
       hardware.map((h, i) => (
         <article class:list={['hw-card', 'drawing-frame', { 'hw-card--lead': i === 0 }]} aria-labelledby={`hw-${h.slug}`}>
-          <Media poster={h.media.poster} video={h.media.video} alt={`${h.name}`} ratio={i === 0 ? '16 / 10' : '16 / 9'} />
+          <figure class="views">
+            <Media
+              poster={h.media.poster}
+              video={h.media.video}
+              alt={`${h.name}, view A`}
+              ratio={i === 0 ? '16 / 10' : '16 / 9'}
+              fit={h.media.portrait ? 'contain' : 'cover'}
+            />
+            {(h.media.gallery ?? []).some((g) => assetUrl(g)) && (
+              <ul class="thumbs" role="list">
+                {(h.media.gallery ?? []).filter((g) => assetUrl(g)).map((g, k) => (
+                  <li>
+                    <a href={assetUrl(g)} aria-label={`${h.name}, view ${String.fromCharCode(66 + k)} (full size)`}>
+                      <Media poster={g} alt="" ratio="4 / 3" />
+                      <span class="mono">View {String.fromCharCode(66 + k)}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {h.media.caption && assetUrl(h.media.poster) && <figcaption>{h.media.caption}</figcaption>}
+          </figure>
           <div class="body">
             <header class="head">
               <Balloon n={`B${i + 1}`} size={32} />
@@ -130,6 +151,38 @@ import { hardware } from '../../lib/data';
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     gap: var(--space-6);
     align-items: start;
+  }
+
+  .views {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+  }
+
+  .thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .thumbs a {
+    display: grid;
+    gap: var(--space-1);
+    color: var(--ink-muted);
+    text-decoration: none;
+    font-size: var(--fs-xs);
+  }
+
+  .thumbs a:hover,
+  .thumbs a:focus-visible {
+    color: var(--accent);
+  }
+
+  .views figcaption {
+    font-size: var(--fs-xs);
+    color: var(--ink-muted);
   }
 
   .body {
