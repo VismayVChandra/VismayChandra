@@ -5,8 +5,14 @@
     "name": "Hexagon",
     "tagline": "TODO: one-line description of Hexagon",
     "description": "TODO: 2–4 sentences covering the problem, what was built, and the outcome.",
-    "type": ["web"],
-    "stack": ["TODO"],
+    "problem": "TODO: the problem Hexagon solves (1–2 sentences)",
+    "built": "TODO: what you built for Hexagon: key features, technical decisions (2–3 sentences)",
+    "type": [
+      "web"
+    ],
+    "stack": [
+      "TODO"
+    ],
     "status": "Live",
     "links": {
       "live": "https://hexagon.vismaychandra.com",
@@ -14,7 +20,10 @@
       "github": ""
     },
     "part": "hexnut",
-    "media": { "poster": "", "video": "" },
+    "media": {
+      "poster": "",
+      "video": ""
+    },
     "featured": true,
     "order": 1
   },
@@ -24,8 +33,14 @@
     "name": "Damaru",
     "tagline": "TODO: one-line description of Damaru",
     "description": "TODO: 2–4 sentences covering the problem, what was built, and the outcome.",
-    "type": ["TODO"],
-    "stack": ["TODO"],
+    "problem": "TODO: the problem Damaru solves (1–2 sentences)",
+    "built": "TODO: what you built for Damaru: key features, technical decisions (2–3 sentences)",
+    "type": [
+      "TODO"
+    ],
+    "stack": [
+      "TODO"
+    ],
     "status": "TODO",
     "links": {
       "live": "",
@@ -33,7 +48,10 @@
       "github": ""
     },
     "part": "drum",
-    "media": { "poster": "", "video": "" },
+    "media": {
+      "poster": "",
+      "video": ""
+    },
     "featured": true,
     "order": 2
   },
@@ -43,8 +61,14 @@
     "name": "Vastra",
     "tagline": "TODO: one-line description of Vastra",
     "description": "TODO: 2–4 sentences covering the problem, what was built, and the outcome.",
-    "type": ["TODO"],
-    "stack": ["TODO"],
+    "problem": "TODO: the problem Vastra solves (1–2 sentences)",
+    "built": "TODO: what you built for Vastra: key features, technical decisions (2–3 sentences)",
+    "type": [
+      "TODO"
+    ],
+    "stack": [
+      "TODO"
+    ],
     "status": "TODO",
     "links": {
       "live": "",
@@ -52,7 +76,10 @@
       "github": ""
     },
     "part": "gear",
-    "media": { "poster": "", "video": "" },
+    "media": {
+      "poster": "",
+      "video": ""
+    },
     "featured": true,
     "order": 3
   },
@@ -62,8 +89,14 @@
     "name": "Ata",
     "tagline": "TODO: one-line description of Ata",
     "description": "TODO: 2–4 sentences covering the problem, what was built, and the outcome.",
-    "type": ["TODO"],
-    "stack": ["TODO"],
+    "problem": "TODO: the problem Ata solves (1–2 sentences)",
+    "built": "TODO: what you built for Ata: key features, technical decisions (2–3 sentences)",
+    "type": [
+      "TODO"
+    ],
+    "stack": [
+      "TODO"
+    ],
     "status": "TODO",
     "links": {
       "live": "",
@@ -71,7 +104,10 @@
       "github": ""
     },
     "part": "bearing",
-    "media": { "poster": "", "video": "" },
+    "media": {
+      "poster": "",
+      "video": ""
+    },
     "featured": true,
     "order": 4
   }

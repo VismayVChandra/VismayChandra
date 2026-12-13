@@ -3,6 +3,8 @@
  * Everything on the site reads from here, so the JSON files stay the single
  * source of truth: adding a project = adding one entry to projects.json.
  */
+import fs from 'node:fs';
+import path from 'node:path';
 import projectsRaw from '../data/projects.json';
 import hardwareRaw from '../data/hardware.json';
 import siteRaw from '../data/site.json';
@@ -21,6 +23,10 @@ export interface Project {
   name: string;
   tagline: string;
   description: string;
+  /** Optional: the problem it solves. Falls back to description. */
+  problem?: string;
+  /** Optional: what was built. Falls back to description. */
+  built?: string;
   type: string[];
   stack: string[];
   status: string;
@@ -83,4 +89,56 @@ export function primaryLink(p: Project): { href: string; label: string } | null 
   if (hasUrl(p.links.playStore)) return { href: p.links.playStore, label: 'PLAY' };
   if (hasUrl(p.links.github)) return { href: p.links.github, label: 'CODE' };
   return null;
+}
+
+/* ---------- Media ---------- */
+
+/**
+ * Returns the URL if it can actually be served: external URLs are trusted,
+ * local paths must exist under public/. Prevents broken images when the JSON
+ * names a file that has not been added yet.
+ */
+export function assetUrl(url: string | undefined | null): string | undefined {
+  if (!hasUrl(url)) return undefined;
+  if (/^https?:\/\//i.test(url)) return url;
+  const file = path.join(process.cwd(), 'public', url.replace(/^\//, ''));
+  return fs.existsSync(file) ? url : undefined;
+}
+
+/* ---------- Sheet numbering ----------
+ * Sheet 1 is the assembly (home page); project k (in order) is sheet k + 1.
+ */
+export const TOTAL_SHEETS = projects.length + 1;
+
+export interface SheetRef {
+  sheet: number;
+  href: string;
+  label: string;
+}
+
+const ASSEMBLY_SHEET: SheetRef = { sheet: 1, href: '/#projects', label: 'Assembly' };
+
+export function sheetOf(p: Project): number {
+  return projects.indexOf(p) + 2;
+}
+
+export function projectHref(p: Project): string {
+  return `/projects/${p.slug}`;
+}
+
+/** Previous / next sheets, wrapping through the assembly sheet at either end. */
+export function neighbours(p: Project): { prev: SheetRef; next: SheetRef } {
+  const i = projects.indexOf(p);
+  const ref = (q: Project | undefined): SheetRef =>
+    q ? { sheet: sheetOf(q), href: projectHref(q), label: q.name } : ASSEMBLY_SHEET;
+  return { prev: ref(projects[i - 1]), next: ref(projects[i + 1]) };
+}
+
+/** Every outbound link a project has, in display order. */
+export function projectLinks(p: Project): { href: string; label: string; key: string }[] {
+  const out: { href: string; label: string; key: string }[] = [];
+  if (hasUrl(p.links.live)) out.push({ key: 'live', label: 'Live site', href: p.links.live });
+  if (hasUrl(p.links.playStore)) out.push({ key: 'playStore', label: 'Play Store', href: p.links.playStore });
+  if (hasUrl(p.links.github)) out.push({ key: 'github', label: 'GitHub', href: p.links.github });
+  return out;
 }
