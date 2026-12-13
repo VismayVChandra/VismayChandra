@@ -14,6 +14,8 @@ import SheetNav from '../components/sheet/SheetNav.astro';
 import TitleBlock from '../components/sheet/TitleBlock.astro';
 import PlotterIntro from '../components/sheet/PlotterIntro.astro';
 import CommandPalette from '../components/CommandPalette.astro';
+import SheetCursor from '../components/sheet/SheetCursor.astro';
+import CadMode from '../components/sheet/CadMode.astro';
 import { site, TOTAL_SHEETS } from '../lib/data';
 
 interface Props {
@@ -88,6 +90,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <TitleBlock title={sheetTitle} sheet={sheet} of={TOTAL_SHEETS} scale={scale} />
     <CommandPalette />
     <PlotterIntro />
+    <SheetCursor />
+    <CadMode />
   </body>
 </html>
 

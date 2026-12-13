@@ -294,6 +294,8 @@ export function mountHero(viewport: HTMLElement, data: HeroPart[], pinTarget: HT
 
   /* ---------- colours / modes ---------- */
   let mode: Mode = currentMode();
+  // "cad" easter egg: full wireframe, i.e. hidden-line removal switched off.
+  let cad = document.documentElement.classList.contains('cad');
   let hovered: string | null = null;
   const inkColor = new Color();
   const accentColor = new Color();
@@ -302,14 +304,19 @@ export function mountHero(viewport: HTMLElement, data: HeroPart[], pinTarget: HT
     mode = next;
     inkColor.set(cssVar('--ink', '#e8f1ff'));
     accentColor.set(cssVar('--accent', '#5bc0eb'));
-    const lineOpacity = mode === 'render' ? 0.55 : 1;
+    const shaded = mode === 'render' && !cad;
+    const lineOpacity = cad ? 0.8 : mode === 'render' ? 0.55 : 1;
 
     for (const p of parts) {
-      p.solids.forEach((s) => (s.material = mode === 'render' ? p.shaded : occluder));
+      p.solids.forEach((s) => (s.material = shaded ? p.shaded : occluder));
     }
-    axle.solids.forEach((s) => (s.material = mode === 'render' ? axleShaded : occluder));
-    for (const m of allLineMats) m.opacity = lineOpacity;
-    for (const m of allHullMats) m.uniforms.uOpacity.value = lineOpacity;
+    axle.solids.forEach((s) => (s.material = shaded ? axleShaded : occluder));
+    for (const m of allLineMats) {
+      m.opacity = lineOpacity;
+      m.depthTest = !cad;
+    }
+    // Silhouette hulls only make sense with hidden lines removed.
+    for (const m of allHullMats) m.uniforms.uOpacity.value = cad ? 0 : lineOpacity;
     centreMat.color.copy(inkColor);
     applyHighlight();
   }
@@ -342,6 +349,12 @@ export function mountHero(viewport: HTMLElement, data: HeroPart[], pinTarget: HT
     requestFrame();
   };
   document.addEventListener('vvc:mode', onMode);
+  const onCad = (e: Event) => {
+    cad = !!(e as CustomEvent<{ on: boolean }>).detail?.on;
+    applyMode(currentMode());
+    requestFrame();
+  };
+  document.addEventListener('vvc:cad', onCad);
 
   const onExternalHover = (e: Event) => {
     const { slug, source } = (e as CustomEvent<HoverDetail>).detail;
@@ -628,6 +641,7 @@ export function mountHero(viewport: HTMLElement, data: HeroPart[], pinTarget: HT
     io.disconnect();
     ro.disconnect();
     document.removeEventListener('vvc:mode', onMode);
+    document.removeEventListener('vvc:cad', onCad);
     document.removeEventListener(HOVER_EVENT, onExternalHover);
     document.removeEventListener('visibilitychange', onVisibility);
     window.removeEventListener('pageshow', onPageShow);

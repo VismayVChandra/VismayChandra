@@ -1,0 +1,140 @@
+---
+/**
+ * Easter egg: type "cad" anywhere (outside a text field) to toggle full-wireframe
+ * mode. Every DOM element becomes a thin outline, images go ghostly, and the 3D
+ * hero drops hidden-line removal so every edge shows (listens for `vvc:cad`).
+ * Type "cad" again or press Esc to leave. Not persisted.
+ */
+---
+
+<script>
+  const root = document.documentElement;
+  const status = document.createElement('p');
+  status.className = 'visually-hidden';
+  status.setAttribute('role', 'status');
+  document.body.appendChild(status);
+
+  let badge: HTMLElement | null = null;
+  let buf = '';
+
+  function set(on: boolean) {
+    if (on === root.classList.contains('cad')) return;
+    root.classList.toggle('cad', on);
+    if (on) {
+      badge = document.createElement('div');
+      badge.className = 'cad-badge';
+      badge.setAttribute('aria-hidden', 'true');
+      badge.innerHTML = '<b>CAD</b> Full wireframe · type <kbd>cad</kbd> or <kbd>Esc</kbd> to exit';
+      document.body.appendChild(badge);
+    } else {
+      badge?.remove();
+      badge = null;
+    }
+    status.textContent = on ? 'Wireframe mode on. Type cad or press Escape to exit.' : 'Wireframe mode off.';
+    document.dispatchEvent(new CustomEvent('vvc:cad', { detail: { on } }));
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target as HTMLElement | null;
+    if (t?.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
+    if (document.querySelector('dialog[open]')) return;
+
+    if (e.key === 'Escape' && root.classList.contains('cad')) {
+      set(false);
+      return;
+    }
+    if (e.key.length !== 1) return;
+    buf = (buf + e.key.toLowerCase()).slice(-3);
+    if (buf === 'cad') {
+      buf = '';
+      set(!root.classList.contains('cad'));
+    }
+  });
+</script>
+
+<style is:global>
+  /* Everything (except the sheet chrome, palette and SVG internals) becomes an outline */
+  .cad
+    body
+    *:not(svg *, .sheet-frame, .sheet-frame *, .title-block, .title-block *, .cmdk, .cmdk *, .cad-badge, .cad-badge *) {
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    outline: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    outline-offset: -1px;
+  }
+
+  /* Fills are gone, so text that sat on an accent fill turns accent itself */
+  html.cad {
+    --accent-ink: var(--accent);
+  }
+
+  .cad :is(img, video) {
+    opacity: 0.12;
+  }
+
+  .cad body::before {
+    background-size:
+      50px 50px,
+      50px 50px,
+      10px 10px,
+      10px 10px;
+  }
+
+  /* Keep the keyboard focus ring readable on top of the outlines */
+  .cad body :focus-visible {
+    outline: var(--stroke-med) dashed var(--accent) !important;
+    outline-offset: 3px !important;
+  }
+
+  .cad-badge {
+    position: fixed;
+    top: calc(var(--gutter) + 8px);
+    left: 50%;
+    z-index: 65;
+    translate: -50% 0;
+    display: flex;
+    align-items: center;
+    gap: 1ch;
+    padding: 4px 10px;
+    border: var(--stroke-med) solid var(--accent);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: cad-in 0.2s var(--ease);
+  }
+
+  .cad-badge b {
+    padding: 0 0.6ch;
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .cad-badge kbd {
+    padding: 0 0.4ch;
+    border: 1px solid var(--line);
+    font-size: inherit;
+    text-transform: none;
+  }
+
+  @keyframes cad-in {
+    from {
+      opacity: 0;
+      translate: -50% -6px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .cad-badge {
+      white-space: normal;
+      max-width: calc(100vw - 40px);
+    }
+  }
+</style>

@@ -1,0 +1,165 @@
+---
+/**
+ * Drafting cursor (desktop only: a fine pointer that can hover).
+ * The crosshair itself is a native CSS cursor (an SVG per mode), so it has zero
+ * lag; a small mono readout follows it with live X/Y (px from the sheet's inner
+ * border) and the frame zone under the pointer (A–D × 1–6, as marked on the border).
+ * Links and buttons keep the normal pointer; text fields keep the text cursor.
+ */
+---
+
+<script>
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const root = document.documentElement;
+  let el: HTMLDivElement | null = null;
+  let xs: HTMLElement, ys: HTMLElement, zs: HTMLElement;
+  let px = -1;
+  let py = -1;
+  let queued = false;
+  let shown = false;
+
+  const pad = (n: number) => String(Math.max(0, Math.round(n))).padStart(4, '0');
+
+  function gutter() {
+    return parseFloat(getComputedStyle(root).getPropertyValue('--gutter')) || 22;
+  }
+  let g = gutter();
+
+  function build() {
+    el = document.createElement('div');
+    el.className = 'xh-readout';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<span data-x></span><span data-y></span><span data-z></span>';
+    xs = el.querySelector('[data-x]')!;
+    ys = el.querySelector('[data-y]')!;
+    zs = el.querySelector('[data-z]')!;
+    document.body.appendChild(el);
+  }
+
+  function show(on: boolean) {
+    if (!el || on === shown) return;
+    shown = on;
+    el.classList.toggle('is-on', on);
+  }
+
+  function frame() {
+    queued = false;
+    if (!el) return;
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const x = px - g;
+    const y = py - g;
+    const iw = W - g * 2;
+    const ih = H - g * 2;
+    xs.textContent = `X ${pad(x)}`;
+    ys.textContent = `Y ${pad(y)}`;
+    const col = Math.min(6, Math.max(1, Math.floor((x / iw) * 6) + 1));
+    const row = 'ABCD'[Math.min(3, Math.max(0, Math.floor((y / ih) * 4)))];
+    zs.textContent = `${row}${col}`;
+    // Flip to the other side of the pointer near the right / bottom edges.
+    const flipX = px > W - 190;
+    const flipY = py > H - 60;
+    const tx = flipX ? px - 14 : px + 16;
+    const ty = flipY ? py - 14 : py + 18;
+    el.style.transform = `translate3d(${tx}px, ${ty}px, 0) translate(${flipX ? '-100%' : '0'}, ${flipY ? '-100%' : '0'})`;
+  }
+
+  function onMove(e: PointerEvent) {
+    if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+    px = e.clientX;
+    py = e.clientY;
+    const t = e.target as Element | null;
+    // Stay out of the way while typing or inside the command palette.
+    const busy = !!t?.closest?.('input, textarea, [contenteditable], dialog');
+    show(!busy);
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(frame);
+    }
+  }
+
+  function onLeave(e: MouseEvent) {
+    if (!e.relatedTarget) show(false);
+  }
+
+  function onResize() {
+    g = gutter();
+  }
+
+  function enable() {
+    if (!el) build();
+    root.classList.add('xh');
+    window.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('mouseout', onLeave);
+    window.addEventListener('resize', onResize);
+    window.addEventListener('blur', hide);
+  }
+
+  function hide() {
+    show(false);
+  }
+
+  function disable() {
+    root.classList.remove('xh');
+    window.removeEventListener('pointermove', onMove);
+    document.removeEventListener('mouseout', onLeave);
+    window.removeEventListener('resize', onResize);
+    window.removeEventListener('blur', hide);
+    show(false);
+  }
+
+  if (fine.matches) enable();
+  fine.addEventListener('change', (e) => (e.matches ? enable() : disable()));
+</script>
+
+<style is:global>
+  /* Native crosshair: light lines on the blueprint, dark lines on the render backdrop,
+     each with a halo so it stays visible over any content. Hotspot at the centre. */
+  html.xh body {
+    cursor:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='25' height='25'%3E%3Cpath d='M12.5 1v8M12.5 16v8M1 12.5h8M16 12.5h8' fill='none' stroke='%230b2545' stroke-width='3' stroke-opacity='.85'/%3E%3Cpath d='M12.5 1v8M12.5 16v8M1 12.5h8M16 12.5h8' fill='none' stroke='%23e8f1ff'/%3E%3Crect x='12' y='12' width='1' height='1' fill='%235bc0eb'/%3E%3C/svg%3E")
+        12 12,
+      crosshair;
+  }
+
+  html.xh[data-mode='render'] body {
+    cursor:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='25' height='25'%3E%3Cpath d='M12.5 1v8M12.5 16v8M1 12.5h8M16 12.5h8' fill='none' stroke='%23f6f4f1' stroke-width='3' stroke-opacity='.9'/%3E%3Cpath d='M12.5 1v8M12.5 16v8M1 12.5h8M16 12.5h8' fill='none' stroke='%231a1e24'/%3E%3Crect x='12' y='12' width='1' height='1' fill='%230a5c8a'/%3E%3C/svg%3E")
+        12 12,
+      crosshair;
+  }
+
+  html.xh :is(input, textarea, [contenteditable]) {
+    cursor: text;
+  }
+
+  .xh-readout {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 70;
+    display: flex;
+    gap: 1.2ch;
+    padding: 1px 5px;
+    border: 1px solid var(--line-faint);
+    background: var(--bg);
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+    will-change: transform;
+  }
+
+  .xh-readout.is-on {
+    opacity: 1;
+  }
+
+  .xh-readout [data-z] {
+    color: var(--accent);
+  }
+</style>
