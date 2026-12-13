@@ -105,6 +105,29 @@ body::before {
   background-position: -1px -1px;
 }
 
+/* ---------- Plotter intro (see PlotterIntro.astro) ----------
+ * While .plotting is set the real chrome is hidden and an SVG plots it in.
+ * Failsafe: if the intro script never runs, reveal the chrome after 2.5 s.
+ */
+body::before,
+.sheet-frame,
+.title-block {
+  transition: opacity 0.26s ease-out;
+}
+
+.plotting body::before,
+.plotting .sheet-frame,
+.plotting .title-block {
+  opacity: 0;
+  animation: plot-failsafe 0.2s 2.5s forwards;
+}
+
+@keyframes plot-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
 /* ---------- Typography ---------- */
 h1,
 h2,

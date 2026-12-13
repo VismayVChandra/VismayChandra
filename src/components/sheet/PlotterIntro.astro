@@ -1,0 +1,166 @@
+---
+/**
+ * Plotter intro: on the first page load of a session the grid, border and title
+ * block are "drawn in" by a pen plotter (SVG stroke-dashoffset), then cross-fade
+ * to the real chrome. ~1.4 s, skipped by any key, click, wheel or touch.
+ *
+ * The head script in SheetLayout adds `.plotting` to <html> (only once per
+ * session, never under reduced motion); CSS in global.css hides the real chrome
+ * while it is set and has a failsafe that reveals it if this script never runs.
+ * Page content is never hidden, so it does not delay the first meaningful paint.
+ */
+---
+
+<script>
+  const root = document.documentElement;
+
+  if (root.classList.contains('plotting')) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const gutter = parseFloat(getComputedStyle(root).getPropertyValue('--gutter')) || 22;
+
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'plotter');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('width', String(W));
+    svg.setAttribute('height', String(H));
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+    const anims: Animation[] = [];
+    let end = 0;
+
+    function stroke(d: string, cls: string, delay: number, duration: number) {
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', d);
+      p.setAttribute('pathLength', '1');
+      p.setAttribute('class', cls);
+      svg.appendChild(p);
+      anims.push(
+        p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], {
+          duration,
+          delay,
+          easing: 'cubic-bezier(0.45, 0, 0.25, 1)',
+          fill: 'both',
+        }),
+      );
+      end = Math.max(end, delay + duration);
+    }
+
+    const rect = (x: number, y: number, w: number, h: number) =>
+      `M${x} ${y}H${x + w}V${y + h}H${x}Z`;
+
+    // 1. Major grid lines (match body::before: 1px lines every 100px, offset -1px)
+    const vx: number[] = [];
+    for (let x = 99.5; x < W; x += 100) vx.push(x);
+    const hy: number[] = [];
+    for (let y = 99.5; y < H; y += 100) hy.push(y);
+    vx.forEach((x, i) => stroke(`M${x} 0V${H}`, 'pl-grid', (i / Math.max(vx.length, 1)) * 320, 380));
+    hy.forEach((y, i) => stroke(`M0 ${y}H${W}`, 'pl-grid', 80 + (i / Math.max(hy.length, 1)) * 320, 380));
+
+    // 2. Outer trim line and inner border, drawn clockwise from the top-left
+    stroke(rect(5.5, 5.5, W - 11, H - 11), 'pl-faint', 120, 720);
+    stroke(rect(gutter, gutter, W - gutter * 2, H - gutter * 2), 'pl-strong', 220, 760);
+
+    // 3. Zone ticks in the margin band (6 columns, 4 rows)
+    const iw = W - gutter * 2;
+    const ih = H - gutter * 2;
+    let t = 0;
+    for (let c = 1; c < 6; c++) {
+      const x = gutter + (iw * c) / 6;
+      stroke(`M${x} 5.5V${gutter}`, 'pl-faint', 760 + t * 18, 140);
+      stroke(`M${x} ${H - gutter}V${H - 5.5}`, 'pl-faint', 760 + t * 18, 140);
+      t++;
+    }
+    for (let r = 1; r < 4; r++) {
+      const y = gutter + (ih * r) / 4;
+      stroke(`M5.5 ${y}H${gutter}`, 'pl-faint', 760 + t * 18, 140);
+      stroke(`M${W - gutter} ${y}H${W - 5.5}`, 'pl-faint', 760 + t * 18, 140);
+      t++;
+    }
+
+    // 4. Title block: its outer edges, then every visible cell border
+    const tb = document.querySelector<HTMLElement>('.title-block');
+    if (tb) {
+      const b = tb.getBoundingClientRect();
+      const cs = getComputedStyle(tb);
+      let delay = 820;
+      if (parseFloat(cs.borderTopWidth) > 0) stroke(`M${b.right} ${b.top}H${b.left}`, 'pl-strong', delay, 260);
+      if (parseFloat(cs.borderLeftWidth) > 0) stroke(`M${b.left} ${b.top}V${b.bottom}`, 'pl-strong', delay + 60, 220);
+      delay += 160;
+      tb.querySelectorAll<HTMLElement>('.cell').forEach((cell) => {
+        const s = getComputedStyle(cell);
+        if (s.display === 'none') return;
+        const r = cell.getBoundingClientRect();
+        if (parseFloat(s.borderRightWidth) > 0 && r.right < b.right - 1) {
+          stroke(`M${r.right} ${r.top}V${r.bottom}`, 'pl-line', delay, 160);
+          delay += 22;
+        }
+        if (parseFloat(s.borderBottomWidth) > 0) {
+          stroke(`M${r.left} ${r.bottom}H${r.right}`, 'pl-line', delay, 160);
+          delay += 22;
+        }
+      });
+    }
+
+    document.body.appendChild(svg);
+
+    let done = false;
+    const SKIP = ['keydown', 'pointerdown', 'wheel', 'touchstart'] as const;
+
+    function finish(skipped: boolean) {
+      if (done) return;
+      done = true;
+      SKIP.forEach((e) => window.removeEventListener(e, onSkip, true));
+      root.classList.remove('plotting');
+      if (skipped) {
+        anims.forEach((a) => a.cancel());
+        svg.remove();
+      } else {
+        svg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-out', fill: 'forwards' })
+          .finished.then(() => svg.remove(), () => svg.remove());
+      }
+      document.dispatchEvent(new CustomEvent('vvc:plotted', { detail: { skipped } }));
+    }
+
+    function onSkip() {
+      finish(true);
+    }
+
+    SKIP.forEach((e) => window.addEventListener(e, onSkip, { capture: true, passive: true }));
+    window.setTimeout(() => finish(false), end + 60);
+  }
+</script>
+
+<style is:global>
+  .plotter {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    fill: none;
+    stroke-dasharray: 1;
+    stroke-linecap: square;
+  }
+
+  .plotter .pl-grid {
+    stroke: var(--accent);
+    stroke-opacity: 0.32;
+    stroke-width: 1;
+  }
+
+  .plotter .pl-faint {
+    stroke: var(--line-faint);
+    stroke-width: 1;
+  }
+
+  .plotter .pl-line {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+
+  .plotter .pl-strong {
+    stroke: var(--line-strong);
+    stroke-width: 1.5;
+  }
+</style>

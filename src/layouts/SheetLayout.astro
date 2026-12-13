@@ -12,6 +12,7 @@ import '../styles/global.css';
 import SheetFrame from '../components/sheet/SheetFrame.astro';
 import SheetNav from '../components/sheet/SheetNav.astro';
 import TitleBlock from '../components/sheet/TitleBlock.astro';
+import PlotterIntro from '../components/sheet/PlotterIntro.astro';
 import { site, TOTAL_SHEETS } from '../lib/data';
 
 interface Props {
@@ -56,6 +57,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         }
         d.dataset.mode = mode;
         d.classList.add('js');
+        // Plotter intro: once per session, never under reduced motion.
+        try {
+          if (
+            !sessionStorage.getItem('vvc-plotted') &&
+            !matchMedia('(prefers-reduced-motion: reduce)').matches
+          ) {
+            sessionStorage.setItem('vvc-plotted', '1');
+            d.classList.add('plotting');
+          }
+        } catch (e) {}
         if (mode === 'render') {
           var m = document.querySelector('meta[name="theme-color"]');
           if (m) m.setAttribute('content', '#e9e6e1');
@@ -74,6 +85,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       </main>
     </div>
     <TitleBlock title={sheetTitle} sheet={sheet} of={TOTAL_SHEETS} scale={scale} />
+    <PlotterIntro />
   </body>
 </html>
 
