@@ -5,7 +5,7 @@
 | 1 | Foundation and drawing sheet | ✅ Done (2026-12-13) |
 | 2 | Project detail sheets + mode toggle | ✅ Done (2026-12-13) |
 | 3 | Exploded assembly hero (3D) | ✅ Done (2026-12-13) |
-| 4 | Signature interactions and polish | ⏳ Not started |
+| 4 | Signature interactions and polish | ✅ Done (2026-12-13) |
 | 5 | SEO, performance and deploy | ⏳ Not started |
 
 ---
@@ -86,6 +86,39 @@
 - Phone (375 px): no WebGL, no three.js download; SVG only.
 - Bundle: page script 2 KB gzip; lazy hero chunk (three.js + GSAP) **198 KB gzip**.
 
+## Wave 4: what was built
+
+- **Plotter intro** (`src/components/sheet/PlotterIntro.astro`): on the first page load of a
+  session the grid, outer trim, inner border, zone ticks and title block are pen-drawn in SVG
+  (stroke-dashoffset), then cross-fade to the real chrome. About 1.3 s. Any key, click, wheel
+  or touch skips it. Never runs under reduced motion or without JS; a CSS failsafe reveals the
+  chrome after 2.5 s if the script fails. Page content is never hidden.
+- **Command palette** (`src/components/CommandPalette.astro`): Ctrl/⌘+K or the **JUMP** button
+  in the header (the only way in on phones). Native modal `<dialog>` + ARIA combobox/listbox.
+  Lists sections, all project sheets (searchable by name, part no., type, stack), hardware
+  items, the view toggle, copy-email, LinkedIn, and the resume download once
+  `public/resume.pdf` exists. ↑/↓, Enter (Ctrl/⌘+Enter opens in a new tab), Esc; focus returns
+  to where it was, and same-page jumps move keyboard focus to the target section.
+- **Crosshair cursor** (`src/components/sheet/SheetCursor.astro`): fine pointer + hover only. The
+  crosshair is a native SVG CSS cursor per mode (zero lag); a mono readout shows X/Y in px from
+  the inner border plus the frame zone (e.g. `B3`). Links/buttons keep the hand, fields the
+  I-beam; the readout hides over fields and the palette.
+- **`cad` easter egg** (`src/components/sheet/CadMode.astro`): typing c-a-d outside a field
+  toggles full wireframe: every element becomes a thin outline, fills drop, images ghost, the
+  grid gets denser, and the 3D hero turns off hidden-line removal so every edge shows. A badge
+  and a screen-reader status announce it; `cad` again or Esc exits. Not persisted.
+- **Polish**: sections below the fold slide in as they scroll into view (rule line draws,
+  content settles 12 px; `SectionReveal.astro`); table rows and hardware cards get hover
+  states; the title block REV is now a small rotated stamp that thumps down when the plotter
+  intro finishes (its tooltip and screen-reader text add the build date).
+- **Accessibility pass**: axe-core 4 run on home (drawing, render, palette open in both modes),
+  a project sheet (both modes) and the 404: **0 violations** after fixes. Fixes: the logo link
+  is now named by its visible text; render-mode TODO amber darkened to `#7a5000` (it was
+  4.25:1 on the sunken panels); a global `[hidden]` rule. Tab order checked: skip link →
+  header → JUMP → hero buttons → BOM rows → contact → view switch; hidden fallback / unexploded
+  balloons are `visibility: hidden`, so they are not tab stops.
+- Intro frame times at 1280×800: p50 6.9 ms, p95 7.2 ms, worst 8.3 ms (this machine).
+
 ## Decisions
 
 1. **Section order and letters follow the page**: A–A Projects, B–B Hardware & Design,
@@ -129,11 +162,19 @@
 19. **Translead is shown as "Recent" (May–Jul 2026)**, not "Now".
 20. **Phone number from the resume is deliberately not on the site.** Email and
     LinkedIn are.
+21. **Crosshair is a native CSS cursor**, not a DOM element chasing the mouse, so it can never
+    lag; only the small coordinate readout is DOM.
+22. **Plotter intro hides only the chrome**, never the content, so it cannot delay the largest
+    paint. It plays once per browser-tab session (`sessionStorage` key `vvc-plotted`).
+23. **Section reveals only touch sections that start below the fold**, so nothing visible at
+    load ever blinks out.
+24. **The palette has no CAD-mode entry**, to keep the easter egg an easter egg.
 
 ## Contrast (WCAG AA, checked)
 
 Drawing: ink 13.5:1, muted 8.2:1, accent 7.5:1, TODO amber 10.0:1.
-Render: ink 13.4:1, muted 6.3:1, accent 5.8:1, TODO 4.8:1.
+Render: ink 13.4:1, muted 6.3:1, accent 5.8:1, TODO 5.7:1 (5.1:1 on the sunken panels).
+Lowest text pair across both modes and all three backgrounds: 5.07:1.
 
 ## Local machine note: Smart App Control
 
@@ -161,6 +202,11 @@ You'll see a harmless "WASI is an experimental feature" warning.
 - Video playback was tested with a clip recorded in the browser; no real project
   video exists yet.
 - SEO meta is minimal (title, description, canonical); full SEO is Wave 5.
+- Wave 4 checks were done with automated tools and scripted keyboard input, not with a real
+  screen reader; reduced motion is handled in code but could not be emulated here.
+- Keyboard users reach the 3D balloons only after scrolling the explode (before that they
+  are hidden); the BOM right below has the same links.
+- axe-core was installed with `--no-save` just for the audit; it is not a project dependency.
 
 ## Needed from Vismay
 
