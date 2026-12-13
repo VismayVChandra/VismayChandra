@@ -1,0 +1,129 @@
+---
+/**
+ * Drawing-style heading.
+ *   kind="section" -> SECTION A–A: TITLE   (cutting-plane marker)
+ *   kind="detail"  -> DETAIL B: TITLE      (detail circle marker)
+ *   kind="view"    -> VIEW 1: TITLE
+ * The prefix is decorative (aria-hidden), so screen readers just hear the title.
+ */
+interface Props {
+  kind?: 'section' | 'detail' | 'view';
+  letter: string;
+  title: string;
+  id?: string;
+  level?: 2 | 3;
+  /** Optional right-hand note, e.g. "SCALE 1:1" or "4 PARTS" */
+  note?: string;
+}
+const { kind = 'section', letter, title, id, level = 2, note } = Astro.props;
+const Tag = `h${level}` as 'h2' | 'h3';
+const prefix =
+  kind === 'section' ? `SECTION ${letter}–${letter}` : kind === 'detail' ? `DETAIL ${letter}` : `VIEW ${letter}`;
+---
+
+<div class="section-label" data-kind={kind}>
+  {
+    kind === 'section' ? (
+      <svg class="marker" width="34" height="30" viewBox="0 0 34 30" aria-hidden="true" focusable="false">
+        {/* cutting-plane line end: thick stub + arrow pointing in the viewing direction */}
+        <line class="thick" x1="2" y1="22" x2="2" y2="8" />
+        <line x1="2" y1="8" x2="22" y2="8" />
+        <path d="M30 8 l-8 -3.5 v7 z" />
+        <text x="22" y="23" text-anchor="middle">
+          {letter}
+        </text>
+      </svg>
+    ) : (
+      <svg class="marker" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+        <circle class="dashed" cx="15" cy="15" r="13.5" />
+        <text x="15" y="15" text-anchor="middle" dominant-baseline="central">
+          {letter}
+        </text>
+      </svg>
+    )
+  }
+  <Tag id={id} class="heading">
+    <span class="prefix" aria-hidden="true">{prefix}:</span>
+    <span class="title">{title}</span>
+  </Tag>
+  <span class="rule" aria-hidden="true"></span>
+  {note && <span class="note label">{note}</span>}
+</div>
+
+<style>
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
+  }
+
+  .marker {
+    flex: none;
+    color: var(--ink);
+  }
+
+  .marker line,
+  .marker circle {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.25;
+  }
+
+  .marker .thick {
+    stroke-width: 3;
+  }
+
+  .marker .dashed {
+    stroke-dasharray: 5 3;
+  }
+
+  .marker path {
+    fill: currentColor;
+  }
+
+  .marker text {
+    fill: currentColor;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .heading {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.6ch;
+    font-family: var(--font-mono);
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .prefix {
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .rule {
+    flex: 1;
+    min-width: var(--space-6);
+    height: 1px;
+    background: linear-gradient(90deg, var(--line) 60%, transparent);
+  }
+
+  .note {
+    flex: none;
+  }
+
+  @media (max-width: 520px) {
+    .heading {
+      font-size: var(--fs-md);
+    }
+
+    .note,
+    .rule {
+      display: none;
+    }
+  }
+</style>

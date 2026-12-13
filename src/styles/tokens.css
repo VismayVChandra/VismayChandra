@@ -1,0 +1,96 @@
+/*
+ * Design tokens.
+ * Two "materials" for the same sheet: drawing mode (default) and render mode.
+ * Switching is just swapping these variable sets via [data-mode] on <html>.
+ * All text/background pairs below were checked for WCAG AA (lowest is 4.76:1).
+ */
+
+:root,
+[data-mode='drawing'] {
+  color-scheme: dark;
+
+  --bg: #0b2545;            /* blueprint paper */
+  --bg-raised: #0e2d52;     /* cards, table header */
+  --bg-sunken: #091f3b;     /* hero viewport, photo slot */
+  --ink: #e8f1ff;           /* primary text + strong linework  13.5:1 */
+  --ink-muted: #a9bfdd;     /* secondary text                    8.2:1 */
+  --accent: #5bc0eb;        /* highlight, focus, links           7.5:1 */
+  --accent-ink: #0b2545;    /* text on accent fills */
+  --todo: #ffc857;          /* placeholder markers              10.0:1 */
+
+  --line: rgb(232 241 255 / 0.55);
+  --line-faint: rgb(232 241 255 / 0.22);
+  --line-strong: #e8f1ff;
+  --grid-minor: rgb(91 192 235 / 0.07);
+  --grid-major: rgb(91 192 235 / 0.15);
+
+  --part-fill: transparent; /* render mode gives parts solid fills */
+  --shadow: none;
+}
+
+[data-mode='render'] {
+  color-scheme: light;
+
+  --bg: #e9e6e1;            /* warm grey studio backdrop */
+  --bg-raised: #f6f4f1;
+  --bg-sunken: #dedad3;
+  --ink: #1a1e24;           /* 13.4:1 */
+  --ink-muted: #4a5260;     /*  6.3:1 */
+  --accent: #0a5c8a;        /*  5.8:1 */
+  --accent-ink: #ffffff;
+  --todo: #8a5a00;          /*  4.8:1 */
+
+  --line: rgb(26 30 36 / 0.45);
+  --line-faint: rgb(26 30 36 / 0.16);
+  --line-strong: #1a1e24;
+  --grid-minor: rgb(26 30 36 / 0.035);
+  --grid-major: rgb(26 30 36 / 0.07);
+
+  --part-fill: #cfd6de;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 6px 20px rgb(0 0 0 / 0.06);
+}
+
+:root {
+  /* Type */
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --fs-xs: 0.6875rem;  /* 11px: zone markers, tiny labels */
+  --fs-sm: 0.75rem;    /* 12px: mono labels */
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: clamp(1.25rem, 1rem + 1vw, 1.5rem);
+  --fs-xl: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
+
+  --tracking-label: 0.08em;
+
+  /* Strokes */
+  --stroke-thin: 1px;
+  --stroke-med: 1.5px;
+
+  /* Sheet geometry */
+  --gutter: 22px;         /* margin between viewport edge and inner border */
+  --frame-pad: clamp(1rem, 3vw, 2.5rem);
+  --content-max: 1120px;
+  --titleblock-h: 84px;   /* desktop title block height (used for bottom padding) */
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  --radius: 2px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --gutter: 14px;
+    --titleblock-h: 30px;
+  }
+}

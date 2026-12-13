@@ -1,0 +1,51 @@
+---
+/**
+ * Balloon callout: a numbered circle, as used to tag parts on an assembly drawing.
+ * Decorative by default; pass `label` when the balloon carries meaning on its own.
+ */
+interface Props {
+  n: string | number;
+  size?: number;
+  label?: string;
+  class?: string;
+}
+const { n, size = 28, label, class: className } = Astro.props;
+const c = size / 2;
+const fontSize = Math.round(size * (String(n).length > 2 ? 0.32 : 0.42));
+---
+
+<svg
+  class:list={['balloon', className]}
+  width={size}
+  height={size}
+  viewBox={`0 0 ${size} ${size}`}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+>
+  <circle cx={c} cy={c} r={c - 1} />
+  <text x={c} y={c} text-anchor="middle" dominant-baseline="central" style={`font-size:${fontSize}px`}>
+    {n}
+  </text>
+</svg>
+
+<style>
+  .balloon {
+    flex: none;
+    color: var(--ink);
+  }
+
+  circle {
+    fill: var(--bg);
+    stroke: currentColor;
+    stroke-width: 1.25;
+    transition: stroke 0.15s var(--ease), fill 0.15s var(--ease);
+  }
+
+  text {
+    fill: currentColor;
+    font-family: var(--font-mono);
+    font-weight: 500;
+  }
+</style>

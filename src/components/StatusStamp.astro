@@ -1,0 +1,42 @@
+---
+/** Small rubber-stamp style status marker (LIVE, IN DEV, TODO…). */
+import { isTodo } from '../lib/data';
+
+interface Props {
+  status: string;
+}
+const { status } = Astro.props;
+const s = status.trim().toLowerCase();
+const tone = isTodo(status) ? 'todo' : s === 'live' || s === 'ongoing' ? 'live' : 'muted';
+---
+
+<span class="stamp" data-tone={tone}>{status}</span>
+
+<style>
+  .stamp {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border: var(--stroke-thin) solid currentColor;
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    line-height: 1.5;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  [data-tone='live'] {
+    color: var(--accent);
+  }
+
+  [data-tone='todo'] {
+    color: var(--todo);
+    border-style: dashed;
+  }
+
+  [data-tone='muted'] {
+    color: var(--ink-muted);
+  }
+</style>

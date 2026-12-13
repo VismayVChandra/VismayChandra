@@ -1,0 +1,14 @@
+---
+/** Renders a data value, flagging TODO placeholders so they are easy to spot and fill in. */
+import { isTodo } from '../lib/data';
+
+interface Props {
+  value: string | undefined | null;
+  fallback?: string;
+}
+const { value, fallback = '—' } = Astro.props;
+const text = value && value.trim() !== '' ? value : fallback;
+const todo = isTodo(text);
+---
+
+{todo ? <span class="todo" title="Placeholder: fill this in the data file">{text}</span> : text}

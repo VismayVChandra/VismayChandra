@@ -1,0 +1,96 @@
+---
+/**
+ * Dimension line with extension lines, arrowheads and a centred value.
+ * Horizontal lines stretch to their container's width; vertical ones to its height.
+ * Coordinates use percentages and nested <svg x="100%"> so arrowheads and text
+ * never distort, whatever the container size.
+ */
+interface Props {
+  label: string;
+  orientation?: 'horizontal' | 'vertical';
+  /** Extension-line length in px (the dimension line sits in the middle). */
+  extent?: number;
+  class?: string;
+}
+const { label, orientation = 'horizontal', extent = 20, class: className } = Astro.props;
+const mid = extent / 2;
+// IBM Plex Mono advance width is 0.6em; 11px text, plus padding either side.
+const textW = Math.ceil(label.length * 11 * 0.6) + 12;
+const textH = 14;
+const a = 7; // arrowhead length
+const b = 2.75; // arrowhead half-width
+---
+
+{
+  orientation === 'horizontal' ? (
+    <svg class:list={['dim', className]} width="100%" height={extent} aria-hidden="true" focusable="false">
+      <line class="ext" x1="0.5" y1="0" x2="0.5" y2={extent} />
+      <svg x="100%" overflow="visible">
+        <line class="ext" x1="-0.5" y1="0" x2="-0.5" y2={extent} />
+        <path d={`M-0.5 ${mid} l${-a} ${-b} v${b * 2} z`} />
+      </svg>
+      <line x1="0" y1={mid} x2="100%" y2={mid} />
+      <path d={`M0.5 ${mid} l${a} ${-b} v${b * 2} z`} />
+      <rect x="50%" y={mid - textH / 2} width={textW} height={textH} transform={`translate(${-textW / 2} 0)`} />
+      <text x="50%" y={mid} text-anchor="middle" dominant-baseline="central">
+        {label}
+      </text>
+    </svg>
+  ) : (
+    <svg class:list={['dim', 'dim--v', className]} width={extent} height="100%" aria-hidden="true" focusable="false">
+      <line class="ext" x1="0" y1="0.5" x2={extent} y2="0.5" />
+      <svg y="100%" overflow="visible">
+        <line class="ext" x1="0" y1="-0.5" x2={extent} y2="-0.5" />
+        <path d={`M${mid} -0.5 l${-b} ${-a} h${b * 2} z`} />
+      </svg>
+      <line x1={mid} y1="0" x2={mid} y2="100%" />
+      <path d={`M${mid} 0.5 l${-b} ${a} h${b * 2} z`} />
+      <g transform={`translate(${mid} 0)`}>
+        <svg y="50%" overflow="visible">
+          <g transform="rotate(-90)">
+            <rect x={-textW / 2} y={-textH / 2} width={textW} height={textH} />
+            <text x="0" y="0" text-anchor="middle" dominant-baseline="central">
+              {label}
+            </text>
+          </g>
+        </svg>
+      </g>
+    </svg>
+  )
+}
+
+<style>
+  .dim {
+    display: block;
+    color: var(--line);
+  }
+
+  .dim--v {
+    min-height: 60px;
+  }
+
+  line {
+    stroke: currentColor;
+    stroke-width: 1;
+    shape-rendering: crispEdges;
+  }
+
+  .ext {
+    stroke: var(--line-faint);
+  }
+
+  path {
+    fill: currentColor;
+  }
+
+  rect {
+    fill: var(--bg);
+  }
+
+  text {
+    fill: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+</style>

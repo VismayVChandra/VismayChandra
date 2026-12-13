@@ -1,0 +1,73 @@
+---
+/**
+ * Leader line: a short horizontal shoulder, then a straight run to the target,
+ * ending in a dot (pointing at a surface) or an arrowhead (pointing at an edge).
+ * Draws from the top-left to the bottom-right of its box; use `flip` to mirror.
+ */
+interface Props {
+  width?: number;
+  height?: number;
+  shoulder?: number;
+  terminal?: 'dot' | 'arrow';
+  flip?: 'none' | 'x' | 'y' | 'xy';
+  class?: string;
+}
+const {
+  width = 80,
+  height = 40,
+  shoulder = 14,
+  terminal = 'dot',
+  flip = 'none',
+  class: className,
+} = Astro.props;
+
+const sx = flip.includes('x') ? -1 : 1;
+const sy = flip.includes('y') ? -1 : 1;
+const transform =
+  flip === 'none' ? undefined : `translate(${sx < 0 ? width : 0} ${sy < 0 ? height : 0}) scale(${sx} ${sy})`;
+
+const y0 = 0.5;
+const end = { x: width - 1, y: height - 1 };
+const angle = Math.atan2(end.y - y0, end.x - shoulder);
+const a = 7;
+const b = 2.75;
+const arrow = [
+  [end.x, end.y],
+  [end.x - a * Math.cos(angle) + b * Math.sin(angle), end.y - a * Math.sin(angle) - b * Math.cos(angle)],
+  [end.x - a * Math.cos(angle) - b * Math.sin(angle), end.y - a * Math.sin(angle) + b * Math.cos(angle)],
+]
+  .map((p) => p.map((v) => v.toFixed(2)).join(' '))
+  .join(' L');
+---
+
+<svg
+  class:list={['leader', className]}
+  width={width}
+  height={height}
+  viewBox={`0 0 ${width} ${height}`}
+  aria-hidden="true"
+  focusable="false"
+>
+  <g transform={transform}>
+    <polyline points={`0,${y0} ${shoulder},${y0} ${end.x},${end.y}`} />
+    {terminal === 'dot' ? <circle cx={end.x} cy={end.y} r="2.25" /> : <path d={`M${arrow} Z`} />}
+  </g>
+</svg>
+
+<style>
+  .leader {
+    flex: none;
+    color: var(--line);
+  }
+
+  polyline {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+  }
+
+  circle,
+  path {
+    fill: currentColor;
+  }
+</style>
