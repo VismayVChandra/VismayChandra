@@ -1,0 +1,164 @@
+---
+/**
+ * Title block, fixed in the bottom-right corner like a real drawing sheet.
+ * On phones it collapses into a one-line strip along the bottom edge.
+ * Wave 2 adds the drawing/render toggle into the reserved `mode` cell.
+ */
+import { site } from '../../lib/data';
+import { getRev } from '../../lib/rev';
+
+interface Props {
+  title?: string;
+  sheet?: number;
+  of?: number;
+  scale?: string;
+}
+const { title = 'Portfolio Assembly', sheet = 1, of = 1, scale = '1:1' } = Astro.props;
+const rev = getRev();
+---
+
+<footer class="title-block" aria-label="Drawing title block">
+  <dl class="tb-grid">
+    <div class="cell cell--drawn">
+      <dt>Drawn by</dt>
+      <dd>{site.name}</dd>
+    </div>
+    <div class="cell cell--title">
+      <dt>Title</dt>
+      <dd>{title}</dd>
+    </div>
+    <div class="cell cell--sheet">
+      <dt>Sheet</dt>
+      <dd>{sheet} of {of}</dd>
+    </div>
+    <div class="cell cell--scale">
+      <dt>Scale</dt>
+      <dd>{scale}</dd>
+    </div>
+    <div class="cell cell--rev">
+      <dt>Rev</dt>
+      <dd>{rev}</dd>
+    </div>
+    <div class="cell cell--mode" aria-hidden="true">
+      <!-- Wave 2: drawing / render mode switch lives here -->
+      <dt>View</dt>
+      <dd>Wireframe</dd>
+    </div>
+  </dl>
+</footer>
+
+<style>
+  .title-block {
+    position: fixed;
+    right: var(--gutter);
+    bottom: var(--gutter);
+    z-index: 45;
+    width: min(440px, calc(100vw - var(--gutter) * 2));
+    height: var(--titleblock-h);
+    background: var(--bg);
+    border-top: var(--stroke-med) solid var(--line-strong);
+    border-left: var(--stroke-med) solid var(--line-strong);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+  }
+
+  .tb-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 0.7fr 0.9fr;
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas:
+      'drawn drawn title title'
+      'sheet scale rev mode';
+    height: 100%;
+  }
+
+  .cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 0 var(--space-2);
+    border-right: var(--stroke-thin) solid var(--line);
+    border-bottom: var(--stroke-thin) solid var(--line);
+  }
+
+  .cell--drawn { grid-area: drawn; }
+  .cell--title { grid-area: title; border-right: 0; }
+  .cell--sheet { grid-area: sheet; border-bottom: 0; }
+  .cell--scale { grid-area: scale; border-bottom: 0; }
+  .cell--rev   { grid-area: rev; border-bottom: 0; }
+  .cell--mode  { grid-area: mode; border: 0; }
+
+  dt {
+    font-size: 9px;
+    letter-spacing: var(--tracking-label);
+    color: var(--ink-muted);
+    line-height: 1.2;
+  }
+
+  dd {
+    overflow: hidden;
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .cell--mode dd {
+    color: var(--ink-muted);
+  }
+
+  /* ---- Phone: compact strip along the bottom edge ---- */
+  @media (max-width: 720px) {
+    .title-block {
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: auto;
+      border-left: 0;
+      border-top: var(--stroke-med) solid var(--line-strong);
+    }
+
+    .tb-grid {
+      display: flex;
+      align-items: stretch;
+      padding: 0 var(--gutter);
+    }
+
+    .cell {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.5ch;
+      padding: 0 var(--space-2);
+      border: 0;
+      border-right: var(--stroke-thin) solid var(--line-faint);
+    }
+
+    .cell:last-child {
+      border-right: 0;
+    }
+
+    /* keep the essentials: initials-length name, sheet and rev */
+    .cell--title,
+    .cell--scale,
+    .cell--mode {
+      display: none;
+    }
+
+    .cell--drawn {
+      flex: 1;
+      padding-left: 0;
+    }
+
+    .cell--drawn dt,
+    .cell--sheet dt {
+      display: none;
+    }
+
+    dd {
+      font-size: 10px;
+    }
+  }
+</style>

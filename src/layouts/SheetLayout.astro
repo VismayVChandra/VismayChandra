@@ -1,0 +1,70 @@
+---
+/**
+ * Base page: one drawing sheet. Frame + title block are fixed; content scrolls inside.
+ */
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource/ibm-plex-mono/latin-600.css';
+import '../styles/global.css';
+
+import SheetFrame from '../components/sheet/SheetFrame.astro';
+import SheetNav from '../components/sheet/SheetNav.astro';
+import TitleBlock from '../components/sheet/TitleBlock.astro';
+import { site } from '../lib/data';
+
+interface Props {
+  title?: string;
+  description?: string;
+  sheetTitle?: string;
+}
+
+const {
+  title = `${site.name}: ${site.role}`,
+  description = `${site.name} is a mechanical engineering student at ${site.education.short} and a developer who designs physical products and ships web and Android apps.`,
+  sheetTitle,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en" data-mode="drawing">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0b2545" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SheetFrame />
+    <div class="sheet">
+      <SheetNav />
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
+    </div>
+    <TitleBlock title={sheetTitle} />
+  </body>
+</html>
+
+<style>
+  .sheet {
+    /* content lives inside the inner border, clear of the title block */
+    padding: calc(var(--gutter) + var(--space-4)) calc(var(--gutter) + var(--frame-pad))
+      calc(var(--gutter) + var(--titleblock-h) + var(--space-12));
+  }
+
+  main {
+    max-width: var(--content-max);
+    margin-inline: auto;
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>

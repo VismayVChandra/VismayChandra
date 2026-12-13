@@ -1,0 +1,53 @@
+---
+/** Framed media area: shows the poster if one exists, otherwise an empty slot with centre marks. */
+import { hasUrl } from '../../lib/data';
+
+interface Props {
+  src?: string;
+  alt: string;
+  ratio?: string;
+  emptyLabel?: string;
+}
+const { src, alt, ratio = '16 / 10', emptyLabel = 'Image: TODO' } = Astro.props;
+---
+
+<div class="media" style={`aspect-ratio:${ratio}`}>
+  {
+    hasUrl(src) ? (
+      <img src={src} alt={alt} loading="lazy" decoding="async" />
+    ) : (
+      <>
+        <span class="centre-mark" aria-hidden="true" />
+        <span class="empty label todo" aria-hidden="true">
+          {emptyLabel}
+        </span>
+      </>
+    )
+  }
+</div>
+
+<style>
+  .media {
+    position: relative;
+    overflow: hidden;
+    border: var(--stroke-thin) solid var(--line-faint);
+    background: var(--bg-sunken);
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .empty {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    padding: var(--space-1) var(--space-2);
+    background: var(--bg-sunken);
+    font-size: var(--fs-xs);
+    white-space: nowrap;
+  }
+</style>

@@ -19,16 +19,35 @@
   },
   "bio": "TODO: 2–3 sentence bio in Vismay's own words. Placeholder: Mechanical engineering student at UVCE who spends half his time in CAD and the other half shipping web and Android apps. Currently designing medical devices at Translead Medtech.",
   "spec": [
-    { "key": "MATERIAL", "value": "Mechanical Engineer" },
-    { "key": "FINISH", "value": "Full-stack developer" },
-    { "key": "TOLERANCE", "value": "±0 excuses" },
-    { "key": "LOAD RATING", "value": "Ships under deadline" },
-    { "key": "OPERATING TEMP", "value": "Runs on chai" },
-    { "key": "ORIGIN", "value": "Bengaluru, IN" }
+    {
+      "key": "MATERIAL",
+      "value": "Mechanical Engineer"
+    },
+    {
+      "key": "FINISH",
+      "value": "Full-stack developer"
+    },
+    {
+      "key": "TOLERANCE",
+      "value": "±0 excuses"
+    },
+    {
+      "key": "LOAD RATING",
+      "value": "Ships under deadline"
+    },
+    {
+      "key": "OPERATING TEMP",
+      "value": "Runs on chai"
+    },
+    {
+      "key": "ORIGIN",
+      "value": "Bengaluru, IN"
+    }
   ],
   "photo": "",
   "email": "TODO@vismaychandra.com",
   "resume": "/resume.pdf",
+  "availability": "TODO: e.g. Open to internships, Summer 2027",
   "socials": {
     "linkedin": "TODO: https://www.linkedin.com/in/<handle>",
     "github": "TODO: https://github.com/<handle>",

@@ -1,0 +1,153 @@
+---
+/**
+ * The drawing border: a fixed double-line frame around the viewport with
+ * zone markers (1–6 along the top/bottom, A–D down the sides), like an ISO sheet.
+ * Purely decorative and pointer-transparent.
+ */
+const cols = ['1', '2', '3', '4', '5', '6'];
+const rows = ['A', 'B', 'C', 'D'];
+---
+
+<div class="sheet-frame" aria-hidden="true">
+  <div class="zones zones--top">{cols.map((c) => <span>{c}</span>)}</div>
+  <div class="zones zones--bottom">{cols.map((c) => <span>{c}</span>)}</div>
+  <div class="zones zones--left">{rows.map((r) => <span>{r}</span>)}</div>
+  <div class="zones zones--right">{rows.map((r) => <span>{r}</span>)}</div>
+  <span class="centring centring--top"></span>
+  <span class="centring centring--bottom"></span>
+  <span class="centring centring--left"></span>
+  <span class="centring centring--right"></span>
+</div>
+
+<style>
+  .sheet-frame {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    /* the margin band masks content scrolling underneath it */
+    border: var(--gutter) solid var(--bg);
+  }
+
+  /* inner (border) line */
+  .sheet-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: var(--stroke-med) solid var(--line-strong);
+  }
+
+  /* outer trim line */
+  .sheet-frame::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--gutter) * -1 + 5px);
+    border: var(--stroke-thin) solid var(--line-faint);
+  }
+
+  .zones {
+    position: absolute;
+    display: flex;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1;
+    color: var(--ink-muted);
+  }
+
+  .zones span {
+    display: grid;
+    flex: 1;
+    place-items: center;
+  }
+
+  /* zone divider ticks run from the border line out into the margin */
+  .zones--top,
+  .zones--bottom {
+    left: 0;
+    right: 0;
+    height: calc(var(--gutter) - 5px);
+  }
+
+  .zones--top {
+    top: calc(var(--gutter) * -1 + 5px);
+  }
+
+  .zones--bottom {
+    bottom: calc(var(--gutter) * -1 + 5px);
+  }
+
+  .zones--top span + span,
+  .zones--bottom span + span {
+    border-left: var(--stroke-thin) solid var(--line-faint);
+  }
+
+  .zones--left,
+  .zones--right {
+    top: 0;
+    bottom: 0;
+    width: calc(var(--gutter) - 5px);
+    flex-direction: column;
+  }
+
+  .zones--left {
+    left: calc(var(--gutter) * -1 + 5px);
+  }
+
+  .zones--right {
+    right: calc(var(--gutter) * -1 + 5px);
+  }
+
+  .zones--left span + span,
+  .zones--right span + span {
+    border-top: var(--stroke-thin) solid var(--line-faint);
+  }
+
+  /* centring marks: short heavy ticks at the middle of each edge */
+  .centring {
+    position: absolute;
+    background: var(--line-strong);
+  }
+
+  .centring--top,
+  .centring--bottom {
+    left: 50%;
+    width: 2px;
+    height: 10px;
+    translate: -50% 0;
+  }
+
+  .centring--top {
+    top: 0;
+  }
+
+  .centring--bottom {
+    bottom: 0;
+  }
+
+  .centring--left,
+  .centring--right {
+    top: 50%;
+    width: 10px;
+    height: 2px;
+    translate: 0 -50%;
+  }
+
+  .centring--left {
+    left: 0;
+  }
+
+  .centring--right {
+    right: 0;
+  }
+
+  @media (max-width: 720px) {
+    .zones {
+      font-size: 8px;
+    }
+
+    /* the bottom band is covered by the compact title strip on phones */
+    .zones--bottom {
+      display: none;
+    }
+  }
+</style>

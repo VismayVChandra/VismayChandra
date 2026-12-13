@@ -1,0 +1,191 @@
+---
+/**
+ * Hero: name + role on the left, assembly viewport on the right.
+ * The viewport is an empty placeholder in Wave 1; Wave 3 mounts the Three.js
+ * exploded assembly (or the SVG fallback) into [data-hero-viewport].
+ */
+import DimensionLine from '../drawing/DimensionLine.astro';
+import { projects, site } from '../../lib/data';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="copy">
+    <p class="label">View 1 · General arrangement</p>
+    <h1 id="hero-title">{site.name}</h1>
+    <p class="role">{site.role}</p>
+    <p class="tagline">{site.tagline}</p>
+    <ul class="facts" role="list">
+      <li>
+        <span class="label">Study</span>
+        {site.education.degree} · {site.education.short} · {site.education.year}
+      </li>
+      <li>
+        <span class="label">Now</span>
+        {site.currentRole.title} · {site.currentRole.org}
+      </li>
+    </ul>
+    <div class="cta">
+      <a class="btn btn--primary" href="#projects">Parts list ↓</a>
+      <a class="btn" href="#contact">Contact</a>
+    </div>
+  </div>
+
+  <figure class="viewport-wrap">
+    <div class="viewport drawing-frame" data-hero-viewport>
+      <span class="corner corner--tl label">View 2</span>
+      <span class="corner corner--tr label">Iso · 1:1</span>
+      <span class="axis axis--v" aria-hidden="true"></span>
+      <span class="axis axis--h" aria-hidden="true"></span>
+      <span class="placeholder label" aria-hidden="true">[ Assembly viewport ]</span>
+    </div>
+    <DimensionLine label={`${projects.length} PARTS · EXPLODED ON SCROLL`} class="viewport-dim" />
+    <figcaption class="visually-hidden">
+      Exploded assembly of {projects.length} parts, one per project. The parts list below
+      describes each one.
+    </figcaption>
+  </figure>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: var(--space-12);
+    min-height: min(78vh, 760px);
+    margin-bottom: var(--space-24);
+  }
+
+  .copy > .label {
+    margin-bottom: var(--space-4);
+  }
+
+  h1 {
+    font-size: var(--fs-xl);
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+  }
+
+  .role {
+    margin-top: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--fs-md);
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+
+  .tagline {
+    max-width: 38ch;
+    margin-top: var(--space-6);
+    font-size: var(--fs-md);
+    color: var(--ink-muted);
+  }
+
+  .facts {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+    padding: var(--space-4) 0 0;
+    border-top: var(--stroke-thin) dashed var(--line-faint);
+    list-style: none;
+    font-size: 0.9375rem;
+  }
+
+  .facts .label {
+    display: inline-block;
+    min-width: 6ch;
+    margin-right: var(--space-2);
+  }
+
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+  }
+
+  .viewport-wrap {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .viewport {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    max-height: 70vh;
+    background: var(--bg-sunken);
+    overflow: hidden;
+  }
+
+  /* dash-dot centre lines, as on a drawing */
+  .axis {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .axis--v {
+    top: 6%;
+    bottom: 6%;
+    left: 50%;
+    width: 1px;
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--line) 0 18px,
+      transparent 18px 22px,
+      var(--line) 22px 25px,
+      transparent 25px 29px
+    );
+  }
+
+  .axis--h {
+    left: 6%;
+    right: 6%;
+    top: 50%;
+    height: 1px;
+    background: repeating-linear-gradient(
+      to right,
+      var(--line-faint) 0 18px,
+      transparent 18px 22px,
+      var(--line-faint) 22px 25px,
+      transparent 25px 29px
+    );
+  }
+
+  .corner {
+    position: absolute;
+    font-size: var(--fs-xs);
+  }
+
+  .corner--tl {
+    top: var(--space-3);
+    left: var(--space-3);
+  }
+
+  .corner--tr {
+    top: var(--space-3);
+    right: var(--space-3);
+  }
+
+  .placeholder {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    padding: var(--space-1) var(--space-3);
+    background: var(--bg-sunken);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+      min-height: 0;
+      margin-bottom: var(--space-16);
+    }
+
+    .viewport {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

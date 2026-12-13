@@ -1,0 +1,213 @@
+---
+/**
+ * Contact, styled as a drawing's revision table plus an approval stamp.
+ * Links with TODO placeholders are shown as TODO text rather than broken hrefs.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import SectionLabel from '../drawing/SectionLabel.astro';
+import Val from '../Val.astro';
+import { hasUrl, isTodo, site } from '../../lib/data';
+
+const resumeExists =
+  hasUrl(site.resume) && fs.existsSync(path.join(process.cwd(), 'public', site.resume.replace(/^\//, '')));
+
+const emailOk = hasUrl(site.email) && !/^TODO@/i.test(site.email);
+
+const rows: { rev: string; channel: string; value: string; href?: string; external?: boolean; download?: boolean }[] = [
+  { rev: 'A', channel: 'Email', value: emailOk ? site.email : `TODO: email (${site.email})`, href: emailOk ? `mailto:${site.email}` : undefined },
+  { rev: 'B', channel: 'LinkedIn', value: site.socials.linkedin, href: hasUrl(site.socials.linkedin) ? site.socials.linkedin : undefined, external: true },
+  { rev: 'C', channel: 'GitHub', value: site.socials.github, href: hasUrl(site.socials.github) ? site.socials.github : undefined, external: true },
+  { rev: 'D', channel: 'Play Store', value: site.socials.playStore, href: hasUrl(site.socials.playStore) ? site.socials.playStore : undefined, external: true },
+  {
+    rev: 'E',
+    channel: 'Resume',
+    value: resumeExists ? 'Download PDF' : `TODO: add public${site.resume}`,
+    href: resumeExists ? site.resume : undefined,
+    download: true,
+  },
+];
+
+const prettyUrl = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+---
+
+<section id="contact" class="contact-section" aria-labelledby="contact-title">
+  <SectionLabel kind="detail" letter="D" title="Contact" id="contact-title" />
+
+  <div class="contact-grid">
+    <table class="rev-table">
+      <caption class="label">Revisions · how to reach me</caption>
+      <thead>
+        <tr>
+          <th scope="col">Rev</th>
+          <th scope="col">Channel</th>
+          <th scope="col">Address</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((r) => (
+            <tr>
+              <td class="rev mono">{r.rev}</td>
+              <th scope="row">{r.channel}</th>
+              <td class="addr">
+                {r.href ? (
+                  <a
+                    href={r.href}
+                    {...(r.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    {...(r.download ? { download: '' } : {})}
+                  >
+                    {r.external ? prettyUrl(r.value) : r.value}
+                    {r.external && <span aria-hidden="true"> ↗</span>}
+                    {r.external && <span class="visually-hidden"> (opens in a new tab)</span>}
+                  </a>
+                ) : (
+                  <Val value={r.value} />
+                )}
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+
+    <div class="stamp-box" role="note" aria-label="Availability">
+      <div class="stamp-row">
+        <span class="label">Checked</span>
+        <span class="mono">VVC</span>
+      </div>
+      <div class="stamp-row">
+        <span class="label">Approved</span>
+        <span class="mono">VVC</span>
+      </div>
+      <p class:list={['stamp', { 'stamp--todo': isTodo(site.availability) }]}>
+        {site.availability}
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-section {
+    margin-bottom: var(--space-12);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .rev-table {
+    width: 100%;
+    border: var(--stroke-med) solid var(--line);
+    background: var(--bg-raised);
+    box-shadow: var(--shadow);
+  }
+
+  caption {
+    padding-bottom: var(--space-2);
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: var(--stroke-thin) solid var(--line-faint);
+    text-align: left;
+  }
+
+  th + td,
+  td + th {
+    border-left: var(--stroke-thin) solid var(--line-faint);
+  }
+
+  thead th {
+    border-bottom: var(--stroke-med) solid var(--line);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  thead th + th {
+    border-left: var(--stroke-thin) solid var(--line-faint);
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  .rev {
+    width: 1%;
+    text-align: center;
+    color: var(--ink-muted);
+  }
+
+  tbody th {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .addr {
+    overflow-wrap: anywhere;
+  }
+
+  .addr a {
+    display: inline-block;
+    padding-block: var(--space-1);
+  }
+
+  .stamp-box {
+    display: grid;
+    border: var(--stroke-med) solid var(--line);
+    background: var(--bg-raised);
+    box-shadow: var(--shadow);
+  }
+
+  .stamp-row {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-2) var(--space-4);
+    border-bottom: var(--stroke-thin) solid var(--line-faint);
+  }
+
+  .stamp {
+    margin: var(--space-6) var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border: 2px solid var(--accent);
+    border-radius: 4px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-align: center;
+    text-transform: uppercase;
+    rotate: -3deg;
+  }
+
+  .stamp--todo {
+    border-style: dashed;
+    border-color: var(--todo);
+    color: var(--todo);
+    rotate: none;
+    font-size: var(--fs-sm);
+    text-transform: none;
+  }
+
+  @media (max-width: 860px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    th,
+    td {
+      padding: var(--space-2) var(--space-3);
+    }
+  }
+</style>

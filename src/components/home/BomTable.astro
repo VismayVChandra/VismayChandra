@@ -1,0 +1,305 @@
+---
+/**
+ * Bill of Materials: the accessible, no-3D way to browse every project.
+ * Rows carry data-slug / data-part so Wave 3 can sync hover with the 3D parts.
+ * On phones each row reflows into a card (explicit ARIA roles keep table semantics).
+ */
+import Balloon from '../drawing/Balloon.astro';
+import SectionLabel from '../drawing/SectionLabel.astro';
+import StatusStamp from '../StatusStamp.astro';
+import Val from '../Val.astro';
+import { isTodo, primaryLink, projects } from '../../lib/data';
+---
+
+<section id="projects" class="bom-section" aria-labelledby="projects-title">
+  <SectionLabel letter="A" title="Projects" id="projects-title" note={`${projects.length} parts · software`} />
+  <p class="intro">
+    Bill of materials. Every part in the assembly above is something I have built and shipped.
+  </p>
+
+  <div class="bom-wrap drawing-frame">
+    <table class="bom" role="table">
+      <caption class="visually-hidden">Bill of materials: software projects</caption>
+      <thead role="rowgroup">
+        <tr role="row">
+          <th role="columnheader" scope="col" class="c-item">Item no.</th>
+          <th role="columnheader" scope="col" class="c-part">Part no.</th>
+          <th role="columnheader" scope="col" class="c-name">Name</th>
+          <th role="columnheader" scope="col" class="c-desc">Description</th>
+          <th role="columnheader" scope="col" class="c-stack">Stack</th>
+          <th role="columnheader" scope="col" class="c-status">Status</th>
+          <th role="columnheader" scope="col" class="c-link">Link</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {
+          projects.map((p, i) => {
+            const link = primaryLink(p);
+            const stack = p.stack.filter((s) => s.trim() !== '');
+            return (
+              <tr role="row" data-slug={p.slug} data-part={p.part}>
+                <td role="cell" class="c-item">
+                  <Balloon n={i + 1} label={`Item ${i + 1}`} />
+                </td>
+                <td role="cell" class="c-part mono">
+                  {p.partNo}
+                </td>
+                <th role="rowheader" scope="row" class="c-name">
+                  {p.name}
+                </th>
+                <td role="cell" class="c-desc" data-label="Description">
+                  <Val value={p.tagline} />
+                </td>
+                <td role="cell" class="c-stack" data-label="Stack">
+                  {stack.length === 0 || stack.every(isTodo) ? (
+                    <Val value={stack[0] ?? ''} />
+                  ) : (
+                    <ul class="chips" role="list">
+                      {stack.map((s) => (
+                        <li>
+                          <Val value={s} />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </td>
+                <td role="cell" class="c-status" data-label="Status">
+                  <StatusStamp status={p.status} />
+                </td>
+                <td role="cell" class="c-link" data-label="Link">
+                  {link ? (
+                    <a href={link.href} target="_blank" rel="noopener noreferrer">
+                      {link.label} <span aria-hidden="true">↗</span>
+                      <span class="visually-hidden">: {p.name} (opens in a new tab)</span>
+                    </a>
+                  ) : (
+                    <span class="muted" aria-label="No link yet">—</span>
+                  )}
+                </td>
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .bom-section {
+    margin-bottom: var(--space-24);
+  }
+
+  .intro {
+    max-width: 60ch;
+    margin: calc(var(--space-6) * -1) 0 var(--space-6);
+    color: var(--ink-muted);
+  }
+
+  .bom-wrap {
+    overflow-x: auto;
+  }
+
+  .bom {
+    width: 100%;
+    font-size: 0.9375rem;
+  }
+
+  th,
+  td {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: var(--stroke-thin) solid var(--line-faint);
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  td + td,
+  td + th,
+  th + td,
+  th + th {
+    border-left: var(--stroke-thin) solid var(--line-faint);
+  }
+
+  thead th {
+    background: var(--bg-raised);
+    border-bottom: var(--stroke-med) solid var(--line);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  tbody tr {
+    transition: background-color 0.15s var(--ease);
+  }
+
+  /* .is-active is set by the 3D view in Wave 3 for two-way hover sync */
+  tbody tr:hover,
+  tbody tr.is-active {
+    background: rgb(91 192 235 / 0.08);
+  }
+
+  tbody tr:hover :global(.balloon),
+  tbody tr.is-active :global(.balloon) {
+    color: var(--accent);
+  }
+
+  .c-item {
+    width: 1%;
+  }
+
+  .c-part {
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+  }
+
+  tbody .c-name {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .c-desc {
+    min-width: 22ch;
+    color: var(--ink-muted);
+  }
+
+  .c-status,
+  .c-link {
+    white-space: nowrap;
+  }
+
+  .c-link a {
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    letter-spacing: var(--tracking-label);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    padding: 0;
+    list-style: none;
+  }
+
+  .chips li {
+    padding: 0 0.4rem;
+    border: var(--stroke-thin) solid var(--line-faint);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    line-height: 1.7;
+    white-space: nowrap;
+  }
+
+  .muted {
+    color: var(--ink-muted);
+  }
+
+  /* ---- Phone / narrow tablet: each row becomes a card ---- */
+  @media (max-width: 760px) {
+    .bom-wrap {
+      overflow: visible;
+      border: 0;
+      background: none;
+      box-shadow: none;
+    }
+
+    .bom,
+    .bom tbody,
+    .bom tr,
+    .bom th,
+    .bom td {
+      display: block;
+    }
+
+    .bom thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+
+    .bom tbody {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .bom tr {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas:
+        "item name part"
+        "desc desc desc"
+        "stack stack stack"
+        "status status status"
+        "link link link";
+      align-items: center;
+      gap: var(--space-2) var(--space-3);
+      padding: var(--space-4);
+      border: var(--stroke-thin) solid var(--line);
+      background: var(--bg-raised);
+      box-shadow: var(--shadow);
+    }
+
+    .bom th,
+    .bom td {
+      padding: 0;
+      border: 0 !important;
+    }
+
+    .c-item {
+      grid-area: item;
+      width: auto;
+    }
+
+    .c-name {
+      grid-area: name;
+      font-size: var(--fs-md);
+    }
+
+    .c-part {
+      grid-area: part;
+      color: var(--ink-muted);
+    }
+
+    .c-desc { grid-area: desc; }
+    .c-stack { grid-area: stack; }
+    .c-status { grid-area: status; }
+    .c-link { grid-area: link; }
+
+    .c-desc {
+      min-width: 0;
+    }
+
+    .c-stack::before,
+    .c-status::before,
+    .c-link::before {
+      content: attr(data-label);
+      display: inline-block;
+      min-width: 9ch;
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .c-stack {
+      display: flex;
+      align-items: baseline;
+    }
+
+    .c-link a {
+      display: inline-block;
+      padding-block: var(--space-2);
+    }
+  }
+</style>
