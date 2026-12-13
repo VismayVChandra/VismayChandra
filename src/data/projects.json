@@ -8,26 +8,30 @@
     "partNo": "JC-001",
     "name": "jokercad",
     "tagline": "Describe a part in words and get a working CAD model back.",
-    "description": "jokercad turns a text description into a CAD model. Each build runs AI generation with automatic repair attempts (up to 3) and vision-based checks of the result, and the generated code runs in a sandbox. Built for makers, engineers and 3D-printing users.",
+    "description": "jokercad turns a text description into a CAD model. A FastAPI backend has Groq write build123d (OpenCascade) code, runs it in a sandbox with automatic repair attempts (up to 3), and Gemini checks the result visually before it appears in a three.js viewer. Built for makers, engineers and 3D-printing users. Phase 1 is built; reliability work and the eval suite are in progress.",
     "type": [
       "Web app",
       "AI tool"
     ],
     "stack": [
-      "Gemini API",
-      "Sandboxed code execution",
-      "TODO: rest of stack"
+      "Python",
+      "FastAPI",
+      "build123d (OpenCascade)",
+      "three.js viewer",
+      "Groq (generation)",
+      "Gemini (visual check)",
+      "Sandboxed code execution"
     ],
     "highlights": [
       "18 test files plus an eval suite",
       "Sandboxed code execution",
       "Self-repair loop (up to 3 attempts) with vision checks"
     ],
-    "status": "TODO: e.g. Beta",
+    "status": "In development",
     "links": {
       "live": "TODO: planned https://jokercad.vismaychandra.com",
       "playStore": "",
-      "github": "TODO"
+      "github": "https://github.com/VismayVChandra/jokercad"
     },
     "part": "bracket",
     "featured": true,
@@ -62,9 +66,9 @@
     ],
     "status": "In development",
     "links": {
-      "live": "TODO: planned https://hexagon.vismaychandra.com",
-      "playStore": "TODO",
-      "github": "TODO"
+      "live": "https://hexagon-gilt.vercel.app",
+      "playStore": "",
+      "github": "https://github.com/VismayVChandra/Hexagon"
     },
     "part": "hexnut",
     "featured": true,
@@ -102,8 +106,8 @@
     "status": "Live on Google Play",
     "links": {
       "live": "",
-      "playStore": "TODO",
-      "github": "TODO"
+      "playStore": "https://play.google.com/store/apps/details?id=com.innself.marketplace",
+      "github": "https://github.com/VismayVChandra/innselfpro"
     },
     "part": "spring",
     "featured": true,
@@ -118,12 +122,15 @@
     "partNo": "MC-004",
     "name": "MahaCode",
     "tagline": "A free AI coding agent that runs entirely on your own machine.",
-    "description": "MahaCode is a local coding agent, currently at v0.2. It is free by design and runs locally, with no cloud costs.",
+    "description": "MahaCode is a local AI coding agent, currently at v0.2: a TypeScript/Node command-line tool and an Electron desktop app that run local models through Ollama. Free by design, with no cloud costs.",
     "type": [
       "Developer tool (local)"
     ],
     "stack": [
-      "TODO"
+      "TypeScript",
+      "Node.js CLI",
+      "Electron desktop app",
+      "Ollama (local models)"
     ],
     "highlights": [
       "5 test files plus benchmark and stress tests"
@@ -132,7 +139,7 @@
     "links": {
       "live": "",
       "playStore": "",
-      "github": "TODO"
+      "github": "https://github.com/VismayVChandra/MahaCode"
     },
     "part": "shaft",
     "featured": true,
@@ -152,8 +159,11 @@
       "Web app"
     ],
     "stack": [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
       "Supabase (Postgres + RLS)",
-      "TODO: frontend"
+      "Vercel"
     ],
     "highlights": [
       "About 20k lines of code",
@@ -163,7 +173,7 @@
     "links": {
       "live": "TODO: planned https://damaru.vismaychandra.com",
       "playStore": "",
-      "github": "TODO"
+      "github": "https://github.com/VismayVChandra/damaru"
     },
     "part": "drum",
     "featured": true,
@@ -183,18 +193,21 @@
       "Mobile app (Android, iOS planned)"
     ],
     "stack": [
-      "Supabase (Postgres + RLS)",
-      "TODO"
+      "React Native + Expo (TypeScript, Expo Router)",
+      "Supabase (Postgres, realtime, Edge Functions)",
+      "OpenStreetMap + Leaflet",
+      "Nominatim search",
+      "Expo push notifications"
     ],
     "highlights": [
       "20-table data model with row-level security",
       "Strong documentation"
     ],
-    "status": "TODO: e.g. prototype / pilot-ready",
+    "status": "Prototype",
     "links": {
-      "live": "TODO",
+      "live": "",
       "playStore": "",
-      "github": "TODO"
+      "github": "https://github.com/VismayVChandra/busgo"
     },
     "part": "bearing",
     "featured": true,
@@ -209,13 +222,19 @@
     "partNo": "SG-007",
     "name": "sugam",
     "tagline": "Making bank and government services accessible to everyone.",
-    "description": "A hackathon-built accessibility layer for banking and government portals, demonstrated with mock portals and backed by strong pitch documents.",
+    "description": "An accessibility layer for banking and government portals, built in a 24-hour hackathon (Accessibility & Inclusive Technology track). A voice assistant and document simplifier run on Groq, with OCR for scanned forms; demonstrated on mock portals and backed by strong pitch documents.",
     "type": [
       "Web app",
       "Hackathon project"
     ],
     "stack": [
-      "TODO"
+      "React 19",
+      "Vite",
+      "TypeScript",
+      "PWA",
+      "Supabase",
+      "Groq (voice assistant, document simplifying)",
+      "Tesseract.js OCR"
     ],
     "highlights": [
       "Full pitch documentation",
@@ -225,7 +244,7 @@
     "links": {
       "live": "TODO: demo",
       "playStore": "",
-      "github": "TODO"
+      "github": "https://github.com/VismayVChandra/sugam"
     },
     "part": "washer",
     "featured": false,
@@ -245,19 +264,24 @@
       "Web app"
     ],
     "stack": [
-      "Gemini API",
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind 4",
       "Supabase (Postgres + RLS)",
-      "TODO"
+      "Gemini + Claude",
+      "Zustand",
+      "PWA"
     ],
     "highlights": [
       "About 13k lines of code",
       "Row-level security on all 7 tables"
     ],
-    "status": "TODO",
+    "status": "Live demo",
     "links": {
-      "live": "TODO: planned https://vastr.vismaychandra.com",
+      "live": "https://vastr-silk.vercel.app",
       "playStore": "",
-      "github": "TODO"
+      "github": "https://github.com/VismayVChandra/vastr"
     },
     "part": "pulley",
     "featured": false,
@@ -286,9 +310,9 @@
     ],
     "status": "Live demo",
     "links": {
-      "live": "TODO: live demo URL",
+      "live": "https://omicron-beta.vercel.app",
       "playStore": "",
-      "github": "TODO"
+      "github": "https://github.com/VismayVChandra/omicron"
     },
     "part": "gear",
     "featured": false,
@@ -302,8 +326,8 @@
     "slug": "aataa",
     "partNo": "AT-010",
     "name": "AATAA",
-    "tagline": "A finished, fully offline game you can install on your phone.",
-    "description": "A complete static PWA that works fully offline, with no backend. TODO: one line on what the game is.",
+    "tagline": "A pass-the-phone party-game hub that plans your game night.",
+    "description": "AATAA is a pass-the-phone party-game hub. Tell it the group size, ages, vibe and time, and it lines up three games: a warm-up, a main event and a wildcard. It keeps a game-night scoreboard and, as a static PWA with no backend, works fully offline.",
     "type": [
       "Web app (offline PWA)"
     ],
@@ -319,9 +343,9 @@
     "links": {
       "live": "TODO: planned https://aataa.vismaychandra.com",
       "playStore": "",
-      "github": ""
+      "github": "https://github.com/VismayVChandra/AATAA"
     },
-    "part": "gear",
+    "part": "plate",
     "featured": false,
     "order": 10
   },
@@ -331,15 +355,17 @@
       "video": ""
     },
     "slug": "whyq",
-    "partNo": "TODO",
+    "partNo": "WQ-011",
     "name": "WhyQ",
-    "tagline": "Compare prices across quick-commerce apps.",
-    "description": "TODO: description. Prototype running on mock data only.",
+    "tagline": "Compare grocery prices across Blinkit, Zepto, Instamart and BigBasket.",
+    "description": "WhyQ compares grocery prices across Blinkit, Zepto, Instamart and BigBasket. Prototype running on mock data only (no real price source yet).",
     "type": [
       "Web app (prototype)"
     ],
     "stack": [
-      "TODO"
+      "Next.js 14",
+      "Tailwind",
+      "Supabase"
     ],
     "highlights": [],
     "status": "Prototype (mock data)",

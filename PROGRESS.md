@@ -261,26 +261,26 @@ Settled: innselfpro is the same app as the resume's InnSelf, so its page carries
 Flutter + Supabase stack, the bidding workflow, "Live on Google Play", FKCCI Inno Manthan
 and the MARVEL Level 3 project.
 
-Remaining TODOs in the data (fields still marked `TODO` or empty):
+Filled 2026-12-13 from Vismay's answers: GitHub + Play developer page, availability, bio,
+all project GitHub repos, live URLs (Hexagon, vastr, Swell), innselfpro Play Store, stacks for
+jokercad / MahaCode / Damaru / Busgo / sugam / vastr, statuses, AATAA's description, WhyQ
+details (still hidden). Every URL was checked to load publicly before adding it. The Play
+developer page URL was read from the innselfpro listing. Hexagon is not on Play yet (404).
+AATAA's part is now `plate` so it doesn't repeat Swell's gear.
 
-- **jokercad**: rest of stack, status, live URL, GitHub, media
-- **Hexagon**: live URL, Play Store URL, GitHub, media
-- **innselfpro**: Play Store URL (it is live, but the link is not known yet), GitHub, media
-- **MahaCode**: stack, GitHub, media
-- **Damaru**: frontend stack, status, live URL, GitHub, media
-- **Busgo**: stack, status, links, GitHub, media
-- **sugam**: stack, demo URL, GitHub, media
-- **vastr**: rest of stack, status, live URL, GitHub, media
-- **Swell (omicron)**: live demo URL, GitHub, media
-- **AATAA**: live URL, one line on what the game is, media
-- **WhyQ** (hidden): part no., description, stack
-- **MOTION-X**: GitHub, photos / CAD renders
-- **Translead**: media (only what you may share)
-- **Hydraulic cylinder**: your role (solo or team?), media
-- **CanSat**: your role and contribution, tools, media
-- **site**: availability line, GitHub URL, Play Store developer URL,
-  `public/resume.pdf`, `public/me.webp` (photo)
-- **Bio**: currently adapted from the resume summary; rewrite in your own voice if you like.
+Remaining TODOs (fields still marked `TODO` or empty):
+
+- **Files**: `public/resume.pdf`, `public/me.webp` (photo), one screenshot (or short clip) per
+  project, hardware photos
+- **Damaru**: status (in use by which club?), live URL
+- **jokercad**: live URL
+- **sugam**: demo URL; hackathon name and result (optional)
+- **AATAA**: live URL (planned aataa.vismaychandra.com)
+- **Hexagon**: Play Store URL once it is published
+- **MOTION-X**: GitHub / CAD link (or none)
+- **Translead**: which CAD software; anything publicly shareable (default: keep as is)
+- **Hydraulic cylinder**: solo or team, your role, CAD software
+- **CanSat**: your role, what you did, tools
 - Confirm part shapes are as you want (from PROJECTS.md) and which 6 are featured.
 - Media goes in `public/projects/<slug>/` (e.g. `poster.webp`, `demo.mp4`), then set
   `media.poster` / `media.video`. Keep demo videos short (≤10 s), muted, ~720p, < 2 MB.

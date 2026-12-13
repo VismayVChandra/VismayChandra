@@ -12,7 +12,7 @@
     "year": "3rd year",
     "graduation": "2028"
   },
-  "bio": "3rd-year Mechanical Engineering student at UVCE with hands-on CAD, mechanism design, prototyping and robotics experience. Medical-device design intern and national finalist (SOLIDWORKS AAKRUTI, IN-SPACe CanSat), who also builds and ships web and Android apps.",
+  "bio": "Mechanical engineering student at UVCE, Bengaluru, who designs hardware and ships software. Product design intern at Translead MedTech (IISc-incubated). Builds and publishes apps, from a study companion to a technician marketplace live on Google Play.",
   "spec": [
     {
       "key": "MATERIAL",
@@ -42,11 +42,11 @@
   "photo": "/me.webp",
   "email": "vismay527@gmail.com",
   "resume": "/resume.pdf",
-  "availability": "TODO: e.g. Open to internships, Summer 2027",
+  "availability": "Open to internships, Summer 2027",
   "socials": {
     "linkedin": "https://www.linkedin.com/in/vismay-chandra-580514348",
-    "github": "TODO: https://github.com/<handle>",
-    "playStore": "TODO: https://play.google.com/store/apps/dev?id=<id>"
+    "github": "https://github.com/VismayVChandra",
+    "playStore": "https://play.google.com/store/apps/developer?id=Vismay+V+Chandra"
   },
   "recentRole": {
     "title": "Product Design Intern",
