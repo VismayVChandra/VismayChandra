@@ -45,12 +45,13 @@ import { hardware } from '../../lib/data';
               <div>
                 <dt>Tools</dt>
                 <dd>
-                  {h.tools.map((t, j) => (
-                    <>
-                      {j > 0 && ', '}
-                      <Val value={t} />
-                    </>
-                  ))}
+                  <ul class="tools" role="list">
+                    {h.tools.map((t) => (
+                      <li>
+                        <Val value={t} />
+                      </li>
+                    ))}
+                  </ul>
                 </dd>
               </div>
             </dl>
@@ -147,6 +148,20 @@ import { hardware } from '../../lib/data';
     text-transform: uppercase;
     color: var(--ink-muted);
     padding-top: 0.15em;
+  }
+
+  .tools {
+    display: inline;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tools li {
+    display: inline;
+  }
+
+  .tools li + li::before {
+    content: ", ";
   }
 
   @media (max-width: 860px) {

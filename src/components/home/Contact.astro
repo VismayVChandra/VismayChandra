@@ -209,5 +209,15 @@ const prettyUrl = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/
     td {
       padding: var(--space-2) var(--space-3);
     }
+
+    /* the REV letter column costs too much width on phones */
+    .rev,
+    thead th:first-child {
+      display: none;
+    }
+
+    tbody th {
+      border-left: 0;
+    }
   }
 </style>
