@@ -33,6 +33,10 @@ const items = [
         ))
       }
     </ul>
+    <button class="cmdk-btn" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" data-cmdk-open>
+      <span>Jump</span>
+      <kbd data-cmdk-key>Ctrl K</kbd>
+    </button>
   </nav>
 </header>
 
@@ -93,6 +97,47 @@ const items = [
 
   nav a:hover {
     color: var(--accent);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-4);
+  }
+
+  /* Opens the command palette; needs JS, so it only shows when JS runs */
+  .cmdk-btn {
+    display: none;
+    align-items: center;
+    gap: 0.8ch;
+    min-height: 32px;
+    padding: 0 var(--space-2);
+    border: var(--stroke-thin) solid var(--line);
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.15s var(--ease), color 0.15s var(--ease);
+  }
+
+  :global(.js) .cmdk-btn {
+    display: inline-flex;
+  }
+
+  .cmdk-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .cmdk-btn kbd {
+    padding: 0 0.4ch;
+    border: var(--stroke-thin) solid var(--line-faint);
+    color: var(--ink-muted);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.02em;
   }
 
   .ref {

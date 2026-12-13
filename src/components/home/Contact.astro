@@ -3,14 +3,11 @@
  * Contact, styled as a drawing's revision table plus an approval stamp.
  * Links with TODO placeholders are shown as TODO text rather than broken hrefs.
  */
-import fs from 'node:fs';
-import path from 'node:path';
 import SectionLabel from '../drawing/SectionLabel.astro';
 import Val from '../Val.astro';
-import { hasUrl, isTodo, site } from '../../lib/data';
+import { assetUrl, hasUrl, isTodo, site } from '../../lib/data';
 
-const resumeExists =
-  hasUrl(site.resume) && fs.existsSync(path.join(process.cwd(), 'public', site.resume.replace(/^\//, '')));
+const resumeExists = !!assetUrl(site.resume);
 
 const emailOk = hasUrl(site.email) && !/^TODO@/i.test(site.email);
 

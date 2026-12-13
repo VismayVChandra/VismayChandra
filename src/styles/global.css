@@ -11,6 +11,10 @@
   margin: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -182,6 +186,11 @@ a:hover {
 :focus-visible {
   outline: var(--stroke-med) dashed var(--accent);
   outline-offset: 3px;
+}
+
+/* Sections focused by a palette jump: move focus, but don't ring the whole section */
+[data-jump-target]:focus {
+  outline: none;
 }
 
 /* ---------- Utilities ---------- */
