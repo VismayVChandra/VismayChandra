@@ -1,20 +1,64 @@
 ---
-/** Framed media area: shows the poster if one exists, otherwise an empty slot with centre marks. */
-import { hasUrl } from '../../lib/data';
+/**
+ * Framed media for projects and hardware.
+ *   video  -> lazy <video> (preload="none", poster). Without JS it keeps native
+ *             controls; with JS it plays while in view, has a pause button, and
+ *             never autoplays under prefers-reduced-motion or Save-Data.
+ *   poster -> lazy <img>.
+ *   none   -> empty slot with centre marks and a TODO label.
+ * Paths that don't exist in public/ are ignored, so the JSON can name files
+ * before they are added without producing broken images.
+ */
+import { assetUrl } from '../lib/data';
 
 interface Props {
-  src?: string;
+  poster?: string;
+  video?: string;
   alt: string;
   ratio?: string;
   emptyLabel?: string;
+  /** Blueprint-tint images in drawing mode (full colour in render mode). */
+  tint?: boolean;
+  /** Load the poster eagerly (use for the main image above the fold). */
+  eager?: boolean;
+  class?: string;
 }
-const { src, alt, ratio = '16 / 10', emptyLabel = 'Image: TODO' } = Astro.props;
+
+const {
+  alt,
+  ratio = '16 / 10',
+  emptyLabel = 'Image: TODO',
+  tint = true,
+  eager = false,
+  class: className,
+} = Astro.props;
+
+const poster = assetUrl(Astro.props.poster);
+const video = assetUrl(Astro.props.video);
+const videoType = video?.toLowerCase().endsWith('.webm') ? 'video/webm' : 'video/mp4';
 ---
 
-<div class="media" style={`aspect-ratio:${ratio}`}>
+<div class:list={['media', { 'media--tint': tint }, className]} style={`aspect-ratio:${ratio}`}>
   {
-    hasUrl(src) ? (
-      <img src={src} alt={alt} loading="lazy" decoding="async" />
+    video ? (
+      <div class="media-video" data-media-video>
+        <video muted loop playsinline preload="none" poster={poster} controls aria-label={alt}>
+          <source src={video} type={videoType} />
+        </video>
+        <button class="media-toggle" type="button" hidden aria-pressed="false">
+          <span class="when-playing">Pause</span>
+          <span class="when-paused">Play</span>
+          <span class="visually-hidden"> preview video</span>
+        </button>
+      </div>
+    ) : poster ? (
+      <img
+        src={poster}
+        alt={alt}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
+        decoding="async"
+      />
     ) : (
       <>
         <span class="centre-mark" aria-hidden="true" />
@@ -26,6 +70,64 @@ const { src, alt, ratio = '16 / 10', emptyLabel = 'Image: TODO' } = Astro.props;
   }
 </div>
 
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = Boolean(
+    (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData,
+  );
+  const autoplay = !reduceMotion && !saveData;
+
+  const players = document.querySelectorAll<HTMLElement>('[data-media-video]');
+
+  const sync = (root: HTMLElement, video: HTMLVideoElement) => {
+    const playing = !video.paused;
+    root.dataset.state = playing ? 'playing' : 'paused';
+    root.querySelector('.media-toggle')?.setAttribute('aria-pressed', String(!playing));
+  };
+
+  const observer =
+    autoplay && 'IntersectionObserver' in window
+      ? new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              const root = entry.target as HTMLElement;
+              const video = root.querySelector('video');
+              if (!video || root.dataset.userPaused === 'true') continue;
+              if (entry.isIntersecting) video.play().catch(() => {});
+              else video.pause();
+            }
+          },
+          { threshold: 0.4 },
+        )
+      : null;
+
+  players.forEach((root) => {
+    const video = root.querySelector('video');
+    const toggle = root.querySelector<HTMLButtonElement>('.media-toggle');
+    if (!video || !toggle) return;
+
+    // JS is running: swap native controls for our play/pause button.
+    video.controls = false;
+    toggle.hidden = false;
+
+    video.addEventListener('play', () => sync(root, video));
+    video.addEventListener('pause', () => sync(root, video));
+    sync(root, video);
+
+    toggle.addEventListener('click', () => {
+      if (video.paused) {
+        root.dataset.userPaused = 'false';
+        video.play().catch(() => {});
+      } else {
+        root.dataset.userPaused = 'true';
+        video.pause();
+      }
+    });
+
+    observer?.observe(root);
+  });
+</script>
+
 <style>
   .media {
     position: relative;
@@ -34,10 +136,57 @@ const { src, alt, ratio = '16 / 10', emptyLabel = 'Image: TODO' } = Astro.props;
     background: var(--bg-sunken);
   }
 
-  img {
+  .media-video,
+  img,
+  video {
     width: 100%;
     height: 100%;
+  }
+
+  img,
+  video {
     object-fit: cover;
+  }
+
+  /* Drawing mode: images read as blueprint prints; hover/focus shows true colour. */
+  :global([data-mode='drawing']) .media--tint img,
+  :global([data-mode='drawing']) .media--tint video {
+    filter: grayscale(1) sepia(0.35) hue-rotate(165deg) saturate(1.6) brightness(0.85);
+    transition: filter 0.3s var(--ease);
+  }
+
+  :global([data-mode='drawing']) .media--tint:hover img,
+  :global([data-mode='drawing']) .media--tint:hover video,
+  :global([data-mode='drawing']) .media--tint:focus-within video {
+    filter: none;
+  }
+
+  .media-toggle {
+    position: absolute;
+    right: var(--space-2);
+    bottom: var(--space-2);
+    min-width: 44px;
+    min-height: 32px;
+    padding: var(--space-1) var(--space-3);
+    border: var(--stroke-thin) solid var(--line-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .media-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  [data-state='playing'] .when-paused,
+  [data-state='paused'] .when-playing,
+  .media-video:not([data-state]) .when-playing {
+    display: none;
   }
 
   .empty {

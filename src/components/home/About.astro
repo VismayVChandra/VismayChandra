@@ -5,7 +5,7 @@
  */
 import DimensionLine from '../drawing/DimensionLine.astro';
 import SectionLabel from '../drawing/SectionLabel.astro';
-import MediaSlot from './MediaSlot.astro';
+import Media from '../Media.astro';
 import Val from '../Val.astro';
 import { site } from '../../lib/data';
 
@@ -23,7 +23,7 @@ const notes = [
     <figure class="photo">
       <DimensionLine label="PHOTO" />
       <div class="photo-row">
-        <MediaSlot src={site.photo} alt={`Portrait of ${site.name}`} ratio="4 / 5" emptyLabel="Photo: TODO" />
+        <Media poster={site.photo} tint={false} alt={`Portrait of ${site.name}`} ratio="4 / 5" emptyLabel="Photo: TODO" />
         <DimensionLine label="1:1" orientation="vertical" class="photo-vdim" />
       </div>
       <figcaption class="label">Fig. 1 · {site.name}</figcaption>

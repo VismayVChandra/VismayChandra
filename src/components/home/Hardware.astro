@@ -5,7 +5,7 @@
  */
 import Balloon from '../drawing/Balloon.astro';
 import SectionLabel from '../drawing/SectionLabel.astro';
-import MediaSlot from './MediaSlot.astro';
+import Media from '../Media.astro';
 import StatusStamp from '../StatusStamp.astro';
 import Val from '../Val.astro';
 import { hardware } from '../../lib/data';
@@ -21,7 +21,7 @@ import { hardware } from '../../lib/data';
     {
       hardware.map((h, i) => (
         <article class:list={['hw-card', 'drawing-frame', { 'hw-card--lead': i === 0 }]} aria-labelledby={`hw-${h.slug}`}>
-          <MediaSlot src={h.media.poster} alt={`${h.name}`} ratio={i === 0 ? '16 / 10' : '16 / 9'} />
+          <Media poster={h.media.poster} video={h.media.video} alt={`${h.name}`} ratio={i === 0 ? '16 / 10' : '16 / 9'} />
           <div class="body">
             <header class="head">
               <Balloon n={`B${i + 1}`} size={32} />
