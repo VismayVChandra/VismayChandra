@@ -1,47 +1,137 @@
 [
   {
+    "media": {
+      "poster": "",
+      "video": ""
+    },
+    "links": {
+      "live": "",
+      "github": "TODO",
+      "writeup": ""
+    },
     "slug": "motion-x",
-    "partNo": "MX-101",
+    "partNo": "MX-H01",
     "name": "MOTION-X",
-    "tagline": "TODO: one-line description of the MOTION-X rehab device",
-    "description": "TODO: 2–4 sentences covering the clinical problem, the mechanism designed, and the outcome (prototype stage, testing, awards).",
-    "type": ["hardware", "medical device"],
-    "tools": ["TODO: e.g. SolidWorks / Fusion 360", "TODO: fabrication method"],
-    "status": "TODO",
-    "role": "TODO",
-    "links": { "live": "", "github": "", "writeup": "" },
+    "tagline": "Motor-assisted lower-limb rehabilitation device",
+    "description": "A motor-assisted physiotherapy and rehabilitation device for people with limited mobility. A single-motor crank-linkage mechanism drives controlled pedalling and reciprocating motion. The prototype uses 3D-printed parts with carbon-fibre rod shafts for load, driven by a motor, ESC and ESP32, and controlled with an IR remote (0 = stop, 1/2/3 = speed levels). Next: a companion web app.",
+    "type": [
+      "Hardware",
+      "Medical device"
+    ],
+    "tools": [
+      "3D printing",
+      "Carbon-fibre rod shafts",
+      "ESP32 + motor + ESC",
+      "IR remote control"
+    ],
+    "highlights": [
+      "Top 10 of 2,443 entries: SOLIDWORKS AAKRUTI Innovation Competition 2026",
+      "Presented at the national finale, Dassault Systèmes, Pune (Nov 2026)",
+      "Showcased at Bengaluru Tech Summit (BIEC)",
+      "Target cost INR 12,000–14,000",
+      "Positive feedback from doctors and entrepreneurs"
+    ],
+    "status": "Prototype",
+    "role": "Team lead, Team BHAIRAVA",
+    "team": [
+      "Sudhanv R. K.",
+      "S. S. Harshit",
+      "Vishwajeeth N. H."
+    ],
+    "mentor": "Dr. C. K. Umesh",
     "part": "bracket",
-    "media": { "poster": "", "video": "" },
     "order": 1
   },
   {
+    "media": {
+      "poster": "",
+      "video": ""
+    },
+    "links": {
+      "live": "",
+      "github": "",
+      "writeup": ""
+    },
     "slug": "translead-medtech",
-    "partNo": "TM-102",
-    "name": "Translead Medtech: Product Design Internship",
-    "tagline": "Product design intern at an IISc-incubated medtech startup",
-    "description": "TODO: what you designed or worked on, keeping within what the company allows you to share publicly.",
-    "type": ["internship", "medical device"],
-    "tools": ["TODO"],
-    "status": "Ongoing",
+    "partNo": "TM-H02",
+    "name": "Translead MedTech: Product Design Internship",
+    "tagline": "Medical-device product design at an IISc-incubated startup",
+    "description": "Worked on medical-device product design in CAD, covering design optimisation, prototyping and design validation. Collaborated with cross-functional teams to turn concepts into practical healthcare solutions, using a user-centred design approach.",
+    "type": [
+      "Internship",
+      "Medical device"
+    ],
+    "tools": [
+      "CAD"
+    ],
+    "highlights": [],
+    "status": "May–Jul 2026",
     "role": "Product Design Intern",
-    "links": { "live": "", "github": "", "writeup": "" },
     "part": "plate",
-    "media": { "poster": "", "video": "" },
     "order": 2
   },
   {
-    "slug": "cad-work",
-    "partNo": "CD-103",
-    "name": "CAD & Mechanical Design",
-    "tagline": "TODO: selected CAD models, assemblies and drawings",
-    "description": "TODO: a short note on the CAD work you want to show (coursework, competitions, personal builds).",
-    "type": ["cad"],
-    "tools": ["TODO"],
-    "status": "Portfolio",
-    "role": "Designer",
-    "links": { "live": "", "github": "", "writeup": "" },
-    "part": "gear",
-    "media": { "poster": "", "video": "" },
+    "media": {
+      "poster": "",
+      "video": ""
+    },
+    "links": {
+      "live": "",
+      "github": "",
+      "writeup": ""
+    },
+    "slug": "hydraulic-cylinder",
+    "partNo": "HC-H03",
+    "name": "Hydraulic Cylinder for Industrial Material Handling",
+    "tagline": "Double-acting hydraulic cylinder rated for 20 kN",
+    "description": "Designed a double-acting hydraulic cylinder rated for 20 kN at 12 MPa with a 300 mm stroke, including design calculations, the CAD assembly and detailed drawings.",
+    "type": [
+      "Mechanical design",
+      "Competition"
+    ],
+    "tools": [
+      "Design calculations",
+      "CAD assembly",
+      "Detailed drawings"
+    ],
+    "highlights": [
+      "20 kN at 12 MPa, 300 mm stroke",
+      "1st place, Mechronins, IEEE Impetus 26.0"
+    ],
+    "status": "1st place",
+    "role": "TODO: solo or team?",
+    "part": "shaft",
     "order": 3
+  },
+  {
+    "media": {
+      "poster": "",
+      "video": ""
+    },
+    "links": {
+      "live": "",
+      "github": "",
+      "writeup": ""
+    },
+    "slug": "cansat",
+    "partNo": "CS-H04",
+    "name": "CAN-7USAT: CanSat",
+    "tagline": "Student CanSat mission: launch, telemetry and intact touchdown",
+    "description": "TODO: your role and contribution on the CanSat team. The mission achieved a successful launch, in-flight telemetry retrieval and an intact touchdown.",
+    "type": [
+      "Aerospace",
+      "Team project"
+    ],
+    "tools": [
+      "TODO"
+    ],
+    "highlights": [
+      "Finalist, IN-SPACe CanSat Competition, with an Excellent Grade",
+      "Successful launch, in-flight telemetry retrieval and intact touchdown"
+    ],
+    "status": "Finalist",
+    "role": "Student engineering team",
+    "part": "spring",
+    "order": 4
   }
 ]

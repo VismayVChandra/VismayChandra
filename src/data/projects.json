@@ -1,114 +1,349 @@
 [
   {
-    "slug": "hexagon",
-    "partNo": "HX-001",
-    "name": "Hexagon",
-    "tagline": "TODO: one-line description of Hexagon",
-    "description": "TODO: 2–4 sentences covering the problem, what was built, and the outcome.",
-    "problem": "TODO: the problem Hexagon solves (1–2 sentences)",
-    "built": "TODO: what you built for Hexagon: key features, technical decisions (2–3 sentences)",
-    "type": [
-      "web"
-    ],
-    "stack": [
-      "TODO"
-    ],
-    "status": "Live",
-    "links": {
-      "live": "https://hexagon.vismaychandra.com",
-      "playStore": "",
-      "github": ""
-    },
-    "part": "hexnut",
     "media": {
       "poster": "",
       "video": ""
     },
+    "slug": "jokercad",
+    "partNo": "JC-001",
+    "name": "jokercad",
+    "tagline": "Describe a part in words and get a working CAD model back.",
+    "description": "jokercad turns a text description into a CAD model. Each build runs AI generation with automatic repair attempts (up to 3) and vision-based checks of the result, and the generated code runs in a sandbox. Built for makers, engineers and 3D-printing users.",
+    "type": [
+      "Web app",
+      "AI tool"
+    ],
+    "stack": [
+      "Gemini API",
+      "Sandboxed code execution",
+      "TODO: rest of stack"
+    ],
+    "highlights": [
+      "18 test files plus an eval suite",
+      "Sandboxed code execution",
+      "Self-repair loop (up to 3 attempts) with vision checks"
+    ],
+    "status": "TODO: e.g. Beta",
+    "links": {
+      "live": "TODO: planned https://jokercad.vismaychandra.com",
+      "playStore": "",
+      "github": "TODO"
+    },
+    "part": "bracket",
     "featured": true,
     "order": 1
   },
   {
-    "slug": "damaru",
-    "partNo": "DM-002",
-    "name": "Damaru",
-    "tagline": "TODO: one-line description of Damaru",
-    "description": "TODO: 2–4 sentences covering the problem, what was built, and the outcome.",
-    "problem": "TODO: the problem Damaru solves (1–2 sentences)",
-    "built": "TODO: what you built for Damaru: key features, technical decisions (2–3 sentences)",
-    "type": [
-      "TODO"
-    ],
-    "stack": [
-      "TODO"
-    ],
-    "status": "TODO",
-    "links": {
-      "live": "",
-      "playStore": "",
-      "github": ""
-    },
-    "part": "drum",
     "media": {
       "poster": "",
       "video": ""
     },
+    "slug": "hexagon",
+    "partNo": "HX-002",
+    "name": "Hexagon",
+    "tagline": "A study companion with a honeycomb / bee personality.",
+    "description": "Hexagon is a study-companion Progressive Web App built around a honeycomb and bee motif. It is going through a full UI/UX redesign with three selectable visual themes, starting with \"Honey Pop\".",
+    "type": [
+      "Web app (PWA)",
+      "Android wrapper"
+    ],
+    "stack": [
+      "React",
+      "Plain CSS",
+      "PWA",
+      "Supabase (Postgres + RLS)",
+      "CI"
+    ],
+    "highlights": [
+      "43 test files",
+      "CI pipeline",
+      "Row-level security on all 15 database tables",
+      "Play Store wrapper built"
+    ],
+    "status": "In development",
+    "links": {
+      "live": "TODO: planned https://hexagon.vismaychandra.com",
+      "playStore": "TODO",
+      "github": "TODO"
+    },
+    "part": "hexnut",
     "featured": true,
     "order": 2
   },
   {
-    "slug": "vastra",
-    "partNo": "VS-003",
-    "name": "Vastra",
-    "tagline": "TODO: one-line description of Vastra",
-    "description": "TODO: 2–4 sentences covering the problem, what was built, and the outcome.",
-    "problem": "TODO: the problem Vastra solves (1–2 sentences)",
-    "built": "TODO: what you built for Vastra: key features, technical decisions (2–3 sentences)",
+    "media": {
+      "poster": "",
+      "video": ""
+    },
+    "slug": "innselfpro",
+    "partNo": "IS-003",
+    "name": "innselfpro",
+    "tagline": "Book trusted local technicians and home services.",
+    "description": "A home-services marketplace app connecting customers with technicians, with in-app payments and push notifications.",
     "type": [
-      "TODO"
+      "Mobile app (Android)"
+    ],
+    "stack": [
+      "TODO: stack",
+      "Payments integration",
+      "Push notifications"
+    ],
+    "highlights": [
+      "Payments flow",
+      "Push notifications"
+    ],
+    "status": "TODO",
+    "links": {
+      "live": "",
+      "playStore": "TODO",
+      "github": "TODO"
+    },
+    "part": "spring",
+    "featured": true,
+    "order": 3
+  },
+  {
+    "media": {
+      "poster": "",
+      "video": ""
+    },
+    "slug": "mahacode",
+    "partNo": "MC-004",
+    "name": "MahaCode",
+    "tagline": "A free AI coding agent that runs entirely on your own machine.",
+    "description": "MahaCode is a local coding agent, currently at v0.2. It is free by design and runs locally, with no cloud costs.",
+    "type": [
+      "Developer tool (local)"
     ],
     "stack": [
       "TODO"
     ],
+    "highlights": [
+      "5 test files plus benchmark and stress tests"
+    ],
+    "status": "v0.2",
+    "links": {
+      "live": "",
+      "playStore": "",
+      "github": "TODO"
+    },
+    "part": "shaft",
+    "featured": true,
+    "order": 4
+  },
+  {
+    "media": {
+      "poster": "",
+      "video": ""
+    },
+    "slug": "damaru",
+    "partNo": "DM-005",
+    "name": "Damaru",
+    "tagline": "Run your club and its hackathons from one place.",
+    "description": "A platform built for running a college club and its hackathons and events. About 20k lines of code.",
+    "type": [
+      "Web app"
+    ],
+    "stack": [
+      "Supabase (Postgres + RLS)",
+      "TODO: frontend"
+    ],
+    "highlights": [
+      "About 20k lines of code",
+      "Row-level security on all 20 tables"
+    ],
+    "status": "TODO: in use by the club?",
+    "links": {
+      "live": "TODO: planned https://damaru.vismaychandra.com",
+      "playStore": "",
+      "github": "TODO"
+    },
+    "part": "drum",
+    "featured": true,
+    "order": 5
+  },
+  {
+    "media": {
+      "poster": "",
+      "video": ""
+    },
+    "slug": "busgo",
+    "partNo": "BG-006",
+    "name": "Busgo",
+    "tagline": "Live school bus and van tracking for parents and schools.",
+    "description": "Busgo lets parents and schools track school buses and vans in real time. Designed for schools and van operators.",
+    "type": [
+      "Mobile app (Android, iOS planned)"
+    ],
+    "stack": [
+      "Supabase (Postgres + RLS)",
+      "TODO"
+    ],
+    "highlights": [
+      "20-table data model with row-level security",
+      "Strong documentation"
+    ],
+    "status": "TODO: e.g. prototype / pilot-ready",
+    "links": {
+      "live": "TODO",
+      "playStore": "",
+      "github": "TODO"
+    },
+    "part": "bearing",
+    "featured": true,
+    "order": 6
+  },
+  {
+    "media": {
+      "poster": "",
+      "video": ""
+    },
+    "slug": "sugam",
+    "partNo": "SG-007",
+    "name": "sugam",
+    "tagline": "Making bank and government services accessible to everyone.",
+    "description": "A hackathon-built accessibility layer for banking and government portals, demonstrated with mock portals and backed by strong pitch documents.",
+    "type": [
+      "Web app",
+      "Hackathon project"
+    ],
+    "stack": [
+      "TODO"
+    ],
+    "highlights": [
+      "Full pitch documentation",
+      "Working demo with mock portals"
+    ],
+    "status": "Hackathon demo",
+    "links": {
+      "live": "TODO: demo",
+      "playStore": "",
+      "github": "TODO"
+    },
+    "part": "washer",
+    "featured": false,
+    "order": 7
+  },
+  {
+    "media": {
+      "poster": "",
+      "video": ""
+    },
+    "slug": "vastr",
+    "partNo": "VS-008",
+    "name": "vastr",
+    "tagline": "Your whole wardrobe, catalogued and styled.",
+    "description": "A digital wardrobe app for cataloguing clothes and getting AI help with outfits. About 13k lines of code.",
+    "type": [
+      "Web app"
+    ],
+    "stack": [
+      "Gemini API",
+      "Supabase (Postgres + RLS)",
+      "TODO"
+    ],
+    "highlights": [
+      "About 13k lines of code",
+      "Row-level security on all 7 tables"
+    ],
     "status": "TODO",
+    "links": {
+      "live": "TODO: planned https://vastr.vismaychandra.com",
+      "playStore": "",
+      "github": "TODO"
+    },
+    "part": "pulley",
+    "featured": false,
+    "order": 8
+  },
+  {
+    "media": {
+      "poster": "",
+      "video": ""
+    },
+    "slug": "swell",
+    "partNo": "SW-009",
+    "name": "Swell (omicron)",
+    "tagline": "Generate presentation decks with AI.",
+    "description": "An AI deck maker, built as a single self-contained page, with a live demo.",
+    "type": [
+      "Web app"
+    ],
+    "stack": [
+      "HTML/CSS/JS (single file)",
+      "Gemini API"
+    ],
+    "highlights": [
+      "Live demo",
+      "Ships as one self-contained page"
+    ],
+    "status": "Live demo",
+    "links": {
+      "live": "TODO: live demo URL",
+      "playStore": "",
+      "github": "TODO"
+    },
+    "part": "gear",
+    "featured": false,
+    "order": 9
+  },
+  {
+    "media": {
+      "poster": "",
+      "video": ""
+    },
+    "slug": "aataa",
+    "partNo": "AT-010",
+    "name": "AATAA",
+    "tagline": "A finished, fully offline game you can install on your phone.",
+    "description": "A complete static PWA that works fully offline, with no backend. TODO: one line on what the game is.",
+    "type": [
+      "Web app (offline PWA)"
+    ],
+    "stack": [
+      "HTML/CSS/JS",
+      "PWA (offline)"
+    ],
+    "highlights": [
+      "Finished and shipped",
+      "Zero backend, zero running cost"
+    ],
+    "status": "Complete",
+    "links": {
+      "live": "TODO: planned https://aataa.vismaychandra.com",
+      "playStore": "",
+      "github": ""
+    },
+    "part": "gear",
+    "featured": false,
+    "order": 10
+  },
+  {
+    "media": {
+      "poster": "",
+      "video": ""
+    },
+    "slug": "whyq",
+    "partNo": "TODO",
+    "name": "WhyQ",
+    "tagline": "Compare prices across quick-commerce apps.",
+    "description": "TODO: description. Prototype running on mock data only.",
+    "type": [
+      "Web app (prototype)"
+    ],
+    "stack": [
+      "TODO"
+    ],
+    "highlights": [],
+    "status": "Prototype (mock data)",
     "links": {
       "live": "",
       "playStore": "",
       "github": ""
     },
     "part": "gear",
-    "media": {
-      "poster": "",
-      "video": ""
-    },
-    "featured": true,
-    "order": 3
-  },
-  {
-    "slug": "ata",
-    "partNo": "AT-004",
-    "name": "Ata",
-    "tagline": "TODO: one-line description of Ata",
-    "description": "TODO: 2–4 sentences covering the problem, what was built, and the outcome.",
-    "problem": "TODO: the problem Ata solves (1–2 sentences)",
-    "built": "TODO: what you built for Ata: key features, technical decisions (2–3 sentences)",
-    "type": [
-      "TODO"
-    ],
-    "stack": [
-      "TODO"
-    ],
-    "status": "TODO",
-    "links": {
-      "live": "",
-      "playStore": "",
-      "github": ""
-    },
-    "part": "bearing",
-    "media": {
-      "poster": "",
-      "video": ""
-    },
-    "featured": true,
-    "order": 4
+    "featured": false,
+    "hidden": true,
+    "order": 11
   }
 ]
