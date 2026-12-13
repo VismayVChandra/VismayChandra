@@ -14,7 +14,11 @@
 <script>
   const root = document.documentElement;
 
-  if (root.classList.contains('plotting')) {
+  // Start after the first paint: the measurements below then read a clean layout
+  // instead of forcing one while the page is still loading.
+  if (root.classList.contains('plotting')) requestAnimationFrame(() => requestAnimationFrame(plot));
+
+  function plot() {
     const NS = 'http://www.w3.org/2000/svg';
     const W = window.innerWidth;
     const H = window.innerHeight;

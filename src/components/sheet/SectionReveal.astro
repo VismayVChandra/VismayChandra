@@ -15,26 +15,30 @@
       // only top-level sheet sections, not nested note blocks
       (s) => !s.parentElement?.closest('section'),
     );
-    const below = sections.filter((s) => s.getBoundingClientRect().top > window.innerHeight);
-
-    if (below.length) {
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const e of entries) {
-            if (!e.isIntersecting) continue;
-            const el = e.target as HTMLElement;
-            el.classList.add('reveal-in');
-            el.classList.remove('reveal-pending');
-            io.unobserve(el);
+    // The observer's first callback reports where each section is without forcing
+    // a layout during page load: sections below the fold (and so not visible yet)
+    // are hidden there and revealed when they scroll in; the rest are left alone.
+    const seen = new WeakSet<Element>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const el = e.target as HTMLElement;
+          if (!seen.has(el)) {
+            seen.add(el);
+            const below = !e.isIntersecting && e.boundingClientRect.top >= window.innerHeight;
+            if (below) el.classList.add('reveal-pending');
+            else io.unobserve(el);
+            continue;
           }
-        },
-        { rootMargin: '0px 0px -10% 0px' },
-      );
-      below.forEach((s) => {
-        s.classList.add('reveal-pending');
-        io.observe(s);
-      });
-    }
+          if (!e.isIntersecting) continue;
+          el.classList.add('reveal-in');
+          el.classList.remove('reveal-pending');
+          io.unobserve(el);
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px' },
+    );
+    sections.forEach((s) => io.observe(s));
   }
 </script>
 

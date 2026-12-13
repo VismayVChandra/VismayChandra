@@ -23,7 +23,7 @@
   function gutter() {
     return parseFloat(getComputedStyle(root).getPropertyValue('--gutter')) || 22;
   }
-  let g = gutter();
+  let g = 0; // read lazily on first move, so nothing forces style work during load
 
   function build() {
     el = document.createElement('div');
@@ -45,6 +45,7 @@
   function frame() {
     queued = false;
     if (!el) return;
+    if (!g) g = gutter();
     const W = window.innerWidth;
     const H = window.innerHeight;
     const x = px - g;
@@ -83,7 +84,7 @@
   }
 
   function onResize() {
-    g = gutter();
+    g = 0;
   }
 
   function enable() {
