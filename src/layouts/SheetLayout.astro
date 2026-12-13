@@ -16,6 +16,7 @@ import PlotterIntro from '../components/sheet/PlotterIntro.astro';
 import CommandPalette from '../components/CommandPalette.astro';
 import SheetCursor from '../components/sheet/SheetCursor.astro';
 import CadMode from '../components/sheet/CadMode.astro';
+import SectionReveal from '../components/sheet/SectionReveal.astro';
 import { site, TOTAL_SHEETS } from '../lib/data';
 
 interface Props {
@@ -92,6 +93,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <PlotterIntro />
     <SheetCursor />
     <CadMode />
+    <SectionReveal />
   </body>
 </html>
 

@@ -12,3 +12,8 @@ export function getRev(): string {
   }
   return new Date().toISOString().slice(0, 10);
 }
+
+/** Build date (YYYY-MM-DD), shown alongside the revision. */
+export function getBuildDate(): string {
+  return new Date().toISOString().slice(0, 10);
+}

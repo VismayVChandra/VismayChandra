@@ -1,0 +1,74 @@
+---
+/**
+ * Section transitions: sections below the fold "come onto the sheet" as they
+ * scroll in. The heading's rule line draws across, then the content settles
+ * 12px upward. Sections already on screen at load are never hidden, nothing
+ * hides without JS, and reduced motion skips it entirely.
+ */
+---
+
+<script>
+  const motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+  if (motionOK && 'IntersectionObserver' in window) {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('main section[aria-labelledby]')).filter(
+      // only top-level sheet sections, not nested note blocks
+      (s) => !s.parentElement?.closest('section'),
+    );
+    const below = sections.filter((s) => s.getBoundingClientRect().top > window.innerHeight);
+
+    if (below.length) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            const el = e.target as HTMLElement;
+            el.classList.add('reveal-in');
+            el.classList.remove('reveal-pending');
+            io.unobserve(el);
+          }
+        },
+        { rootMargin: '0px 0px -10% 0px' },
+      );
+      below.forEach((s) => {
+        s.classList.add('reveal-pending');
+        io.observe(s);
+      });
+    }
+  }
+</script>
+
+<style is:global>
+  .reveal-pending > *,
+  .reveal-in > * {
+    transition:
+      opacity 0.5s var(--ease),
+      translate 0.5s var(--ease);
+  }
+
+  .reveal-pending > :not(.section-label) {
+    opacity: 0;
+    translate: 0 12px;
+  }
+
+  .reveal-in > :not(.section-label) {
+    transition-delay: 0.12s;
+  }
+
+  .reveal-pending .section-label .rule {
+    scale: 0 1;
+  }
+
+  .section-label .rule {
+    transform-origin: left center;
+    transition: scale 0.6s var(--ease);
+  }
+
+  .reveal-pending .section-label .marker {
+    opacity: 0;
+  }
+
+  .section-label .marker {
+    transition: opacity 0.3s var(--ease);
+  }
+</style>

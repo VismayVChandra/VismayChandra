@@ -107,6 +107,23 @@ import { hardware } from '../../lib/data';
     padding: var(--space-4);
   }
 
+  /* Hover: the card's outline and balloon pick up the accent, like a selected view */
+  .hw-card {
+    transition: border-color 0.2s var(--ease);
+  }
+
+  .hw-card:hover {
+    border-color: var(--accent);
+  }
+
+  .hw-card :global(.balloon) {
+    transition: color 0.2s var(--ease);
+  }
+
+  .hw-card:hover :global(.balloon) {
+    color: var(--accent);
+  }
+
   .hw-card--lead {
     grid-column: 1 / -1;
     display: grid;

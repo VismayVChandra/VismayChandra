@@ -5,7 +5,7 @@
  * The VIEW cell holds the drawing/render mode switch (wireframe ↔ shaded).
  */
 import { site } from '../../lib/data';
-import { getRev } from '../../lib/rev';
+import { getBuildDate, getRev } from '../../lib/rev';
 
 interface Props {
   title?: string;
@@ -15,6 +15,7 @@ interface Props {
 }
 const { title = 'Portfolio Assembly', sheet = 1, of = 1, scale = '1:1' } = Astro.props;
 const rev = getRev();
+const built = getBuildDate();
 ---
 
 <footer class="title-block" aria-label="Drawing title block">
@@ -37,7 +38,10 @@ const rev = getRev();
     </div>
     <div class="cell cell--rev">
       <dt>Rev</dt>
-      <dd>{rev}</dd>
+      <dd>
+        <span class="rev-stamp" title={`Revision ${rev} · built ${built}`} data-rev-stamp>{rev}</span>
+        <span class="visually-hidden">, built {built}</span>
+      </dd>
     </div>
     <div class="cell cell--mode">
       <dt id="tb-view-label">View</dt>
@@ -102,6 +106,11 @@ const rev = getRev();
   }
 
   reflect(current());
+
+  // REV stamp thumps down once the plotter intro has finished drawing the sheet.
+  document.addEventListener('vvc:plotted', () => {
+    document.querySelectorAll<HTMLElement>('[data-rev-stamp]').forEach((el) => el.classList.add('is-thump'));
+  });
 
   toggles.forEach((btn) =>
     btn.addEventListener('click', () => {
@@ -182,7 +191,38 @@ const rev = getRev();
 
   /* git hashes are case-sensitive: keep them as-is */
   .cell--rev dd {
+    overflow: visible;
     text-transform: none;
+  }
+
+  /* REV as a small rubber stamp; it thumps down when the plotter intro ends */
+  .rev-stamp {
+    display: inline-block;
+    padding: 0 4px;
+    border: var(--stroke-med) solid var(--accent);
+    color: var(--accent);
+    line-height: 1.35;
+    rotate: -3deg;
+  }
+
+  .rev-stamp.is-thump {
+    animation: rev-thump 0.42s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  }
+
+  @keyframes rev-thump {
+    0% {
+      opacity: 0;
+      scale: 1.9;
+      rotate: -14deg;
+    }
+    60% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+      scale: 1;
+      rotate: -3deg;
+    }
   }
 
   /* Without JS the switch cannot work, so show the static value instead */
