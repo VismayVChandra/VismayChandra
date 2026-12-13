@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "motion-x",
+    "partNo": "MX-101",
+    "name": "MOTION-X",
+    "tagline": "TODO: one-line description of the MOTION-X rehab device",
+    "description": "TODO: 2–4 sentences covering the clinical problem, the mechanism designed, and the outcome (prototype stage, testing, awards).",
+    "type": ["hardware", "medical device"],
+    "tools": ["TODO: e.g. SolidWorks / Fusion 360", "TODO: fabrication method"],
+    "status": "TODO",
+    "role": "TODO",
+    "links": { "live": "", "github": "", "writeup": "" },
+    "part": "bracket",
+    "media": { "poster": "", "video": "" },
+    "order": 1
+  },
+  {
+    "slug": "translead-medtech",
+    "partNo": "TM-102",
+    "name": "Translead Medtech: Product Design Internship",
+    "tagline": "Product design intern at an IISc-incubated medtech startup",
+    "description": "TODO: what you designed or worked on, keeping within what the company allows you to share publicly.",
+    "type": ["internship", "medical device"],
+    "tools": ["TODO"],
+    "status": "Ongoing",
+    "role": "Product Design Intern",
+    "links": { "live": "", "github": "", "writeup": "" },
+    "part": "plate",
+    "media": { "poster": "", "video": "" },
+    "order": 2
+  },
+  {
+    "slug": "cad-work",
+    "partNo": "CD-103",
+    "name": "CAD & Mechanical Design",
+    "tagline": "TODO: selected CAD models, assemblies and drawings",
+    "description": "TODO: a short note on the CAD work you want to show (coursework, competitions, personal builds).",
+    "type": ["cad"],
+    "tools": ["TODO"],
+    "status": "Portfolio",
+    "role": "Designer",
+    "links": { "live": "", "github": "", "writeup": "" },
+    "part": "gear",
+    "media": { "poster": "", "video": "" },
+    "order": 3
+  }
+]

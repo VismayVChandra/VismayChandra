@@ -1,0 +1,37 @@
+{
+  "name": "Vismay V Chandra",
+  "shortName": "Vismay Chandra",
+  "initials": "VVC",
+  "role": "Mechanical Engineer & Developer",
+  "tagline": "I design physical products and ship software. Same discipline, different material.",
+  "location": "Bengaluru, India",
+  "education": {
+    "institution": "University Visvesvaraya College of Engineering (UVCE)",
+    "short": "UVCE",
+    "degree": "B.E. Mechanical Engineering",
+    "year": "3rd year",
+    "graduation": "TODO: expected graduation year"
+  },
+  "currentRole": {
+    "title": "Product Design Intern",
+    "org": "Translead Medtech",
+    "note": "IISc-incubated"
+  },
+  "bio": "TODO: 2–3 sentence bio in Vismay's own words. Placeholder: Mechanical engineering student at UVCE who spends half his time in CAD and the other half shipping web and Android apps. Currently designing medical devices at Translead Medtech.",
+  "spec": [
+    { "key": "MATERIAL", "value": "Mechanical Engineer" },
+    { "key": "FINISH", "value": "Full-stack developer" },
+    { "key": "TOLERANCE", "value": "±0 excuses" },
+    { "key": "LOAD RATING", "value": "Ships under deadline" },
+    { "key": "OPERATING TEMP", "value": "Runs on chai" },
+    { "key": "ORIGIN", "value": "Bengaluru, IN" }
+  ],
+  "photo": "",
+  "email": "TODO@vismaychandra.com",
+  "resume": "/resume.pdf",
+  "socials": {
+    "linkedin": "TODO: https://www.linkedin.com/in/<handle>",
+    "github": "TODO: https://github.com/<handle>",
+    "playStore": "TODO: https://play.google.com/store/apps/dev?id=<id>"
+  }
+}

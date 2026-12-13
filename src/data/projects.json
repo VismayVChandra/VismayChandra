@@ -1,0 +1,78 @@
+[
+  {
+    "slug": "hexagon",
+    "partNo": "HX-001",
+    "name": "Hexagon",
+    "tagline": "TODO: one-line description of Hexagon",
+    "description": "TODO: 2–4 sentences covering the problem, what was built, and the outcome.",
+    "type": ["web"],
+    "stack": ["TODO"],
+    "status": "Live",
+    "links": {
+      "live": "https://hexagon.vismaychandra.com",
+      "playStore": "",
+      "github": ""
+    },
+    "part": "hexnut",
+    "media": { "poster": "", "video": "" },
+    "featured": true,
+    "order": 1
+  },
+  {
+    "slug": "damaru",
+    "partNo": "DM-002",
+    "name": "Damaru",
+    "tagline": "TODO: one-line description of Damaru",
+    "description": "TODO: 2–4 sentences covering the problem, what was built, and the outcome.",
+    "type": ["TODO"],
+    "stack": ["TODO"],
+    "status": "TODO",
+    "links": {
+      "live": "",
+      "playStore": "",
+      "github": ""
+    },
+    "part": "drum",
+    "media": { "poster": "", "video": "" },
+    "featured": true,
+    "order": 2
+  },
+  {
+    "slug": "vastra",
+    "partNo": "VS-003",
+    "name": "Vastra",
+    "tagline": "TODO: one-line description of Vastra",
+    "description": "TODO: 2–4 sentences covering the problem, what was built, and the outcome.",
+    "type": ["TODO"],
+    "stack": ["TODO"],
+    "status": "TODO",
+    "links": {
+      "live": "",
+      "playStore": "",
+      "github": ""
+    },
+    "part": "gear",
+    "media": { "poster": "", "video": "" },
+    "featured": true,
+    "order": 3
+  },
+  {
+    "slug": "ata",
+    "partNo": "AT-004",
+    "name": "Ata",
+    "tagline": "TODO: one-line description of Ata",
+    "description": "TODO: 2–4 sentences covering the problem, what was built, and the outcome.",
+    "type": ["TODO"],
+    "stack": ["TODO"],
+    "status": "TODO",
+    "links": {
+      "live": "",
+      "playStore": "",
+      "github": ""
+    },
+    "part": "bearing",
+    "media": { "poster": "", "video": "" },
+    "featured": true,
+    "order": 4
+  }
+]
