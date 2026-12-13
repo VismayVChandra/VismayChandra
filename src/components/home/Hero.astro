@@ -1,14 +1,27 @@
 ---
 /**
  * Hero: name + role on the left, assembly viewport on the right.
- * The viewport is an empty placeholder in Wave 1; Wave 3 mounts the Three.js
- * exploded assembly (or the SVG fallback) into [data-hero-viewport].
+ * The viewport always contains the static SVG exploded view. On capable desktops
+ * a lazily loaded WebGL scene (src/hero/scene.ts) fades in over it, pinned and
+ * exploded by scroll. Phones, reduced motion, low-power devices and no-JS keep the SVG.
  */
 import DimensionLine from '../drawing/DimensionLine.astro';
-import { projects, site } from '../../lib/data';
+import HeroFallback from './HeroFallback.astro';
+import { heroProjects, isTodo, itemNo, projectHref, projects, site } from '../../lib/data';
+
+const heroData = heroProjects.map((p) => ({
+  item: itemNo(p),
+  slug: p.slug,
+  partNo: p.partNo,
+  name: p.name,
+  tagline: isTodo(p.tagline) ? '' : p.tagline,
+  stack: p.stack.filter((x) => x.trim() !== '' && !isTodo(x)),
+  part: p.part,
+  href: projectHref(p),
+}));
 ---
 
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero" aria-labelledby="hero-title" data-hero>
   <div class="copy">
     <p class="label">View 1 · General arrangement</p>
     <h1 id="hero-title">{site.name}</h1>
@@ -20,8 +33,8 @@ import { projects, site } from '../../lib/data';
         {site.education.degree} · {site.education.short} · {site.education.year}
       </li>
       <li>
-        <span class="label">Now</span>
-        {site.currentRole.title} · {site.currentRole.org}
+        <span class="label">Recent</span>
+        {site.recentRole.title} · {site.recentRole.org} · {site.recentRole.dates}
       </li>
     </ul>
     <div class="cta">
@@ -34,17 +47,90 @@ import { projects, site } from '../../lib/data';
     <div class="viewport drawing-frame" data-hero-viewport>
       <span class="corner corner--tl label">View 2</span>
       <span class="corner corner--tr label">Iso · 1:1</span>
-      <span class="axis axis--v" aria-hidden="true"></span>
-      <span class="axis axis--h" aria-hidden="true"></span>
-      <span class="placeholder label" aria-hidden="true">[ Assembly viewport ]</span>
+      <div class="fallback-wrap">
+        <HeroFallback />
+      </div>
+      <div class="layer-3d" data-hero-3d></div>
+      <svg class="layer-leaders" data-hero-leaders aria-hidden="true"></svg>
+      <div class="layer-balloons" data-hero-balloons></div>
+      <div class="h-callout" data-hero-callout hidden aria-hidden="true">
+        <p class="c-no" data-c-no></p>
+        <p class="c-name" data-c-name></p>
+        <p class="c-tag" data-c-tag></p>
+        <p class="c-stack" data-c-stack></p>
+        <p class="c-hint">Click to open sheet ↗</p>
+      </div>
+      <p class="scroll-hint label" aria-hidden="true">Scroll to explode ↓</p>
     </div>
-    <DimensionLine label={`${projects.length} PARTS · EXPLODED ON SCROLL`} class="viewport-dim" />
+    <DimensionLine label={`${heroProjects.length} OF ${projects.length} PARTS · EXPLODED VIEW`} class="viewport-dim" />
     <figcaption class="visually-hidden">
-      Exploded assembly of {projects.length} parts, one per project. The parts list below
+      Exploded assembly of the {heroProjects.length} featured parts, one per project. The parts list below
       describes each one.
     </figcaption>
   </figure>
 </section>
+
+<script type="application/json" id="hero-data" set:html={JSON.stringify(heroData)} />
+
+<script>
+  import { initHoverSync } from '../../hero/sync';
+  import { canUseWebGL, WEBGL_MEDIA } from '../../hero/capability';
+
+  initHoverSync();
+
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const viewport = document.querySelector<HTMLElement>('[data-hero-viewport]');
+  const dataEl = document.getElementById('hero-data');
+
+  let dispose: (() => void) | null = null;
+  let loading = false;
+
+  async function start() {
+    if (dispose || loading || !hero || !viewport || !dataEl || !canUseWebGL()) return;
+    loading = true;
+    try {
+      // three.js + GSAP live in this lazily loaded chunk
+      const { mountHero } = await import('../../hero/scene');
+      dispose = mountHero(viewport, JSON.parse(dataEl.textContent || '[]'), hero);
+    } catch (err) {
+      // clean up anything a half-built scene left behind
+      viewport.querySelector('.hero-canvas')?.remove();
+      viewport.querySelector('[data-hero-balloons]')?.replaceChildren();
+      viewport.querySelector('[data-hero-leaders]')?.replaceChildren();
+      viewport.classList.remove('is-3d');
+      console.warn('[hero] WebGL scene unavailable, keeping the SVG view.', err);
+    } finally {
+      loading = false;
+    }
+  }
+
+  function startWhenIdle() {
+    const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: object) => number })
+      .requestIdleCallback;
+    if (idle) idle(start, { timeout: 2500 });
+    else setTimeout(start, 300);
+  }
+
+  // Load only after first paint and the page load event.
+  if (document.readyState === 'complete') startWhenIdle();
+  else window.addEventListener('load', startWhenIdle, { once: true });
+
+  // If the visitor turns on reduced motion or the window gets small, fall back to the SVG.
+  window.matchMedia(WEBGL_MEDIA).addEventListener('change', (e) => {
+    if (e.matches) startWhenIdle();
+    else if (dispose) {
+      dispose();
+      dispose = null;
+    }
+  });
+
+  window.addEventListener('pagehide', (e) => {
+    if (!e.persisted && dispose) {
+      dispose();
+      dispose = null;
+    }
+  });
+</script>
 
 <style>
   .hero {
@@ -117,40 +203,6 @@ import { projects, site } from '../../lib/data';
     overflow: hidden;
   }
 
-  /* dash-dot centre lines, as on a drawing */
-  .axis {
-    position: absolute;
-    pointer-events: none;
-  }
-
-  .axis--v {
-    top: 6%;
-    bottom: 6%;
-    left: 50%;
-    width: 1px;
-    background: repeating-linear-gradient(
-      to bottom,
-      var(--line) 0 18px,
-      transparent 18px 22px,
-      var(--line) 22px 25px,
-      transparent 25px 29px
-    );
-  }
-
-  .axis--h {
-    left: 6%;
-    right: 6%;
-    top: 50%;
-    height: 1px;
-    background: repeating-linear-gradient(
-      to right,
-      var(--line-faint) 0 18px,
-      transparent 18px 22px,
-      var(--line-faint) 22px 25px,
-      transparent 25px 29px
-    );
-  }
-
   .corner {
     position: absolute;
     font-size: var(--fs-xs);
@@ -166,14 +218,165 @@ import { projects, site } from '../../lib/data';
     right: var(--space-3);
   }
 
-  .placeholder {
+  .corner {
+    z-index: 2;
+  }
+
+  .fallback-wrap,
+  .layer-3d,
+  .layer-leaders,
+  .layer-balloons {
+    position: absolute;
+    inset: 0;
+  }
+
+  .fallback-wrap {
+    padding: var(--space-8) var(--space-4) var(--space-4);
+    transition: opacity 0.6s var(--ease);
+  }
+
+  .layer-3d :global(canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease);
+  }
+
+  .layer-leaders,
+  .layer-balloons {
+    pointer-events: none;
+  }
+
+  .layer-leaders {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* 3D active: canvas fades in, SVG fades out and leaves the tab order */
+  .viewport:global(.is-3d) .layer-3d :global(canvas) {
+    opacity: 1;
+  }
+
+  .viewport:global(.is-3d) .fallback-wrap {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.6s var(--ease),
+      visibility 0s 0.6s;
+  }
+
+  .layer-leaders :global(.h-leader) {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+
+  .layer-leaders :global(.h-dot) {
+    fill: var(--ink);
+  }
+
+  .layer-leaders :global(.is-active.h-leader) {
+    stroke: var(--accent);
+  }
+
+  .layer-leaders :global(.is-active.h-dot) {
+    fill: var(--accent);
+  }
+
+  .layer-balloons :global(.h-balloon) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1.25px solid var(--ink);
+    border-radius: 50%;
+    background: var(--bg-sunken);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-decoration: none;
+    pointer-events: auto;
+    will-change: transform;
+  }
+
+  .layer-balloons :global(.h-balloon:hover),
+  .layer-balloons :global(.h-balloon.is-active) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .layer-balloons :global(.h-balloon:focus-visible) {
+    outline: var(--stroke-med) dashed var(--accent);
+    outline-offset: 3px;
+  }
+
+  .h-callout {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    width: max-content;
+    max-width: 240px;
+    padding: var(--space-3);
+    border: var(--stroke-thin) solid var(--accent);
+    background: var(--bg);
+    box-shadow: var(--shadow);
+    pointer-events: none;
+  }
+
+  .h-callout p {
+    margin: 0;
+  }
+
+  .c-no,
+  .c-stack,
+  .c-hint {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .c-name {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .c-tag {
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+  }
+
+  .c-tag:empty,
+  .c-stack:empty {
+    display: none;
+  }
+
+  .c-hint {
+    margin-top: var(--space-2) !important;
+    color: var(--accent);
+  }
+
+  .scroll-hint {
     position: absolute;
     left: 50%;
-    top: 50%;
-    translate: -50% -50%;
-    padding: var(--space-1) var(--space-3);
-    background: var(--bg-sunken);
-    white-space: nowrap;
+    bottom: var(--space-3);
+    z-index: 2;
+    translate: -50% 0;
+    font-size: var(--fs-xs);
+    opacity: 0;
+    transition: opacity 0.4s var(--ease);
+    pointer-events: none;
+  }
+
+  .viewport:global(.is-3d:not(.is-exploding)) .scroll-hint {
+    opacity: 1;
   }
 
   @media (max-width: 900px) {
@@ -184,8 +387,10 @@ import { projects, site } from '../../lib/data';
       margin-bottom: var(--space-16);
     }
 
+    /* the static exploded view is tall: give it a portrait frame on phones */
     .viewport {
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 4 / 5;
+      max-height: 75vh;
     }
   }
 </style>
