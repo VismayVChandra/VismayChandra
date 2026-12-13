@@ -268,19 +268,28 @@ details (still hidden). Every URL was checked to load publicly before adding it.
 developer page URL was read from the innselfpro listing. Hexagon is not on Play yet (404).
 AATAA's part is now `plate` so it doesn't repeat Swell's gear.
 
-Remaining TODOs (fields still marked `TODO` or empty):
+Filled again 2026-12-13 from the per-project reports (each project's own chat read its repo):
+verified stacks, statuses, highlights and live links for every project, Damaru / sugam / AATAA
+live URLs, and 31 screenshots. Screenshots are optimised to WebP by
+`node scripts/optimize-images.mjs` (raw PNGs go in `incoming/<project>/`, which git ignores)
+and shown on each detail sheet as View A (cover), View B, View C; phone apps side by side.
+Held back on purpose: Swell's landing shot (its "200k+ decks weekly" is in-app marketing copy,
+not a real figure). MahaCode's shots carry an "illustration" caption (scripted sample run).
+PauseResume added with `"hidden": true` (PROJECTS.md had it archived) pending a decision.
 
-- **Files**: `public/resume.pdf`, `public/me.webp` (photo), one screenshot (or short clip) per
-  project, hardware photos
-- **Damaru**: status (in use by which club?), live URL
-- **jokercad**: live URL
-- **sugam**: demo URL; hackathon name and result (optional)
-- **AATAA**: live URL (planned aataa.vismaychandra.com)
+Remaining TODOs:
+
+- **Files**: `public/resume.pdf`, `public/me.webp` (photo), hardware photos
+- **Better screenshots (optional)**: Busgo (only a login screen), Damaru (a generated brief),
+  innselfpro (current UI), Swell (a third screen)
+- **jokercad**: live URL (the old Vercel deploy returns 404)
 - **Hexagon**: Play Store URL once it is published
+- **sugam**: hackathon name and result (optional)
 - **MOTION-X**: GitHub / CAD link (or none)
 - **Translead**: which CAD software; anything publicly shareable (default: keep as is)
 - **Hydraulic cylinder**: solo or team, your role, CAD software
 - **CanSat**: your role, what you did, tools
+- **Decide**: show WhyQ (now a live demo) and PauseResume, or keep them hidden?
 - Confirm part shapes are as you want (from PROJECTS.md) and which 6 are featured.
 - Media goes in `public/projects/<slug>/` (e.g. `poster.webp`, `demo.mp4`), then set
   `media.poster` / `media.video`. Keep demo videos short (≤10 s), muted, ~720p, < 2 MB.

@@ -1,14 +1,18 @@
 [
   {
     "media": {
-      "poster": "",
-      "video": ""
+      "poster": "/projects/jokercad/1.webp",
+      "video": "",
+      "gallery": [
+        "/projects/jokercad/2.webp",
+        "/projects/jokercad/3.webp"
+      ]
     },
     "slug": "jokercad",
     "partNo": "JC-001",
     "name": "jokercad",
-    "tagline": "Describe a part in words and get a working CAD model back.",
-    "description": "jokercad turns a text description into a CAD model. A FastAPI backend has Groq write build123d (OpenCascade) code, runs it in a sandbox with automatic repair attempts (up to 3), and Gemini checks the result visually before it appears in a three.js viewer. Built for makers, engineers and 3D-printing users. Phase 1 is built; reliability work and the eval suite are in progress.",
+    "tagline": "Describe a part in plain English; get an editable, printable 3D model.",
+    "description": "CAD is hard for non-experts, and AI that writes CAD often produces broken or wrong shapes. jokercad has an AI write build123d code, builds it with the OpenCascade kernel in a sandbox, measures the finished solid and repairs mismatches before you see them. You can then edit sizes by hand, compare versions, check printability and export.",
     "type": [
       "Web app",
       "AI tool"
@@ -17,15 +21,19 @@
       "Python",
       "FastAPI",
       "build123d (OpenCascade)",
-      "three.js viewer",
-      "Groq (generation)",
-      "Gemini (visual check)",
-      "Sandboxed code execution"
+      "Groq, Gemini, Ollama (free-tier LLMs)",
+      "Vanilla JS",
+      "Three.js",
+      "model-viewer (AR)",
+      "pytest",
+      "Docker"
     ],
     "highlights": [
-      "18 test files plus an eval suite",
-      "Sandboxed code execution",
-      "Self-repair loop (up to 3 attempts) with vision checks"
+      "216 test functions across 17 test files, plus a 22-prompt eval suite with reference solutions",
+      "Self-repair: failed builds, invalid solids and wrong measurements are fed back to the model",
+      "Measurements come from the real solid (hole counts, diameters, volume, validity), not the mesh",
+      "Exports STL, GLB, STEP, OBJ, DXF and 3MF, plus a scaled PDF engineering drawing",
+      "3D-print check, version diff, assemblies with a motion slider and AR view"
     ],
     "status": "In development",
     "links": {
@@ -39,32 +47,42 @@
   },
   {
     "media": {
-      "poster": "",
-      "video": ""
+      "poster": "/projects/hexagon/1.webp",
+      "video": "",
+      "gallery": [
+        "/projects/hexagon/2.webp",
+        "/projects/hexagon/3.webp"
+      ]
     },
     "slug": "hexagon",
     "partNo": "HX-002",
     "name": "Hexagon",
-    "tagline": "A study companion with a honeycomb / bee personality.",
-    "description": "Hexagon is a study-companion Progressive Web App built around a honeycomb and bee motif. It is going through a full UI/UX redesign with three selectable visual themes, starting with \"Honey Pop\".",
+    "tagline": "A calm study timer that turns focus time into a growing honeycomb.",
+    "description": "Students want to study consistently without a stressful, gamified app. Hexagon is an offline-first study companion with timers, exam planning and progress charts: every 5 minutes of focus fills a cell of a 3D honeycomb, or builds one of 150 cars. Optional accounts add synced data, friends and a weekly league. It is live as a PWA; an Android build for Google Play is packaged but not yet published.",
     "type": [
       "Web app (PWA)",
-      "Android wrapper"
+      "Android wrapper (TWA)"
     ],
     "stack": [
-      "React",
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "three.js",
+      "React Router",
       "Plain CSS",
-      "PWA",
-      "Supabase (Postgres + RLS)",
-      "CI"
+      "Service worker",
+      "Supabase (Postgres, Auth, Edge Functions)",
+      "Vitest",
+      "Vercel"
     ],
     "highlights": [
-      "43 test files",
-      "CI pipeline",
-      "Row-level security on all 15 database tables",
-      "Play Store wrapper built"
+      "534 passing unit tests in 43 test files, plus clean TypeScript and lint",
+      "Works offline: local-first storage and a hand-written service worker, no UI or chart libraries",
+      "Row-level security on all 15 database tables; access mostly through 40 SQL functions",
+      "3D honeycomb and a live 3D car-assembly scene built from code (150 cars)",
+      "In-app account deletion with a public deletion page, as Google Play requires"
     ],
-    "status": "In development",
+    "status": "Live",
     "links": {
       "live": "https://hexagon-gilt.vercel.app",
       "playStore": "",
@@ -76,30 +94,36 @@
   },
   {
     "media": {
-      "poster": "",
-      "video": ""
+      "poster": "/projects/innselfpro/1.webp",
+      "video": "",
+      "gallery": [
+        "/projects/innselfpro/2.webp",
+        "/projects/innselfpro/3.webp"
+      ],
+      "portrait": true
     },
     "slug": "innselfpro",
     "partNo": "IS-003",
     "name": "innselfpro",
     "tagline": "Book trusted local technicians and home services.",
-    "description": "A home-services marketplace app connecting customers with technicians through a quotation and bidding workflow, with in-app payments and push notifications. I founded it and built it as the product developer; it is live on Google Play.",
+    "description": "Finding a trusted local plumber, electrician or carpenter is hit-and-miss, so I built a two-sided marketplace. Customers post a job, technicians bid, and the customer tracks the work live, pays through Razorpay or in cash, and leaves a review. I founded it and built it as the product developer; it is live on Google Play, with Supabase as the backend.",
     "type": [
       "Mobile app (Android)"
     ],
     "stack": [
-      "Flutter",
-      "Supabase",
-      "Payments integration",
-      "Push notifications"
+      "Flutter / Dart",
+      "Supabase (Postgres + RLS, Edge Functions, Storage, Realtime)",
+      "Razorpay",
+      "Firebase Cloud Messaging",
+      "Geolocator + Geocoding"
     ],
     "highlights": [
-      "Quotation and bidding workflow between customers and service professionals",
-      "Authentication, job management and database integration",
-      "Real-time features",
-      "Payments flow",
-      "Push notifications",
-      "Shipped to Google Play",
+      "Quotation and bidding workflow between customers and technicians",
+      "20 tables with row-level security and 74 access policies, across 22 SQL migrations",
+      "4 Supabase Edge Functions: payment orders, Razorpay webhook, account deletion, push",
+      "Real-time chat, FCM push, GPS-distance matching, admin KYC and dispute tools",
+      "4-digit completion code the customer gives the technician before a job closes",
+      "About 15,400 lines across 93 Dart files",
       "Reached the final stage of FKCCI Inno Manthan",
       "Developed as the MARVEL R&D Lab Level 3 project"
     ],
@@ -115,27 +139,38 @@
   },
   {
     "media": {
-      "poster": "",
-      "video": ""
+      "poster": "/projects/mahacode/1.webp",
+      "video": "",
+      "gallery": [
+        "/projects/mahacode/2.webp",
+        "/projects/mahacode/3.webp"
+      ],
+      "caption": "Illustration: the real MahaCode interface, rendered with a scripted sample run on a demo project (not a live model run)."
     },
     "slug": "mahacode",
     "partNo": "MC-004",
     "name": "MahaCode",
-    "tagline": "A free AI coding agent that runs entirely on your own machine.",
-    "description": "MahaCode is a local AI coding agent, currently at v0.2: a TypeScript/Node command-line tool and an Electron desktop app that run local models through Ollama. Free by design, with no cloud costs.",
+    "tagline": "A free AI coding agent that runs entirely on your own laptop.",
+    "description": "Paid AI coding tools cost money and send your code to someone else's servers. MahaCode is a TypeScript agent that works on your project files through a local Ollama model, at ₹0 and with no API keys. It has a CLI and a desktop app that shows each request as a run report with a verdict and diffs. At v0.2 it works well for fixing and explaining code; building a site from scratch is still weak.",
     "type": [
-      "Developer tool (local)"
+      "Desktop app (Electron)",
+      "CLI"
     ],
     "stack": [
       "TypeScript",
-      "Node.js CLI",
-      "Electron desktop app",
-      "Ollama (local models)"
+      "Node.js",
+      "Electron",
+      "Ollama (qwen2.5-coder 7B / 14B)",
+      "Commander"
     ],
     "highlights": [
-      "5 test files plus benchmark and stress tests"
+      "Fixed 9 of 12 fresh bugs with a 7B model plus MahaCode, against 0 of 12 without it; the 14B fixed 12 of 12 (RTX 4050 laptop)",
+      "49 automated engine tests",
+      "Asks before edits, confirms dangerous commands, refuses secret files, undoes edits without git",
+      "Local model only: no telemetry, no files sent anywhere",
+      "About 9,400 lines across source, tests, benchmark and desktop app"
     ],
-    "status": "v0.2",
+    "status": "In development (v0.2)",
     "links": {
       "live": "",
       "playStore": "",
@@ -147,31 +182,38 @@
   },
   {
     "media": {
-      "poster": "",
-      "video": ""
+      "poster": "/projects/damaru/1.webp",
+      "video": "",
+      "gallery": [
+        "/projects/damaru/2.webp",
+        "/projects/damaru/3.webp"
+      ]
     },
     "slug": "damaru",
     "partNo": "DM-005",
     "name": "Damaru",
-    "tagline": "Run your club and its hackathons from one place.",
-    "description": "A platform built for running a college club and its hackathons and events. About 20k lines of code.",
+    "tagline": "Gives each club member a unique project problem matched to their skills.",
+    "description": "Student project ideas are generic, and tutorials don't give you something worth finishing. Damaru has members list their real skills and interests, then issues a project brief that is specific to them, doable with what they know, and never given to anyone else. Around it sits a club layer: activity feed, showcase, pairing suggestions, open roles and build logs. It is live and used by a club of 11 members.",
     "type": [
       "Web app"
     ],
     "stack": [
-      "Next.js 15",
+      "Next.js 15 (App Router)",
       "React 19",
       "TypeScript",
-      "Supabase (Postgres + RLS)",
+      "Supabase (Postgres, Auth, RLS)",
       "Vercel"
     ],
     "highlights": [
-      "About 20k lines of code",
-      "Row-level security on all 20 tables"
+      "Deterministic generator, no LLM: 108,332 distinct problems from curated problems, formats, constraints, domains and real-world frictions",
+      "Every brief is fingerprinted: 70 issued to members so far, none repeated",
+      "Row-level security on all 11 tables (schema plus 14 migrations)",
+      "About 18,600 lines of TypeScript and CSS, 30 API route handlers",
+      "Admin funnel tracking briefs from generated to shipped"
     ],
-    "status": "TODO: in use by the club?",
+    "status": "Live",
     "links": {
-      "live": "TODO: planned https://damaru.vismaychandra.com",
+      "live": "https://damaru-seven.vercel.app",
       "playStore": "",
       "github": "https://github.com/VismayVChandra/damaru"
     },
@@ -181,29 +223,33 @@
   },
   {
     "media": {
-      "poster": "",
-      "video": ""
+      "poster": "/projects/busgo/1.webp",
+      "video": "",
+      "gallery": [],
+      "portrait": true
     },
     "slug": "busgo",
     "partNo": "BG-006",
     "name": "Busgo",
-    "tagline": "Live school bus and van tracking for parents and schools.",
-    "description": "Busgo lets parents and schools track school buses and vans in real time. Designed for schools and van operators.",
+    "tagline": "Live school van tracking for parents, drivers and schools.",
+    "description": "Parents waiting for a school van have no idea whether it is two minutes or twenty away. With Busgo a school, a driver and a parent each sign up and link through shareable join codes; parents then see the van live on a map with an ETA and push alerts. In active development on Android, not yet published to a store.",
     "type": [
-      "Mobile app (Android, iOS planned)"
+      "Mobile app (React Native / Expo)"
     ],
     "stack": [
-      "React Native + Expo (TypeScript, Expo Router)",
-      "Supabase (Postgres, realtime, Edge Functions)",
+      "React Native",
+      "Expo (TypeScript, Expo Router)",
+      "Supabase (Postgres + RLS, Realtime, Auth, Storage, Edge Functions, pg_cron)",
       "OpenStreetMap + Leaflet",
-      "Nominatim search",
       "Expo push notifications"
     ],
     "highlights": [
-      "20-table data model with row-level security",
-      "Strong documentation"
+      "Row-level security on all 11 tables, across 9 SQL migrations",
+      "Four roles (school, driver, parent, admin) with van approval by the school or an admin ID check",
+      "One Edge Function sends ETA, boarding, delay and stopped-bus alerts; a pg_cron job checks stalled trips every 3 minutes",
+      "Free OpenStreetMap / Nominatim maps: no Google Maps key or billing"
     ],
-    "status": "Prototype",
+    "status": "In development",
     "links": {
       "live": "",
       "playStore": "",
@@ -215,34 +261,44 @@
   },
   {
     "media": {
-      "poster": "",
-      "video": ""
+      "poster": "/projects/sugam/1.webp",
+      "video": "",
+      "gallery": [
+        "/projects/sugam/2.webp",
+        "/projects/sugam/3.webp"
+      ]
     },
     "slug": "sugam",
     "partNo": "SG-007",
     "name": "sugam",
-    "tagline": "Making bank and government services accessible to everyone.",
-    "description": "An accessibility layer for banking and government portals, built in a 24-hour hackathon (Accessibility & Inclusive Technology track). A voice assistant and document simplifier run on Groq, with OCR for scanned forms; demonstrated on mock portals and backed by strong pitch documents.",
+    "tagline": "A voice-first accessibility layer for banking, government and health portals.",
+    "description": "Banking, government and health portals are hard to use for people with low literacy, low vision, motor impairments or limited English. Sugam is a reusable assistant widget and accessibility bar that works across three demo portals without any per-site code: it reads and simplifies documents, fills forms by voice or photo, and takes voice and hands-free commands. Built in a 24-hour hackathon (Accessibility & Inclusive Technology track) and deployed as a working demo.",
     "type": [
-      "Web app",
+      "Web app (PWA)",
       "Hackathon project"
     ],
     "stack": [
       "React 19",
-      "Vite",
       "TypeScript",
-      "PWA",
-      "Supabase",
-      "Groq (voice assistant, document simplifying)",
-      "Tesseract.js OCR"
+      "Vite",
+      "React Router",
+      "Supabase Auth",
+      "Groq LLM",
+      "Web Speech API",
+      "Tesseract.js OCR",
+      "MediaPipe",
+      "vite-plugin-pwa"
     ],
     "highlights": [
-      "Full pitch documentation",
-      "Working demo with mock portals"
+      "One widget reused unchanged across 3 different portals (bank, scholarship, health)",
+      "Voice, Simplify, Fill-form and Sign tabs, plus a \"Hey Sugam\" hands-free mode",
+      "Answers only from facts on the current page; refuses financial or medical advice",
+      "Large text, high contrast, dyslexia font, switch/scan navigation, caregiver mode",
+      "ID numbers extracted on-device; Aadhaar masked to its last 4 digits"
     ],
-    "status": "Hackathon demo",
+    "status": "Live demo",
     "links": {
-      "live": "TODO: demo",
+      "live": "https://sugam-zeta.vercel.app",
       "playStore": "",
       "github": "https://github.com/VismayVChandra/sugam"
     },
@@ -252,30 +308,39 @@
   },
   {
     "media": {
-      "poster": "",
-      "video": ""
+      "poster": "/projects/vastr/1.webp",
+      "video": "",
+      "gallery": [
+        "/projects/vastr/2.webp",
+        "/projects/vastr/3.webp"
+      ]
     },
     "slug": "vastr",
     "partNo": "VS-008",
     "name": "vastr",
-    "tagline": "Your whole wardrobe, catalogued and styled.",
-    "description": "A digital wardrobe app for cataloguing clothes and getting AI help with outfits. About 13k lines of code.",
+    "tagline": "An AI stylist that builds outfits from the clothes you already own.",
+    "description": "Most people own plenty of clothes and still feel they have nothing to wear. Vastr digitises your wardrobe from photos, builds outfits for the weather and occasion, and has a chat stylist that remembers the conversation. It learns from your ratings and checks Pinterest looks against a personal fit profile. Live, with a no-sign-up demo.",
     "type": [
-      "Web app"
+      "Web app (PWA)"
     ],
     "stack": [
       "Next.js 16",
       "React 19",
       "TypeScript",
-      "Tailwind 4",
-      "Supabase (Postgres + RLS)",
-      "Gemini + Claude",
+      "Tailwind CSS 4",
+      "Supabase (Auth, Postgres, Storage)",
+      "Google Gemini API",
       "Zustand",
-      "PWA"
+      "Zod",
+      "Radix UI",
+      "Framer Motion"
     ],
     "highlights": [
-      "About 13k lines of code",
-      "Row-level security on all 7 tables"
+      "No-sign-up guest demo with a 12-item sample wardrobe",
+      "Row-level security on all 7 tables",
+      "Every AI outfit is checked against your real wardrobe; Gemini falls back across models, then to a rule-based stylist",
+      "Learns from 👍/👎: a taste profile with 60-day decay",
+      "Installable PWA; photos analysed for the fit profile are not stored"
     ],
     "status": "Live demo",
     "links": {
@@ -289,8 +354,9 @@
   },
   {
     "media": {
-      "poster": "",
-      "video": ""
+      "poster": "/projects/swell/2.webp",
+      "video": "",
+      "gallery": []
     },
     "slug": "swell",
     "partNo": "SW-009",
@@ -320,28 +386,39 @@
   },
   {
     "media": {
-      "poster": "",
-      "video": ""
+      "poster": "/projects/aataa/1.webp",
+      "video": "",
+      "gallery": [
+        "/projects/aataa/2.webp",
+        "/projects/aataa/3.webp"
+      ]
     },
     "slug": "aataa",
     "partNo": "AT-010",
     "name": "AATAA",
-    "tagline": "A pass-the-phone party-game hub that plans your game night.",
-    "description": "AATAA is a pass-the-phone party-game hub. Tell it the group size, ages, vibe and time, and it lines up three games: a warm-up, a main event and a wildcard. It keeps a game-night scoreboard and, as a static PWA with no backend, works fully offline.",
+    "tagline": "Pass-the-phone party games that pick a lineup for your group.",
+    "description": "Groups of friends often sit in awkward silence with nothing to play. AATAA asks how many people, the age group, the vibe and the time available, recommends a warm-up, a main event and a wildcard, then runs them on one passed-around phone. Live, and works offline with no backend, accounts or API keys.",
     "type": [
       "Web app (offline PWA)"
     ],
     "stack": [
-      "HTML/CSS/JS",
-      "PWA (offline)"
+      "HTML",
+      "CSS",
+      "Vanilla JavaScript",
+      "Service worker",
+      "Web App Manifest",
+      "GitHub Pages"
     ],
     "highlights": [
-      "Finished and shipped",
-      "Zero backend, zero running cost"
+      "12 games, each in its own module",
+      "About 1,130 content items: 303 charades words, 156 Imposter pairs, 143 Truth/Dare prompts, 65 riddles and more",
+      "Works offline after the first visit and installs to the home screen",
+      "No backend, database, API keys or runtime AI: hosting costs nothing",
+      "Uses speech synthesis, Web Share, Wake Lock and device motion (tilt charades)"
     ],
-    "status": "Complete",
+    "status": "Live",
     "links": {
-      "live": "TODO: planned https://aataa.vismaychandra.com",
+      "live": "https://vismayvchandra.github.io/AATAA/",
       "playStore": "",
       "github": "https://github.com/VismayVChandra/AATAA"
     },
@@ -351,32 +428,90 @@
   },
   {
     "media": {
-      "poster": "",
-      "video": ""
+      "poster": "/projects/whyq/1.webp",
+      "video": "",
+      "gallery": [
+        "/projects/whyq/2.webp",
+        "/projects/whyq/3.webp"
+      ]
     },
     "slug": "whyq",
     "partNo": "WQ-011",
     "name": "WhyQ",
-    "tagline": "Compare grocery prices across Blinkit, Zepto, Instamart and BigBasket.",
-    "description": "WhyQ compares grocery prices across Blinkit, Zepto, Instamart and BigBasket. Prototype running on mock data only (no real price source yet).",
+    "tagline": "Search once to compare grocery prices across Indian quick-commerce apps.",
+    "description": "Comparing prices means opening Blinkit, Zepto, Instamart and BigBasket one by one. WhyQ searches once, matches the same product across platforms without merging different sizes, and shows the cheapest price, fastest delivery and savings, plus shopping-list totals per platform. A live demo with simulated prices: none of these platforms offers a public API.",
     "type": [
       "Web app (prototype)"
     ],
     "stack": [
       "Next.js 14",
-      "Tailwind",
-      "Supabase"
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase (Postgres + RLS)",
+      "Vercel"
     ],
-    "highlights": [],
-    "status": "Prototype (mock data)",
+    "highlights": [
+      "Platforms sit behind a provider interface, so adding a real one never touches the frontend",
+      "Row-level security on all 5 tables",
+      "Product matching keeps different sizes apart (1 kg and 5 kg stay separate)",
+      "Shopping list only crowns a \"cheapest\" platform among those stocking every item",
+      "Search rate-limited to 30 requests/min/IP with a 5-minute cache"
+    ],
+    "status": "Live demo (simulated prices)",
     "links": {
-      "live": "",
+      "live": "https://why-q.vercel.app",
       "playStore": "",
-      "github": ""
+      "github": "https://github.com/VismayVChandra/WhyQ"
     },
     "part": "gear",
     "featured": false,
     "hidden": true,
     "order": 11
+  },
+  {
+    "media": {
+      "poster": "/projects/pauseresume/1.webp",
+      "video": "",
+      "gallery": [
+        "/projects/pauseresume/2.webp",
+        "/projects/pauseresume/3.webp"
+      ]
+    },
+    "slug": "pauseresume",
+    "partNo": "PR-012",
+    "name": "PauseResume",
+    "tagline": "A free AI resume builder that tailors student resumes to a target job.",
+    "description": "Freshers usually start from a blank resume form with little work history to show. PauseResume takes a LinkedIn PDF, an old resume or a short form, plus the target job, and Google Gemini turns that into a tailored, scored resume with a cover letter, interview prep and PDF/DOCX export. No sign-up needed.",
+    "type": [
+      "Web app"
+    ],
+    "stack": [
+      "Next.js 14 (App Router)",
+      "React 18",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase (Postgres + Auth)",
+      "Google Gemini",
+      "Zod",
+      "@react-pdf/renderer",
+      "docx"
+    ],
+    "highlights": [
+      "21 API routes: extract, tailor, score, improve, condense, interview Q&A, cover letter, exports",
+      "5 PDF templates plus DOCX and TXT export",
+      "Row-level security on all 7 tables; all access goes through server routes",
+      "The AI cannot invent facts: dropped fields are restored and inflated claims are rejected in code",
+      "10 test files"
+    ],
+    "status": "Live",
+    "links": {
+      "live": "https://ai-pause-resume.vercel.app",
+      "playStore": "",
+      "github": "https://github.com/VismayVChandra/AiPauseResume"
+    },
+    "part": "gear",
+    "featured": false,
+    "order": 12,
+    "hidden": true
   }
 ]

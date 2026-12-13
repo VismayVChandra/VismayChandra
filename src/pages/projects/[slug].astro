@@ -10,6 +10,7 @@ import DimensionLine from '../../components/drawing/DimensionLine.astro';
 import StatusStamp from '../../components/StatusStamp.astro';
 import Val from '../../components/Val.astro';
 import {
+  assetUrl,
   isTodo,
   neighbours,
   projectLinks,
@@ -43,6 +44,11 @@ if (notes.length === 0) notes.push({ title: 'Overview', text: p.description });
 else if (p.description?.trim()) notes.push({ title: 'Summary', text: p.description });
 const highlights = (p.highlights ?? []).filter((h) => h.trim() !== '');
 const itemNo = projects.indexOf(p) + 1;
+// Screenshots: the cover is View A, extra shots are View B, C… (missing files are skipped)
+const VIEWS = 'ABCDEFGH';
+const extraShots = (p.media.gallery ?? []).filter((g) => assetUrl(g));
+const portrait = !!p.media.portrait && !p.media.video;
+const phoneShots = portrait ? [p.media.poster, ...extraShots].filter((g): g is string => !!assetUrl(g)) : [];
 
 const tagline = p.tagline.trim().replace(/[.!]$/, '');
 const metaDescription = isTodo(p.tagline)
@@ -84,19 +90,59 @@ const metaDescription = isTodo(p.tagline)
 
     <figure class="preview">
       <DimensionLine label={`VIEW ${p.partNo} · PREVIEW`} />
-      <div class="preview-frame drawing-frame">
-        <span class="corner corner--tl label" aria-hidden="true">View A</span>
-        <Media
-          poster={p.media.poster}
-          video={p.media.video}
-          alt={`Preview of ${p.name}`}
-          ratio="16 / 9"
-          emptyLabel="Preview: TODO"
-          tint={false}
-          eager
-          class="preview-media"
-        />
-      </div>
+      {
+        phoneShots.length > 0 ? (
+          <div class="preview-frame drawing-frame phone-row">
+            {phoneShots.map((src, i) => (
+              <div class="phone-view">
+                <span class="corner corner--tl label" aria-hidden="true">
+                  View {VIEWS[i]}
+                </span>
+                <Media
+                  poster={src}
+                  alt={`${p.name} screenshot ${i + 1} of ${phoneShots.length}`}
+                  ratio="9 / 19"
+                  fit="contain"
+                  tint={false}
+                  eager={i === 0}
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <>
+            <div class="preview-frame drawing-frame">
+              <span class="corner corner--tl label" aria-hidden="true">View A</span>
+              <Media
+                poster={p.media.poster}
+                video={p.media.video}
+                alt={`Preview of ${p.name}`}
+                ratio="16 / 10"
+                emptyLabel="Preview: TODO"
+                tint={false}
+                eager
+                class="preview-media"
+              />
+            </div>
+            {extraShots.length > 0 && (
+              <ul class="gallery" role="list">
+                {extraShots.map((src, i) => (
+                  <li class="drawing-frame gallery-view">
+                    <span class="corner corner--tl label" aria-hidden="true">
+                      View {VIEWS[i + 1]}
+                    </span>
+                    <a href={src} target="_blank" rel="noopener" class="gallery-link">
+                      <Media poster={src} alt={`${p.name} screenshot ${i + 2}`} ratio="16 / 10" tint={false} />
+                      <span class="visually-hidden"> (open full size in a new tab)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
+        )
+      }
+      {p.media.caption && <figcaption class="preview-caption label">{p.media.caption}</figcaption>}
     </figure>
 
     <div class="body-grid">
@@ -331,6 +377,55 @@ const metaDescription = isTodo(p.tagline)
   .preview-frame :global(.preview-media) {
     max-height: 70vh;
     width: 100%;
+  }
+
+  /* Extra screenshots: View B, View C… */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gallery-view {
+    padding: var(--space-8) var(--space-2) var(--space-2);
+    transition: border-color 0.2s var(--ease);
+  }
+
+  .gallery-view:hover,
+  .gallery-view:focus-within {
+    border-color: var(--accent);
+  }
+
+  .gallery-link {
+    display: block;
+  }
+
+  /* Phone apps: every screen side by side, uncropped */
+  .phone-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 260px));
+    justify-content: center;
+    gap: var(--space-6);
+    padding-top: var(--space-4);
+  }
+
+  .phone-view {
+    position: relative;
+    padding-top: var(--space-6);
+  }
+
+  .phone-view .corner {
+    top: 0;
+    left: 0;
+  }
+
+  .preview-caption {
+    color: var(--ink-muted);
+    text-transform: none;
+    letter-spacing: 0.02em;
   }
 
   .corner {

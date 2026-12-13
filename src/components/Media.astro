@@ -21,6 +21,8 @@ interface Props {
   tint?: boolean;
   /** Load the poster eagerly (use for the main image above the fold). */
   eager?: boolean;
+  /** contain = show the whole image (phone screenshots); cover = fill the frame. */
+  fit?: 'cover' | 'contain';
   class?: string;
 }
 
@@ -30,6 +32,7 @@ const {
   emptyLabel = 'Image: TODO',
   tint = true,
   eager = false,
+  fit = 'cover',
   class: className,
 } = Astro.props;
 
@@ -38,7 +41,7 @@ const video = assetUrl(Astro.props.video);
 const videoType = video?.toLowerCase().endsWith('.webm') ? 'video/webm' : 'video/mp4';
 ---
 
-<div class:list={['media', { 'media--tint': tint }, className]} style={`aspect-ratio:${ratio}`}>
+<div class:list={['media', { 'media--tint': tint, 'media--contain': fit === 'contain' }, className]} style={`aspect-ratio:${ratio}`}>
   {
     video ? (
       <div class="media-video" data-media-video>
@@ -146,6 +149,13 @@ const videoType = video?.toLowerCase().endsWith('.webm') ? 'video/webm' : 'video
   img,
   video {
     object-fit: cover;
+    object-position: top center;
+  }
+
+  .media--contain img,
+  .media--contain video {
+    object-fit: contain;
+    object-position: center;
   }
 
   /* Drawing mode: images read as blueprint prints; hover/focus shows true colour. */

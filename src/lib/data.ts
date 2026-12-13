@@ -15,7 +15,16 @@ export const PART_KINDS = [
 ] as const;
 export type PartKind = (typeof PART_KINDS)[number];
 
-export interface Media { poster?: string; video?: string }
+export interface Media {
+  poster?: string;
+  video?: string;
+  /** Extra screenshots shown as View B, View C… on the detail sheet. */
+  gallery?: string[];
+  /** Shown under the preview, e.g. to say a screenshot uses sample data. */
+  caption?: string;
+  /** Phone screenshots: shown side by side, uncropped. */
+  portrait?: boolean;
+}
 
 export interface Project {
   slug: string;
