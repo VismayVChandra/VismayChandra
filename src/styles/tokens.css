@@ -2,7 +2,7 @@
  * Design tokens.
  * Two "materials" for the same sheet: drawing mode (default) and render mode.
  * Switching is just swapping these variable sets via [data-mode] on <html>.
- * All text/background pairs below were checked for WCAG AA (lowest is 4.76:1).
+ * All text/background pairs below were checked for WCAG AA (lowest is 5.07:1, TODO on the sunken panel).
  */
 
 :root,
@@ -39,7 +39,7 @@
   --ink-muted: #4a5260;     /*  6.3:1 */
   --accent: #0a5c8a;        /*  5.8:1 */
   --accent-ink: #ffffff;
-  --todo: #8a5a00;          /*  4.8:1 */
+  --todo: #7a5000;          /*  5.7:1 (5.1:1 on --bg-sunken) */
 
   --line: rgb(26 30 36 / 0.45);
   --line-faint: rgb(26 30 36 / 0.16);

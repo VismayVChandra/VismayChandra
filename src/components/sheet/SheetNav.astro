@@ -14,9 +14,10 @@ const items = [
 ---
 
 <header class="sheet-nav">
-  <a class="mark" href="/" aria-label={`${site.name}, home`}>
+  <a class="mark" href="/">
     <span class="mark-box" aria-hidden="true">{site.initials}</span>
     <span class="mark-name">{site.name}</span>
+    <span class="visually-hidden">, home</span>
   </a>
   <nav aria-label="Sections">
     <ul>
@@ -132,6 +133,13 @@ const items = [
     color: var(--accent);
   }
 
+  /* no keyboard shortcut to advertise on touch screens */
+  @media (hover: none) {
+    .cmdk-btn kbd {
+      display: none;
+    }
+  }
+
   .cmdk-btn kbd {
     padding: 0 0.4ch;
     border: var(--stroke-thin) solid var(--line-faint);
@@ -146,8 +154,14 @@ const items = [
   }
 
   @media (max-width: 520px) {
+    /* name stays in the accessible name, just not on screen */
     .mark-name {
-      display: none;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
     }
 
     ul {
