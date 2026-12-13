@@ -5,9 +5,10 @@ import BomTable from '../components/home/BomTable.astro';
 import Hardware from '../components/home/Hardware.astro';
 import About from '../components/home/About.astro';
 import Contact from '../components/home/Contact.astro';
+import { personLd, websiteLd } from '../lib/schema';
 ---
 
-<SheetLayout>
+<SheetLayout jsonLd={[personLd(), websiteLd()]}>
   <Hero />
   <BomTable />
   <Hardware />

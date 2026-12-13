@@ -19,6 +19,7 @@ import {
   TOTAL_SHEETS,
   type Project,
 } from '../../lib/data';
+import { breadcrumbLd, projectLd } from '../../lib/schema';
 
 export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
@@ -43,9 +44,10 @@ else if (p.description?.trim()) notes.push({ title: 'Summary', text: p.descripti
 const highlights = (p.highlights ?? []).filter((h) => h.trim() !== '');
 const itemNo = projects.indexOf(p) + 1;
 
+const tagline = p.tagline.trim().replace(/[.!]$/, '');
 const metaDescription = isTodo(p.tagline)
   ? `${p.name}, a project by ${site.name}.`
-  : `${p.name}: ${p.tagline}. A project by ${site.name}.`;
+  : `${p.name}: ${tagline}. A software project by ${site.name}, mechanical engineer and developer.`;
 ---
 
 <SheetLayout
@@ -54,6 +56,10 @@ const metaDescription = isTodo(p.tagline)
   sheetTitle={p.name}
   sheet={sheet}
   scale="2:1"
+  image={`/og/${p.slug}.png`}
+  imageAlt={`Detail drawing of ${p.name} (${p.partNo}), a project by ${site.name}.`}
+  ogType="article"
+  jsonLd={[projectLd(p), breadcrumbLd(p)]}
 >
   <article class="detail" aria-labelledby="detail-title">
     <header class="detail-head">
