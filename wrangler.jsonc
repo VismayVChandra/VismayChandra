@@ -1,0 +1,12 @@
+// Cloudflare Workers config: serves the static Astro build in dist/.
+// No server code; Cloudflare reads public/_headers (copied into dist/) for headers.
+{
+  "name": "vismaychandra",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // /projects/hexagon serves dist/projects/hexagon.html; unknown paths get dist/404.html
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

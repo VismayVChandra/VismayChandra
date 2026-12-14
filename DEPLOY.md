@@ -46,22 +46,24 @@ You do these steps once. Nothing here costs money, except the domain itself if y
 ## Step 2 · Create the Cloudflare Pages project
 
 1. Create a free account at <https://dash.cloudflare.com/sign-up> (or sign in).
-2. Go to **Workers & Pages → Create → Pages → Connect to Git**.
-   - If the screen only offers a *Worker*, look for the small "Looking to deploy Pages? Get started"
-     link. This guide uses **Pages**.
+2. Go to **Workers & Pages → Create application → From Git repository → Continue with GitHub**.
+   (Cloudflare now deploys static sites as a Worker with static assets; `wrangler.jsonc` in the
+   repo tells it to serve `dist/`.)
 3. Authorise GitHub and pick the repository from Step 1.
 4. Build settings:
 
    | Setting | Value |
    |---|---|
-   | Framework preset | **Astro** |
-   | Production branch | `main` |
+   | Project name | `vismaychandra` (must match `name` in `wrangler.jsonc`) |
    | Build command | `npm run build` |
-   | Build output directory | `dist` |
-   | Root directory | *(leave empty)* |
+   | Deploy command | `npx wrangler deploy` |
+   | Root directory / path | *(leave empty, or `/`)* |
 
-5. Click **Save and Deploy**. When the build finishes you get a URL like
-   `https://vismaychandra-com.pages.dev`. Open it and check the site works.
+5. Click **Deploy**. When the build finishes you get a URL like
+   `https://vismaychandra.<your-subdomain>.workers.dev`. Open it and check the site works.
+
+> **Older Pages flow** (if your dashboard still offers *Pages → Connect to Git*): Framework preset
+> **Astro**, build command `npm run build`, output directory `dist`. Either way works.
 
 From now on, **every push to `main` redeploys automatically.** Pushes to other branches get their
 own preview URLs, which is handy for trying changes.
@@ -79,7 +81,7 @@ domains at cost, about US$10/year for a `.com`, and the domain is then already o
 4. Wait for Cloudflare's "your domain is active" email (usually under an hour, at most 24 h).
 
 ### 3c. Attach the domain to the site
-1. **Workers & Pages →** your project **→ Custom domains → Set up a custom domain**.
+1. **Workers & Pages →** your project **→ Settings → Domains & Routes → Add → Custom domain** (Pages projects: **Custom domains → Set up a custom domain**)**.
 2. Enter `vismaychandra.com` → **Activate domain**. Cloudflare creates the DNS record for you.
 3. Repeat with `www.vismaychandra.com`, so both addresses work.
 4. Optional but tidy: send `www` to the bare domain. Go to **Rules → Redirect Rules → Create rule**,

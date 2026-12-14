@@ -8,3 +8,4 @@ dist/
 
 # raw screenshots before optimising (scripts/optimize-images.mjs)
 incoming/
+.wrangler/
