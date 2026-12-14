@@ -81,7 +81,7 @@ domains at cost, about US$10/year for a `.com`, and the domain is then already o
 4. Wait for Cloudflare's "your domain is active" email (usually under an hour, at most 24 h).
 
 ### 3c. Attach the domain to the site
-1. **Workers & Pages →** your project **→ Settings → Domains & Routes → Add → Custom domain** (Pages projects: **Custom domains → Set up a custom domain**)**.
+1. **Workers & Pages →** your project **→ Settings → Domains & Routes → Add → Custom domain** (Pages projects: **Custom domains → Set up a custom domain**).
 2. Enter `vismaychandra.com` → **Activate domain**. Cloudflare creates the DNS record for you.
 3. Repeat with `www.vismaychandra.com`, so both addresses work.
 4. Optional but tidy: send `www` to the bare domain. Go to **Rules → Redirect Rules → Create rule**,
