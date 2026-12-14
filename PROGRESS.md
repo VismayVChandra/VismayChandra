@@ -197,7 +197,7 @@ page and the SVG fallback, not the lazy three.js chunk (which loads after `load`
 18. **Hardware**: MOTION-X, Translead internship, hydraulic cylinder and CanSat
     (the last two from the resume). Part numbers TM-H02, HC-H03 and CS-H04 are mine.
     The robotic-arm repair and Robo Rush results went into About → Notes, not cards.
-19. **Translead is shown as "Recent" (May–Jul 2026)**, not "Now".
+19. **Translead is shown as "Now" (Since May 2026)**: Vismay confirmed on 2026-12-14 that the internship is ongoing.
 20. **Phone number from the resume is deliberately not on the site.** Email and
     LinkedIn are.
 21. **Crosshair is a native CSS cursor**, not a DOM element chasing the mouse, so it can never
@@ -292,12 +292,9 @@ Remaining TODOs:
   innselfpro (current UI), Swell (a third screen)
 - **jokercad**: live URL (the old Vercel deploy returns 404)
 - **Hexagon**: Play Store URL once it is published
-- **sugam**: hackathon name and result (optional)
-- **MOTION-X**: GitHub / CAD link (or none)
+- **MOTION-X**: GitHub / CAD link (shown as "Uploading soon" for now)
 - **Translead**: which CAD software; anything publicly shareable (default: keep as is)
-- **Hydraulic cylinder**: solo or team, your role (Fusion 360 read off the screenshot: confirm)
-- **CanSat**: your role, what you did, tools
-- **Bio**: “Product design intern at Translead” is present tense; the internship ended Jul 2026
+- **Hydraulic cylinder**: Fusion 360 was read off the screenshot: confirm
 - Confirm part shapes are as you want (from PROJECTS.md) and which 6 are featured.
 - Media goes in `public/projects/<slug>/` (e.g. `poster.webp`, `demo.mp4`), then set
   `media.poster` / `media.video`. Keep demo videos short (≤10 s), muted, ~720p, < 2 MB.

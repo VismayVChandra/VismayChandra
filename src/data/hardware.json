@@ -11,7 +11,7 @@
     },
     "links": {
       "live": "",
-      "github": "TODO",
+      "github": "Uploading soon",
       "writeup": ""
     },
     "slug": "motion-x",
@@ -71,7 +71,7 @@
       "CAD"
     ],
     "highlights": [],
-    "status": "May–Jul 2026",
+    "status": "Since May 2026",
     "role": "Product Design Intern",
     "part": "plate",
     "order": 2
@@ -108,7 +108,7 @@
       "1st place, Mechronins, IEEE Impetus 26.0"
     ],
     "status": "1st place",
-    "role": "TODO: solo or team?",
+    "role": "Team lead, team of 4",
     "part": "shaft",
     "order": 3
   },
@@ -131,20 +131,22 @@
     "partNo": "CS-H04",
     "name": "CAN-7USAT: CanSat",
     "tagline": "Student CanSat mission: launch, telemetry and intact touchdown",
-    "description": "TODO: your role and contribution on the CanSat team. The mission achieved a successful launch, in-flight telemetry retrieval and an intact touchdown.",
+    "description": "Designed the whole CanSat structure from scratch as mechanical design lead: chose the materials to meet the competition requirements and iterated constantly through 3D-printed prototypes. The mission achieved a successful launch, in-flight telemetry retrieval and an intact touchdown.",
     "type": [
       "Aerospace",
       "Team project"
     ],
     "tools": [
-      "TODO"
+      "SOLIDWORKS",
+      "Bambu Studio (slicing)",
+      "3D printing"
     ],
     "highlights": [
       "Finalist, IN-SPACe CanSat Competition, with an Excellent Grade",
       "Successful launch, in-flight telemetry retrieval and intact touchdown"
     ],
     "status": "Finalist",
-    "role": "Student engineering team",
+    "role": "Mechanical Design Lead",
     "part": "spring",
     "order": 4
   }

@@ -96,6 +96,20 @@ import { assetUrl, hardware } from '../../lib/data';
                   </ul>
                 </dd>
               </div>
+              {h.links.github && (
+                <div>
+                  <dt>Files</dt>
+                  <dd>
+                    {/^https?:\/\//.test(h.links.github) ? (
+                      <a href={h.links.github} rel="noopener">
+                        GitHub
+                      </a>
+                    ) : (
+                      <Val value={h.links.github} />
+                    )}
+                  </dd>
+                </div>
+              )}
             </dl>
           </div>
         </article>

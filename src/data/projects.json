@@ -272,7 +272,7 @@
     "partNo": "SG-007",
     "name": "sugam",
     "tagline": "A voice-first accessibility layer for banking, government and health portals.",
-    "description": "Banking, government and health portals are hard to use for people with low literacy, low vision, motor impairments or limited English. Sugam is a reusable assistant widget and accessibility bar that works across three demo portals without any per-site code: it reads and simplifies documents, fills forms by voice or photo, and takes voice and hands-free commands. Built in a 24-hour hackathon (Accessibility & Inclusive Technology track) and deployed as a working demo.",
+    "description": "Banking, government and health portals are hard to use for people with low literacy, low vision, motor impairments or limited English. Sugam is a reusable assistant widget and accessibility bar that works across three demo portals without any per-site code: it reads and simplifies documents, fills forms by voice or photo, and takes voice and hands-free commands. Built in 24 hours at CodeFury, an IEEE hackathon (Accessibility & Inclusive Technology track), and deployed as a working demo.",
     "type": [
       "Web app (PWA)",
       "Hackathon project"
