@@ -6,7 +6,8 @@
     "issuer": "SOLIDWORKS AAKRUTI Innovation Competition 2026",
     "date": "Nov 2026",
     "for": "MOTION-X",
-    "image": ""
+    "image": "/certificates/aakruti-2026.webp",
+    "note": "Certificate of Excellence, India Geo Finale (Dassault Systèmes SOLIDWORKS)."
   },
   {
     "id": "mechronins",
@@ -69,7 +70,8 @@
     "issuer": "Seva First Innovation Challenge 2026, UVCE",
     "date": "2026",
     "for": "",
-    "image": ""
+    "image": "",
+    "note": "Shortlisted within UVCE. No certificate is issued for this stage."
   },
   {
     "id": "marvel-level-0",
