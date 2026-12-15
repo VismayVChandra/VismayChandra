@@ -2,7 +2,7 @@
 /**
  * Workshop log: workshops Vismay has taught, as a drawing-style table.
  * Columns with no data yet (e.g. every date empty) are left out rather than
- * filled with dashes. Photos, when added, show as a strip of views below.
+ * filled with dashes. Each workshop's photos show below as one collage.
  */
 import SectionLabel from '../drawing/SectionLabel.astro';
 import Media from '../Media.astro';
@@ -19,9 +19,11 @@ const cols = [
 ] as const;
 const shown = cols.filter((c) => workshops.some((w) => filled(w[c.key])));
 
-const photos = workshops.flatMap((w, i) =>
-  w.photos.filter((p) => assetUrl(p)).map((p) => ({ src: p, n: i + 1, title: w.title })),
-);
+// One collage per workshop, laid out like a LinkedIn post: the first photo
+// large on the left, the rest stacked on the right.
+const albums = workshops
+  .map((w, i) => ({ n: i + 1, title: w.title, photos: w.photos.filter((p) => assetUrl(p)) }))
+  .filter((a) => a.photos.length > 0);
 ---
 
 <section id="workshops" class="ws-section" aria-labelledby="workshops-title">
@@ -68,15 +70,22 @@ const photos = workshops.flatMap((w, i) =>
   </div>
 
   {
-    photos.length > 0 && (
+    albums.length > 0 && (
       <ul class="ws-photos" role="list">
-        {photos.map((p) => (
+        {albums.map((a) => (
           <li>
             <figure>
-              <a href={assetUrl(p.src)} aria-label={`${p.title}: photo (full size)`}>
-                <Media poster={p.src} alt="" ratio="4 / 3" />
-              </a>
-              <figcaption class="mono">W{p.n} · {p.title}</figcaption>
+              <div
+                class:list={['collage', { 'collage--single': a.photos.length === 1 }]}
+                style={`--rows:${Math.max(a.photos.length - 1, 1)}`}
+              >
+                {a.photos.map((src, k) => (
+                  <a href={assetUrl(src)} aria-label={`${a.title}: photo ${k + 1} of ${a.photos.length} (full size)`}>
+                    <Media poster={src} alt="" ratio="auto" />
+                  </a>
+                ))}
+              </div>
+              <figcaption class="mono">W{a.n} · {a.title}</figcaption>
             </figure>
           </li>
         ))}
@@ -117,8 +126,8 @@ const photos = workshops.flatMap((w, i) =>
 
   .ws-photos {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: var(--space-6);
     margin-top: var(--space-6);
     padding: 0;
     list-style: none;
@@ -128,6 +137,35 @@ const photos = workshops.flatMap((w, i) =>
     display: grid;
     gap: var(--space-2);
     margin: 0;
+  }
+
+  .collage {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: repeat(var(--rows), 1fr);
+    gap: var(--space-1);
+    aspect-ratio: 4 / 3;
+  }
+
+  .collage--single {
+    grid-template-columns: 1fr;
+  }
+
+  .collage > a {
+    display: block;
+    min-height: 0;
+  }
+
+  .collage > a:first-child {
+    grid-row: 1 / -1;
+  }
+
+  .collage :global(.media) {
+    height: 100%;
+  }
+
+  .collage :global(img) {
+    object-position: center;
   }
 
   .ws-photos figcaption {
