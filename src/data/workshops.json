@@ -27,12 +27,12 @@
     "id": "particle-accelerators",
     "title": "Particle accelerators at CERN",
     "organiser": "UVCE (class presentation)",
-    "date": "Sep 2026",
+    "date": "Aug 2026",
     "role": "Presented",
     "duration": "30 min",
     "attendees": "",
     "summary": "A class presentation set as an assignment by Dr Prabhushankar: how particle accelerators work, the engineering behind CERN's Large Hadron Collider, and what the physics of collisions reveals about the universe. The aim was to make complex engineering and physics simple for the audience.",
-    "photos": [],
+    "photos": ["/workshops/cern-1.webp", "/workshops/cern-2.webp", "/workshops/cern-3.webp"],
     "slides": ""
   }
 ]
