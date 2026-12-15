@@ -45,6 +45,16 @@
     "image": ""
   },
   {
+    "id": "marvel-level-0",
+    "group": "training",
+    "title": "Level 0",
+    "issuer": "MARVEL R&D Lab, UVCE",
+    "date": "",
+    "for": "",
+    "image": "",
+    "note": "Completed. MARVEL does not issue a certificate for Level 0."
+  },
+  {
     "id": "marvel-level-1",
     "group": "training",
     "title": "Level 1",

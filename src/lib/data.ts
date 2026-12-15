@@ -100,6 +100,8 @@ export interface Certificate {
   for: string;
   /** Path under public/certificates/. */
   image: string;
+  /** Shown under the title, e.g. why there is no scan. */
+  note?: string;
 }
 
 /** True for any placeholder value Vismay still needs to fill in. */
