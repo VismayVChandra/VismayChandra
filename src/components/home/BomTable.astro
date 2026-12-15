@@ -208,9 +208,15 @@ import { isTodo, primaryLink, projectHref, projects, sheetOf } from '../../lib/d
     color: var(--ink-muted);
   }
 
-  .c-status,
   .c-link {
     white-space: nowrap;
+  }
+
+  /* Long statuses ("Live demo (simulated prices)") wrap inside the stamp
+     instead of pushing Status and Link out of the frame. */
+  .c-status :global(.stamp) {
+    max-width: 16ch;
+    white-space: normal;
   }
 
   .c-link a {
@@ -233,7 +239,14 @@ import { isTodo, primaryLink, projectHref, projects, sheetOf } from '../../lib/d
     font-family: var(--font-mono);
     font-size: var(--fs-xs);
     line-height: 1.7;
-    white-space: nowrap;
+  }
+
+  /* Part no. is the first thing to go when the sheet gets narrow:
+     it is repeated on every detail sheet. */
+  @media (max-width: 1100px) {
+    .c-part {
+      display: none;
+    }
   }
 
   .muted {
@@ -241,7 +254,7 @@ import { isTodo, primaryLink, projectHref, projects, sheetOf } from '../../lib/d
   }
 
   /* ---- Phone / narrow tablet: each row becomes a card ---- */
-  @media (max-width: 760px) {
+  @media (max-width: 900px) {
     .bom-wrap {
       overflow: visible;
       border: 0;
@@ -304,6 +317,7 @@ import { isTodo, primaryLink, projectHref, projects, sheetOf } from '../../lib/d
     }
 
     .c-part {
+      display: block;
       grid-area: part;
       color: var(--ink-muted);
     }
