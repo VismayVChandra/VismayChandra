@@ -18,7 +18,7 @@
     "date": "Sep 2026",
     "role": "Conducted",
     "duration": "1 hour",
-    "attendees": "",
+    "attendees": "~60",
     "summary": "Showed students that design is about turning an idea into something real, not just learning software. Covered SOLIDWORKS, Fusion 360, engineering drawing, GD&T and the path from a CAD model to a 3D print. Closed with a keychain design challenge: the best designs are 3D printed and handed out at MARVEL Open Day.",
     "photos": ["/workshops/abcd-1.webp", "/workshops/abcd-2.webp", "/workshops/abcd-3.webp"],
     "slides": ""
@@ -30,7 +30,7 @@
     "date": "Aug 2026",
     "role": "Presented",
     "duration": "30 min",
-    "attendees": "",
+    "attendees": "~50",
     "summary": "A class presentation set as an assignment by Dr Prabhushankar: how particle accelerators work, the engineering behind CERN's Large Hadron Collider, and what the physics of collisions reveals about the universe. The aim was to make complex engineering and physics simple for the audience.",
     "photos": ["/workshops/cern-1.webp", "/workshops/cern-2.webp", "/workshops/cern-3.webp"],
     "slides": ""

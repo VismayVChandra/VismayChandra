@@ -297,14 +297,15 @@ Remaining TODOs:
 
 - **Certificates**: 13 scans added 2026-12-15 (register numbers and signatures painted out, rotated upright). AAKRUTI added later the same day; SFIC issues no certificate (noted on the row). The â€œFellow of MARVELâ€ (InnSelf) certificate is Level 3: confirmed by Vismay.
 - **Workshops**: ABCD and CERN filled from LinkedIn (2026-12-15) with photo collages. Fusion 360 summary added. Still open:
-  Fusion 360 photos, attendee counts, slides links
+  Fusion 360 photos and attendees, slides links (ABCD ~60, CERN ~50 attendees added)
 - **Better screenshots (optional)**: Busgo (only a login screen), Damaru (a generated brief),
   innselfpro (current UI), Swell (a third screen)
-- **jokercad**: live URL (the old Vercel deploy returns 404)
+- **jokercad**: https://jokercad-innself.vercel.app redirects to a Vercel login (Deployment
+  Protection is on). Link it once Vercel Authentication is turned off for production
 - **Hexagon**: Play Store URL once it is published
 - **MOTION-X**: Google Drive folder (pitch deck, videos, renders) linked 2026-12-15
-- **Translead**: 2 product photos added 2026-12-15 (shared with permission); CAD software still unknown
-- **Hydraulic cylinder**: Fusion 360 was read off the screenshot: confirm
+- **Translead**: 2 product photos added 2026-12-15 (shared with permission); SOLIDWORKS (confirmed)
+- **Hydraulic cylinder**: Fusion 360 confirmed by Vismay (2026-12-15)
 - Confirm part shapes are as you want (from PROJECTS.md) and which 6 are featured.
 - Media goes in `public/projects/<slug>/` (e.g. `poster.webp`, `demo.mp4`), then set
   `media.poster` / `media.video`. Keep demo videos short (â‰¤10 s), muted, ~720p, < 2 MB.
