@@ -1,0 +1,165 @@
+---
+/**
+ * Certificate register: the last sheet. One table per group (awards, training,
+ * workshops conducted). A certificate with a scan in public/certificates/ gets
+ * a thumbnail that opens the full image; columns with no data are left out.
+ */
+import SheetLayout from '../layouts/SheetLayout.astro';
+import SectionLabel from '../components/drawing/SectionLabel.astro';
+import Media from '../components/Media.astro';
+import Val from '../components/Val.astro';
+import { assetUrl, CERT_GROUPS, CERT_SHEET, certificates, site, TOTAL_SHEETS } from '../lib/data';
+
+const filled = (v: string) => v.trim() !== '';
+const groups = CERT_GROUPS.map((g) => {
+  const items = certificates.filter((c) => c.group === g.key);
+  return {
+    ...g,
+    items,
+    hasDate: items.some((c) => filled(c.date)),
+    hasFor: items.some((c) => filled(c.for)),
+    hasScan: items.some((c) => assetUrl(c.image)),
+  };
+}).filter((g) => g.items.length > 0);
+const letters = 'ABCDEF';
+---
+
+<SheetLayout
+  title={`Certificate register: ${site.name}`}
+  description={`Awards, training and workshop certificates of ${site.name}: SOLIDWORKS AAKRUTI, IEEE Impetus, IN-SPACe CanSat and MARVEL R&D Lab.`}
+  sheetTitle="Certificate register"
+  sheet={CERT_SHEET}
+>
+  <article class="register" aria-labelledby="register-title">
+    <header class="reg-head">
+      <p class="label">Sheet {CERT_SHEET} of {TOTAL_SHEETS} · Approvals</p>
+      <h1 id="register-title">Certificate register</h1>
+      <p class="lede">
+        The paperwork behind the parts: awards, training levels and workshops, each with the scan where I have
+        added one.
+      </p>
+    </header>
+
+    {
+      groups.map((g, gi) => (
+        <section class="reg-group" aria-labelledby={`cert-${g.key}`}>
+          <SectionLabel letter={letters[gi]} title={g.title} id={`cert-${g.key}`} note={`${g.items.length} entries`} />
+          <div class="reg-wrap drawing-frame">
+            <table class="reg-table" role="table">
+              <caption class="visually-hidden">{g.title}</caption>
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th role="columnheader" scope="col" class="c-no">No.</th>
+                  <th role="columnheader" scope="col">Certificate</th>
+                  <th role="columnheader" scope="col">Issued by</th>
+                  {g.hasDate && <th role="columnheader" scope="col">Date</th>}
+                  {g.hasFor && <th role="columnheader" scope="col">For</th>}
+                  {g.hasScan && <th role="columnheader" scope="col" class="c-scan">Scan</th>}
+                </tr>
+              </thead>
+              <tbody role="rowgroup">
+                {g.items.map((c, i) => {
+                  const scan = assetUrl(c.image);
+                  return (
+                    <tr role="row" id={c.id}>
+                      <td role="cell" class="c-no mono">
+                        {letters[gi]}
+                        {i + 1}
+                      </td>
+                      <th role="rowheader" scope="row">
+                        {c.title}
+                      </th>
+                      <td role="cell" data-label="Issued by">
+                        {c.issuer}
+                      </td>
+                      {g.hasDate && (
+                        <td role="cell" data-label="Date">
+                          <Val value={c.date} />
+                        </td>
+                      )}
+                      {g.hasFor && (
+                        <td role="cell" data-label="For">
+                          <Val value={c.for} />
+                        </td>
+                      )}
+                      {g.hasScan && (
+                        <td role="cell" class="c-scan">
+                          {scan ? (
+                            <a href={scan} class="scan" aria-label={`${c.title}, ${c.issuer}: certificate (full size)`}>
+                              <Media poster={c.image} alt="" ratio="4 / 3" tint={false} fit="contain" />
+                            </a>
+                          ) : (
+                            <span class="no-scan">—</span>
+                          )}
+                        </td>
+                      )}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))
+    }
+
+    <a class="btn" href="/#workshops">← Back to sheet 1</a>
+  </article>
+</SheetLayout>
+
+<style>
+  .register {
+    display: grid;
+    gap: var(--space-12);
+    padding-block: var(--space-8) var(--space-16);
+  }
+
+  .reg-head {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  h1 {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xl);
+    text-transform: uppercase;
+  }
+
+  .lede {
+    max-width: 60ch;
+    color: var(--ink-muted);
+  }
+
+  .reg-group :global(.section-label) {
+    margin-bottom: var(--space-4);
+  }
+
+  .c-scan {
+    width: 132px;
+  }
+
+  .scan {
+    display: block;
+    width: 120px;
+  }
+
+  .no-scan {
+    color: var(--ink-muted);
+  }
+
+  .register > .btn {
+    justify-self: start;
+  }
+
+  @media (max-width: 640px) {
+    td.c-scan:has(.no-scan) {
+      display: none;
+    }
+
+    .c-scan,
+    .scan {
+      width: 100%;
+      max-width: 240px;
+    }
+  }
+</style>

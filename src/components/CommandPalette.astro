@@ -6,7 +6,7 @@
  * where it was. Options are rendered at build time from the JSON data, so the
  * palette never fetches anything.
  */
-import { assetUrl, hardware, hasUrl, isTodo, projectHref, projects, sheetOf, site, TOTAL_SHEETS } from '../lib/data';
+import { assetUrl, CERT_SHEET, hardware, hasUrl, isTodo, projectHref, projects, sheetOf, site, TOTAL_SHEETS } from '../lib/data';
 
 interface Cmd {
   kicker: string;
@@ -28,8 +28,10 @@ const groups: { label: string; items: Cmd[] }[] = [
       { kicker: 'Sheet 1', title: 'Assembly', hint: 'Top of the home sheet', href: '/#main', keywords: 'home top hero start' },
       { kicker: 'Section A–A', title: 'Projects', hint: 'Bill of materials', href: '/#projects', keywords: 'bom software parts list' },
       { kicker: 'Section B–B', title: 'Hardware & Design', hint: 'Physical work', href: '/#hardware', keywords: 'mechanical cad physical' },
-      { kicker: 'Detail C', title: 'About', hint: 'Spec sheet and notes', href: '/#about', keywords: 'bio me education achievements' },
-      { kicker: 'Detail D', title: 'Contact', hint: 'Email, LinkedIn, resume', href: '/#contact', keywords: 'email reach hire' },
+      { kicker: 'Section C–C', title: 'Workshops', hint: 'Sessions I have taught', href: '/#workshops', keywords: 'teaching fusion 360 solidworks particle accelerator' },
+      { kicker: `Sheet ${CERT_SHEET} of ${TOTAL_SHEETS}`, title: 'Certificate register', hint: 'Awards, MARVEL levels, workshops', href: '/certificates', keywords: 'certificates awards marvel levels proof' },
+      { kicker: 'Detail D', title: 'About', hint: 'Spec sheet and notes', href: '/#about', keywords: 'bio me education achievements' },
+      { kicker: 'Detail E', title: 'Contact', hint: 'Email, LinkedIn, resume', href: '/#contact', keywords: 'email reach hire' },
     ],
   },
   {

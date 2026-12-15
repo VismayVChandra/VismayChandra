@@ -268,12 +268,102 @@ a:hover {
 }
 
 /* Table rows highlight like a picked row in a drawing's table */
-:is(.rev-table, .spec, .qc-table) tbody tr {
+:is(.rev-table, .spec, .qc-table, .reg-table) tbody tr {
   transition: background-color 0.15s var(--ease);
 }
 
-:is(.rev-table, .spec, .qc-table) tbody tr:hover {
+:is(.rev-table, .spec, .qc-table, .reg-table) tbody tr:hover {
   background-color: var(--row-hover);
+}
+
+/* Register tables (workshop log, certificate register) */
+.reg-wrap {
+  overflow-x: auto;
+}
+
+.reg-table {
+  width: 100%;
+  font-size: 0.9375rem;
+}
+
+.reg-table th,
+.reg-table td {
+  padding: var(--space-3);
+  border-bottom: var(--stroke-thin) solid var(--line-faint);
+  text-align: left;
+  vertical-align: top;
+}
+
+.reg-table :is(td, th) + :is(td, th) {
+  border-left: var(--stroke-thin) solid var(--line-faint);
+}
+
+.reg-table thead th {
+  border-bottom: var(--stroke-med) solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.reg-table tbody tr:last-child :is(td, th) {
+  border-bottom: 0;
+}
+
+.reg-table .c-no {
+  width: 5ch;
+  color: var(--ink-muted);
+}
+
+.reg-table tbody th {
+  font-weight: 600;
+}
+
+/* Phones: each row becomes a small card, cells labelled from data-label */
+@media (max-width: 640px) {
+  .reg-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .reg-table,
+  .reg-table tbody,
+  .reg-table tr,
+  .reg-table th,
+  .reg-table td {
+    display: block;
+  }
+
+  .reg-table tr {
+    padding: var(--space-3);
+    border-bottom: var(--stroke-thin) solid var(--line-faint);
+  }
+
+  .reg-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .reg-table th,
+  .reg-table td,
+  .reg-table tbody tr:last-child :is(td, th) {
+    padding: var(--space-1) 0;
+    border: 0;
+  }
+
+  .reg-table td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+    color: var(--ink-muted);
+  }
 }
 
 /* A framed region on the sheet (cards, viewports) */

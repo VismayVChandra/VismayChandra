@@ -285,9 +285,19 @@ is exported from Vismay’s .docx with the phone number removed (kept off the si
 To update it: open the .docx in Word, delete the number, Save As PDF over `public/resume.pdf`.
 Photos are re-encoded through System.Drawing, which also strips EXIF/GPS.
 
+Workshops and certificates (2026-12-15): new home section **C–C Workshops** (`src/data/workshops.json`,
+`src/components/home/Workshops.astro`), so About is now Detail D and Contact Detail E. New last sheet
+**/certificates** (sheet 14 of 14, `src/data/certificates.json`, `src/pages/certificates.astro`): one
+table per group (awards, training, workshops conducted). Empty columns are hidden; a certificate gets a
+thumbnail once `image` names a file in `public/certificates/`. Linked from nav, About, the Workshops
+intro, Ctrl K and the sitemap. Images: `incoming/certificates/<id>.png` → `public/certificates/<id>.webp`
+(same for `workshops/`) via `node scripts/optimize-images.mjs`.
+
 Remaining TODOs:
 
 - **Files**: Translead images (only if the NDA allows)
+- **Certificates**: scans of each (wins, MARVEL Levels 1–3, workshop certificates); review for IDs/QR codes before publishing
+- **Workshops**: SOLIDWORKS and particle-accelerator details (organiser, date, duration, attendees, summary); photos
 - **Better screenshots (optional)**: Busgo (only a login screen), Damaru (a generated brief),
   innselfpro (current UI), Swell (a third screen)
 - **jokercad**: live URL (the old Vercel deploy returns 404)

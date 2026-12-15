@@ -8,6 +8,8 @@ import path from 'node:path';
 import projectsRaw from '../data/projects.json';
 import hardwareRaw from '../data/hardware.json';
 import siteRaw from '../data/site.json';
+import workshopsRaw from '../data/workshops.json';
+import certificatesRaw from '../data/certificates.json';
 
 export const PART_KINDS = [
   'hexnut', 'gear', 'drum', 'bearing', 'spring',
@@ -72,6 +74,34 @@ export interface HardwareItem {
 
 export type Site = typeof siteRaw;
 
+export interface Workshop {
+  id: string;
+  title: string;
+  organiser: string;
+  date: string;
+  role: string;
+  duration: string;
+  attendees: string;
+  summary: string;
+  /** Paths under public/workshops/. */
+  photos: string[];
+  slides: string;
+}
+
+export type CertificateGroup = 'award' | 'training' | 'workshop';
+
+export interface Certificate {
+  id: string;
+  group: CertificateGroup;
+  title: string;
+  issuer: string;
+  date: string;
+  /** The project or work it relates to, if any. */
+  for: string;
+  /** Path under public/certificates/. */
+  image: string;
+}
+
 /** True for any placeholder value Vismay still needs to fill in. */
 export function isTodo(value: unknown): boolean {
   return typeof value === 'string' && /^\s*TODO\b/i.test(value);
@@ -100,6 +130,16 @@ export const hardware: HardwareItem[] = (hardwareRaw as unknown as HardwareItem[
   .sort(byOrder);
 
 export const site: Site = siteRaw;
+
+export const workshops: Workshop[] = workshopsRaw as Workshop[];
+
+export const certificates: Certificate[] = certificatesRaw as Certificate[];
+
+export const CERT_GROUPS: { key: CertificateGroup; title: string }[] = [
+  { key: 'award', title: 'Awards' },
+  { key: 'training', title: 'Training' },
+  { key: 'workshop', title: 'Workshops conducted' },
+];
 
 /** BOM item number (1-based, in order). */
 export function itemNo(p: Project): number {
@@ -132,9 +172,11 @@ export function assetUrl(url: string | undefined | null): string | undefined {
 }
 
 /* ---------- Sheet numbering ----------
- * Sheet 1 is the assembly (home page); project k (in order) is sheet k + 1.
+ * Sheet 1 is the assembly (home page); project k (in order) is sheet k + 1;
+ * the certificate register is the last sheet.
  */
-export const TOTAL_SHEETS = projects.length + 1;
+export const CERT_SHEET = projects.length + 2;
+export const TOTAL_SHEETS = CERT_SHEET;
 
 export interface SheetRef {
   sheet: number;

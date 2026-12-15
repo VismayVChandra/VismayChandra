@@ -4,6 +4,7 @@
  *   incoming/<folder>/<n>.png  →  public/projects/<slug>/<n>.webp
  *   incoming/hw-<slug>/<n>.png →  public/hardware/<slug>/<n>.webp
  *   incoming/me/me.png         →  public/me.webp
+ *   incoming/certificates/<id>.png → public/certificates/<id>.webp (same for workshops/)
  *
  * Landscape shots are capped at 1600 px wide, portrait (phone) shots at 1400 px
  * tall. Uses WebAssembly codecs (jsquash), so it runs anywhere Node does,
@@ -37,11 +38,14 @@ initResize(await wasm('@jsquash/resize/lib/resize/pkg/squoosh_resize_bg.wasm'));
 for (const folder of fs.readdirSync(inDir)) {
   if (only && folder !== only) continue;
   const slug = SLUG[folder] ?? folder;
-  // incoming/me → public/ (portrait), incoming/hw-<slug> → public/hardware/<slug>
+  // incoming/me → public/ (portrait), incoming/hw-<slug> → public/hardware/<slug>,
+  // incoming/certificates and incoming/workshops → public/certificates, public/workshops
   const outDir =
     folder === 'me'
       ? path.join(root, 'public')
-      : folder.startsWith('hw-')
+      : folder === 'certificates' || folder === 'workshops'
+        ? path.join(root, 'public', folder)
+        : folder.startsWith('hw-')
         ? path.join(root, 'public', 'hardware', folder.slice(3))
         : path.join(root, 'public', 'projects', slug);
   fs.mkdirSync(outDir, { recursive: true });

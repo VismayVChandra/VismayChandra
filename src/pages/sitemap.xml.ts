@@ -1,5 +1,5 @@
 /**
- * sitemap.xml: the home sheet and every project sheet (404 and OG images excluded).
+ * sitemap.xml: the home sheet, every project sheet and the certificate register (404 and OG images excluded).
  */
 import type { APIRoute } from 'astro';
 import { projectHref, projects } from '../lib/data';
@@ -11,6 +11,7 @@ export const GET: APIRoute = ({ site }) => {
   const urls = [
     { loc: new URL('/', base).href, priority: '1.0' },
     ...projects.map((p) => ({ loc: new URL(projectHref(p), base).href, priority: '0.8' })),
+    { loc: new URL('/certificates', base).href, priority: '0.5' },
   ];
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

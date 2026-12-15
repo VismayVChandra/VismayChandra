@@ -7,7 +7,7 @@ import DimensionLine from '../drawing/DimensionLine.astro';
 import SectionLabel from '../drawing/SectionLabel.astro';
 import Media from '../Media.astro';
 import Val from '../Val.astro';
-import { site } from '../../lib/data';
+import { CERT_SHEET, site } from '../../lib/data';
 
 const notes = [
   `${site.education.degree}, ${site.education.institution}. ${site.education.year}, graduating ${site.education.graduation}.`,
@@ -18,7 +18,7 @@ const notes = [
 ---
 
 <section id="about" class="about-section" aria-labelledby="about-title">
-  <SectionLabel kind="detail" letter="C" title="About" id="about-title" note="Scale 1:1" />
+  <SectionLabel kind="detail" letter="D" title="About" id="about-title" note="Scale 1:1" />
 
   <div class="about-grid">
     <figure class="photo">
@@ -54,12 +54,18 @@ const notes = [
         <ol>
           {notes.map((n) => <li>{n}</li>)}
         </ol>
+        <p class="notes-ref"><a href="/certificates">See the certificate register (sheet {CERT_SHEET}) →</a></p>
       </div>
     </div>
   </div>
 </section>
 
 <style>
+  .notes-ref {
+    margin-top: var(--space-3);
+    font-size: 0.9375rem;
+  }
+
   .about-section {
     margin-bottom: var(--space-24);
   }

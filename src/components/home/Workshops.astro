@@ -1,0 +1,137 @@
+---
+/**
+ * Workshop log: workshops Vismay has taught, as a drawing-style table.
+ * Columns with no data yet (e.g. every date empty) are left out rather than
+ * filled with dashes. Photos, when added, show as a strip of views below.
+ */
+import SectionLabel from '../drawing/SectionLabel.astro';
+import Media from '../Media.astro';
+import Val from '../Val.astro';
+import { assetUrl, hasUrl, workshops } from '../../lib/data';
+
+const filled = (v: string) => v.trim() !== '';
+const cols = [
+  { key: 'organiser', label: 'Organised by' },
+  { key: 'date', label: 'Date' },
+  { key: 'duration', label: 'Duration' },
+  { key: 'attendees', label: 'Attendees' },
+  { key: 'role', label: 'Role' },
+] as const;
+const shown = cols.filter((c) => workshops.some((w) => filled(w[c.key])));
+
+const photos = workshops.flatMap((w, i) =>
+  w.photos.filter((p) => assetUrl(p)).map((p) => ({ src: p, n: i + 1, title: w.title })),
+);
+---
+
+<section id="workshops" class="ws-section" aria-labelledby="workshops-title">
+  <SectionLabel letter="C" title="Workshops" id="workshops-title" note={`${workshops.length} conducted · teaching`} />
+  <p class="intro">
+    Sessions I have run for other students, from CAD tools to physics. Certificates are in the{' '}
+    <a href="/certificates">certificate register</a>.
+  </p>
+
+  <div class="reg-wrap drawing-frame">
+    <table class="reg-table" role="table">
+      <caption class="visually-hidden">Workshops conducted</caption>
+      <thead role="rowgroup">
+        <tr role="row">
+          <th role="columnheader" scope="col" class="c-no">No.</th>
+          <th role="columnheader" scope="col">Workshop</th>
+          {shown.map((c) => <th role="columnheader" scope="col">{c.label}</th>)}
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {
+          workshops.map((w, i) => (
+            <tr role="row">
+              <td role="cell" class="c-no mono">W{i + 1}</td>
+              <th role="rowheader" scope="row" class="c-title">
+                <span class="title">{w.title}</span>
+                {filled(w.summary) && <span class="summary">{w.summary}</span>}
+                {hasUrl(w.slides) && (
+                  <a class="slides mono" href={w.slides} rel="noopener">
+                    Slides ↗<span class="visually-hidden"> for {w.title}</span>
+                  </a>
+                )}
+              </th>
+              {shown.map((c) => (
+                <td role="cell" data-label={c.label}>
+                  <Val value={w[c.key]} />
+                </td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  {
+    photos.length > 0 && (
+      <ul class="ws-photos" role="list">
+        {photos.map((p) => (
+          <li>
+            <figure>
+              <a href={assetUrl(p.src)} aria-label={`${p.title}: photo (full size)`}>
+                <Media poster={p.src} alt="" ratio="4 / 3" />
+              </a>
+              <figcaption class="mono">W{p.n} · {p.title}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</section>
+
+<style>
+  .ws-section {
+    margin-bottom: var(--space-24);
+  }
+
+  .intro {
+    max-width: 60ch;
+    margin: calc(var(--space-6) * -1) 0 var(--space-6);
+    color: var(--ink-muted);
+  }
+
+  .c-title .title {
+    display: block;
+    font-weight: 600;
+  }
+
+  .c-title .summary {
+    display: block;
+    margin-top: var(--space-1);
+    font-weight: 400;
+    color: var(--ink-muted);
+  }
+
+  .slides {
+    display: inline-block;
+    margin-top: var(--space-1);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+  }
+
+  .ws-photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+    padding: 0;
+    list-style: none;
+  }
+
+  .ws-photos figure {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+  }
+
+  .ws-photos figcaption {
+    font-size: var(--fs-xs);
+    color: var(--ink-muted);
+  }
+</style>
