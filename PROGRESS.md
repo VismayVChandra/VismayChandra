@@ -300,8 +300,7 @@ Remaining TODOs:
   Fusion 360 photos and attendees, slides links (ABCD ~60, CERN ~50 attendees added)
 - **Better screenshots (optional)**: Busgo (only a login screen), Damaru (a generated brief),
   innselfpro (current UI), Swell (a third screen)
-- **jokercad**: https://jokercad-innself.vercel.app redirects to a Vercel login (Deployment
-  Protection is on). Link it once Vercel Authentication is turned off for production
+- **jokercad**: live at https://jokercad-innself.vercel.app (public, linked 2026-12-16)
 - **Hexagon**: Play Store URL once it is published
 - **MOTION-X**: Google Drive folder (pitch deck, videos, renders) linked 2026-12-15
 - **Translead**: 2 product photos added 2026-12-15 (shared with permission); SOLIDWORKS (confirmed)
