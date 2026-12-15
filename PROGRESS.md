@@ -2,11 +2,11 @@
 
 | Wave | Scope | Status |
 |---|---|---|
-| 1 | Foundation and drawing sheet | ✅ Done (2026-12-13) |
-| 2 | Project detail sheets + mode toggle | ✅ Done (2026-12-13) |
-| 3 | Exploded assembly hero (3D) | ✅ Done (2026-12-13) |
-| 4 | Signature interactions and polish | ✅ Done (2026-12-13) |
-| 5 | SEO, performance and deploy | ✅ Done (2026-12-13), not deployed yet (see DEPLOY.md) |
+| 1 | Foundation and drawing sheet | âœ… Done (2026-12-13) |
+| 2 | Project detail sheets + mode toggle | âœ… Done (2026-12-13) |
+| 3 | Exploded assembly hero (3D) | âœ… Done (2026-12-13) |
+| 4 | Signature interactions and polish | âœ… Done (2026-12-13) |
+| 5 | SEO, performance and deploy | âœ… Done (2026-12-13), not deployed yet (see DEPLOY.md) |
 
 ---
 
@@ -22,21 +22,21 @@
 - **SVG drawing components** (`src/components/drawing/`): `Balloon`, `DimensionLine`
   (horizontal/vertical, stretches without distorting), `LeaderLine`, `SectionLabel`.
 - **Sheet chrome** (`src/components/sheet/`): fixed double-line `SheetFrame` with
-  zone markers 1–6 / A–D and centring marks, `TitleBlock` (bottom-right on desktop,
-  one-line strip on phones ≤720px), `SheetNav`.
+  zone markers 1â€“6 / Aâ€“D and centring marks, `TitleBlock` (bottom-right on desktop,
+  one-line strip on phones â‰¤720px), `SheetNav`.
 - **Home page** (`src/components/home/`): `Hero` (empty viewport placeholder with
   `data-hero-viewport` for Wave 3), `BomTable`, `Hardware`, `About`, `Contact`.
 
 ## Wave 2: what was built
 
 - **Detail sheets** at `/projects/<slug>` (`src/pages/projects/[slug].astro`):
-  `DETAIL <partNo> · SCALE 2:1 · SHEET n OF N` header, large preview frame,
+  `DETAIL <partNo> Â· SCALE 2:1 Â· SHEET n OF N` header, large preview frame,
   numbered notes (Problem / What I built / Summary), spec table (part no., item,
-  type, status, one row per stack item), links, a big **LAUNCH ↗** button, and
+  type, status, one row per stack item), links, a big **LAUNCH â†—** button, and
   prev/next "SEE SHEET n" cards. Plus a `404` "Sheet not found" page.
 - **Media** (`src/components/Media.astro`, used everywhere):
-  - poster → `<img loading="lazy">` (eager + high priority for the detail-page preview);
-  - video → `<video preload="none" muted loop playsinline>` that plays only while ≥40%
+  - poster â†’ `<img loading="lazy">` (eager + high priority for the detail-page preview);
+  - video â†’ `<video preload="none" muted loop playsinline>` that plays only while â‰¥40%
     in view, with a Pause/Play button; without JS it keeps native controls;
     under reduced motion or Save-Data it never autoplays;
   - paths missing from `public/` are ignored, so the JSON can name files before they exist;
@@ -45,7 +45,7 @@
   name), the LINK cell stays separately clickable, and keyboard focus outlines the row.
 - **Mode switch** in the title block's VIEW cell (also in the phone strip):
   `role="switch"`, stored in `localStorage` key `vvc-mode` (wrapped in try/catch).
-  First visit follows `prefers-color-scheme` (light → render) and keeps following live
+  First visit follows `prefers-color-scheme` (light â†’ render) and keeps following live
   system changes until the visitor picks. An inline `<head>` script applies the mode
   before first paint (no flash) and sets `theme-color`. Every change fires a
   `vvc:mode` DOM event for the Wave 3 scene to listen to.
@@ -56,33 +56,33 @@
   (extrude: hexnut, gear, plate, bracket; lathe: drum, shaft, pulley,
   washer, bearing rings; tube: spring; icosahedron balls). Shared dimensions live in
   `src/hero/partSpecs.ts`, so the 3D scene and the SVG fallback always match.
-- **Scene** (`src/hero/scene.ts`): orthographic camera at a 28° dimetric angle;
+- **Scene** (`src/hero/scene.ts`): orthographic camera at a 28Â° dimetric angle;
   fat edge lines (crisp ~1.25 px at any DPR); invisible depth occluders give real
   hidden-line removal; an inverted-hull pass draws silhouettes of curved surfaces.
   Render mode swaps occluders for shaded metal materials.
-- **Explode**: hero pinned with ScrollTrigger (`center center` → +120% of viewport,
-  scrub 0.6, reversible). 0–0.1 assembled, 0.1–0.7 parts slide apart outer-first and
-  turn ±15°, 0.4–0.85 dashed centre line + balloons + leaders fade in; the camera
+- **Explode**: hero pinned with ScrollTrigger (`center center` â†’ +120% of viewport,
+  scrub 0.6, reversible). 0â€“0.1 assembled, 0.1â€“0.7 parts slide apart outer-first and
+  turn Â±15Â°, 0.4â€“0.85 dashed centre line + balloons + leaders fade in; the camera
   frustum eases out to fit. Slow idle spin (slows almost to a stop while hovering).
-- **Interaction**: raycast hover → accent edges + callout card (part no., name,
-  tagline, stack); click (canvas or balloon) → camera zoom → navigate to the sheet;
+- **Interaction**: raycast hover â†’ accent edges + callout card (part no., name,
+  tagline, stack); click (canvas or balloon) â†’ camera zoom â†’ navigate to the sheet;
   modifier-click on a balloon opens normally. Balloons are real links (keyboard
   reachable). Two-way hover sync with the BOM via `src/hero/sync.ts`.
 - **Fallback** (`HeroFallback.astro`): build-time SVG side-elevation exploded view
   with hidden lines, centre line, balloons and part numbers, linked to sheets, with
   a CSS stagger. It is the default content; the WebGL canvas fades in over it.
-- **Loading** (`src/hero/capability.ts`): WebGL only with a fine pointer, width ≥ 900 px,
-  no reduced motion, no Save-Data, ≥ 4 cores / ≥ 4 GB where reported, a working
+- **Loading** (`src/hero/capability.ts`): WebGL only with a fine pointer, width â‰¥ 900 px,
+  no reduced motion, no Save-Data, â‰¥ 4 cores / â‰¥ 4 GB where reported, a working
   context and no software rasteriser. Then the chunk loads after `load` on idle.
   DPR capped at 2; render loop paused off-screen / tab hidden; full dispose on
   `pagehide` or when the media query stops matching (falls back to SVG live).
 
 ### Wave 3 performance (measured)
 
-- 1440×900, DPR 1.25, scroll-scrubbing the explode: **143 fps average, p95 frame
+- 1440Ã—900, DPR 1.25, scroll-scrubbing the explode: **143 fps average, p95 frame
   7.4 ms, worst 14 ms** (well under the 16.7 ms budget for 60 fps).
   Measured on this machine (16 cores, high-refresh display), **not** on a real
-  mid-range laptop; 7 ms frames leave ~2× headroom.
+  mid-range laptop; 7 ms frames leave ~2Ã— headroom.
 - Phone (375 px): no WebGL, no three.js download; SVG only.
 - Bundle: page script 2 KB gzip; lazy hero chunk (three.js + GSAP) **198 KB gzip**.
 
@@ -93,11 +93,11 @@
   (stroke-dashoffset), then cross-fade to the real chrome. About 1.3 s. Any key, click, wheel
   or touch skips it. Never runs under reduced motion or without JS; a CSS failsafe reveals the
   chrome after 2.5 s if the script fails. Page content is never hidden.
-- **Command palette** (`src/components/CommandPalette.astro`): Ctrl/⌘+K or the **JUMP** button
+- **Command palette** (`src/components/CommandPalette.astro`): Ctrl/âŒ˜+K or the **JUMP** button
   in the header (the only way in on phones). Native modal `<dialog>` + ARIA combobox/listbox.
   Lists sections, all project sheets (searchable by name, part no., type, stack), hardware
   items, the view toggle, copy-email, LinkedIn, and the resume download once
-  `public/resume.pdf` exists. ↑/↓, Enter (Ctrl/⌘+Enter opens in a new tab), Esc; focus returns
+  `public/resume.pdf` exists. â†‘/â†“, Enter (Ctrl/âŒ˜+Enter opens in a new tab), Esc; focus returns
   to where it was, and same-page jumps move keyboard focus to the target section.
 - **Crosshair cursor** (`src/components/sheet/SheetCursor.astro`): fine pointer + hover only. The
   crosshair is a native SVG CSS cursor per mode (zero lag); a mono readout shows X/Y in px from
@@ -114,15 +114,15 @@
 - **Accessibility pass**: axe-core 4 run on home (drawing, render, palette open in both modes),
   a project sheet (both modes) and the 404: **0 violations** after fixes. Fixes: the logo link
   is now named by its visible text; render-mode TODO amber darkened to `#7a5000` (it was
-  4.25:1 on the sunken panels); a global `[hidden]` rule. Tab order checked: skip link →
-  header → JUMP → hero buttons → BOM rows → contact → view switch; hidden fallback / unexploded
+  4.25:1 on the sunken panels); a global `[hidden]` rule. Tab order checked: skip link â†’
+  header â†’ JUMP â†’ hero buttons â†’ BOM rows â†’ contact â†’ view switch; hidden fallback / unexploded
   balloons are `visibility: hidden`, so they are not tab stops.
-- Intro frame times at 1280×800: p50 6.9 ms, p95 7.2 ms, worst 8.3 ms (this machine).
+- Intro frame times at 1280Ã—800: p50 6.9 ms, p95 7.2 ms, worst 8.3 ms (this machine).
 
 ## Wave 5: what was built
 
 - **SEO** (`SheetLayout.astro`): canonical (clean URL), author, Open Graph (type, title,
-  description, url, image 1200×630 + alt, locale) and Twitter `summary_large_image` on every
+  description, url, image 1200Ã—630 + alt, locale) and Twitter `summary_large_image` on every
   page; `noindex` and no canonical on the 404. Exactly one `h1` per page (checked).
 - **JSON-LD** (`src/lib/schema.ts`): home has `Person` (name, alternateName "Vismay Chandra" /
   "Vismay V Chandra", jobTitle, alumniOf UVCE, address, email, sameAs) + `WebSite`; each project
@@ -138,10 +138,10 @@
   `/projects/<slug>` with no redirect on Cloudflare Pages, matching canonicals and the sitemap.
 - **Perf fix**: the Wave 4 reveal script measured every section during load (forced layout);
   it now uses the IntersectionObserver's first callback. The plotter measures after the first
-  paint; the cursor reads its CSS variable lazily. Home mobile TBT went 550 ms → 0–200 ms.
+  paint; the cursor reads its CSS variable lazily. Home mobile TBT went 550 ms â†’ 0â€“200 ms.
 - **Deploy**: `public/_headers` (1-year immutable cache for `/_astro/*`, security headers),
-  `.node-version` (24), `engines` in package.json, and `DEPLOY.md` (GitHub → Cloudflare Pages
-  → domain → project subdomains → Search Console).
+  `.node-version` (24), `engines` in package.json, and `DEPLOY.md` (GitHub â†’ Cloudflare Pages
+  â†’ domain â†’ project subdomains â†’ Search Console).
 
 ### Lighthouse (production build, served locally with brotli and clean URLs like Cloudflare)
 
@@ -152,14 +152,14 @@
 | innselfpro | Mobile | 100 | 100 | 100 | 100 | 0.9 s | 90 ms | 0.001 |
 | innselfpro | Desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 ms | 0 |
 
-Home mobile varied 97–100 across runs (before the fix: 86). Lighthouse 13, Chrome headless,
+Home mobile varied 97â€“100 across runs (before the fix: 86). Lighthouse 13, Chrome headless,
 on this machine; real-network numbers will differ. Headless Chrome uses a software WebGL
 renderer, so the capability gate keeps the 3D hero off in these runs: the scores cover the
 page and the SVG fallback, not the lazy three.js chunk (which loads after `load`, on idle).
 
 ## Decisions
 
-1. **Section order and letters follow the page**: A–A Projects, B–B Hardware & Design,
+1. **Section order and letters follow the page**: Aâ€“A Projects, Bâ€“B Hardware & Design,
    Detail C About, Detail D Contact. Hardware sits right after Projects because the
    brief calls it the differentiator.
 2. **Part numbers** invented as `XX-00N` (HX-001, DM-002, VS-003, AT-004; hardware
@@ -177,7 +177,7 @@ page and the SVG fallback, not the lazy three.js chunk (which loads after `load`
    total = projects + 1. Prev of the first and next of the last go to sheet 1 (Assembly).
 9. **New optional project fields** `problem` and `built` (fall back to `description`).
    If `description` differs from both, it shows as a third "Summary" note.
-10. **LAUNCH** uses the first of live → Play Store → GitHub. With no link it shows a
+10. **LAUNCH** uses the first of live â†’ Play Store â†’ GitHub. With no link it shows a
     dashed "LAUNCH: NOT LIVE YET" box instead of a dead button.
 11. **Mode cross-fade** is a 0.35 s CSS colour transition, not the View Transitions API.
     In testing the API could freeze mid-swap in a background tab; the CSS route can
@@ -186,17 +186,17 @@ page and the SVG fallback, not the lazy three.js chunk (which loads after `load`
 13. **Client JS**: about 3 KB per page inline; the home page adds a 2 KB hero loader.
 14. **Hero = featured projects only** (6 of 10). With all 10 the exploded stack gets too
     tall to read. Balloons keep their BOM item numbers. Toggle with `featured` in the JSON.
-15. **Camera at 28°** instead of true isometric 35.26°: at isometric the Damaru's top
-    head hid its waist completely. Damaru waist widened to 0.5 × head radius.
+15. **Camera at 28Â°** instead of true isometric 35.26Â°: at isometric the Damaru's top
+    head hid its waist completely. Damaru waist widened to 0.5 Ã— head radius.
 16. **Data from PROJECTS.md + resume** (2026-12-13): nothing invented. "Planned"
-    subdomains are stored as `TODO: planned https://…` and are not shown as links
+    subdomains are stored as `TODO: planned https://â€¦` and are not shown as links
     until they're live. WhyQ is in the data with `"hidden": true`.
-17. **Engineering highlights** render as an "Inspection report" (QC-01…) table on each
+17. **Engineering highlights** render as an "Inspection report" (QC-01â€¦) table on each
     detail sheet, as PROJECTS.md asks. Notes show "Overview" from `description` unless
     `problem` / `built` are given.
 18. **Hardware**: MOTION-X, Translead internship, hydraulic cylinder and CanSat
     (the last two from the resume). Part numbers TM-H02, HC-H03 and CS-H04 are mine.
-    The robotic-arm repair and Robo Rush results went into About → Notes, not cards.
+    The robotic-arm repair and Robo Rush results went into About â†’ Notes, not cards.
 19. **Translead is shown as "Now" (Since May 2026)**: Vismay confirmed on 2026-12-14 that the internship is ongoing.
 20. **Phone number from the resume is deliberately not on the site.** Email and
     LinkedIn are.
@@ -210,7 +210,7 @@ page and the SVG fallback, not the lazy three.js chunk (which loads after `load`
 25. **Cloudflare Pages** (not Vercel), per the brief; static output, no adapter needed.
 26. **OG images without satori/sharp**: hand-drawn SVG + opentype.js + resvg-wasm, because
     native image libraries are blocked on this PC and the images should match the site exactly.
-    Unknown values print as "—" (e.g. Damaru's status), never a guess.
+    Unknown values print as "â€”" (e.g. Damaru's status), never a guess.
 27. **No Content-Security-Policy yet**: the inline mode script and JSON-LD would need hashes;
     worth adding later with Cloudflare's header once the site is stable.
 
@@ -281,31 +281,30 @@ PauseResume's screenshots carry a caption: the student mode they show is not dep
 Photos and resume added (2026-12-14): portrait (`public/me.webp`), MOTION-X (prototype, SOLIDWORKS
 model, concept render), hydraulic cylinder (Fusion 360 assembly) and CanSat (touchdown, team
 photo, descent). Hardware cards now show View B/C thumbnails and a caption. `public/resume.pdf`
-is exported from Vismay’s .docx with the phone number removed (kept off the site on purpose).
+is exported from Vismayâ€™s .docx with the phone number removed (kept off the site on purpose).
 To update it: open the .docx in Word, delete the number, Save As PDF over `public/resume.pdf`.
 Photos are re-encoded through System.Drawing, which also strips EXIF/GPS.
 
-Workshops and certificates (2026-12-15): new home section **C–C Workshops** (`src/data/workshops.json`,
+Workshops and certificates (2026-12-15): new home section **Câ€“C Workshops** (`src/data/workshops.json`,
 `src/components/home/Workshops.astro`), so About is now Detail D and Contact Detail E. New last sheet
 **/certificates** (sheet 14 of 14, `src/data/certificates.json`, `src/pages/certificates.astro`): one
 table per group (awards, training, workshops conducted). Empty columns are hidden; a certificate gets a
 thumbnail once `image` names a file in `public/certificates/`. Linked from nav, About, the Workshops
-intro, Ctrl K and the sitemap. Images: `incoming/certificates/<id>.png` → `public/certificates/<id>.webp`
+intro, Ctrl K and the sitemap. Images: `incoming/certificates/<id>.png` â†’ `public/certificates/<id>.webp`
 (same for `workshops/`) via `node scripts/optimize-images.mjs`.
 
 Remaining TODOs:
 
-- **Files**: Translead images (only if the NDA allows)
-- **Certificates**: 13 scans added 2026-12-15 (register numbers and signatures painted out, rotated upright). AAKRUTI added later the same day; SFIC issues no certificate (noted on the row). The “Fellow of MARVEL” (InnSelf) certificate is Level 3: confirmed by Vismay.
-- **Workshops**: ABCD and CERN filled from LinkedIn (2026-12-15) with photo collages. Still open:
-  Fusion 360 summary + photos, attendee counts, slides links
+- **Certificates**: 13 scans added 2026-12-15 (register numbers and signatures painted out, rotated upright). AAKRUTI added later the same day; SFIC issues no certificate (noted on the row). The â€œFellow of MARVELâ€ (InnSelf) certificate is Level 3: confirmed by Vismay.
+- **Workshops**: ABCD and CERN filled from LinkedIn (2026-12-15) with photo collages. Fusion 360 summary added. Still open:
+  Fusion 360 photos, attendee counts, slides links
 - **Better screenshots (optional)**: Busgo (only a login screen), Damaru (a generated brief),
   innselfpro (current UI), Swell (a third screen)
 - **jokercad**: live URL (the old Vercel deploy returns 404)
 - **Hexagon**: Play Store URL once it is published
-- **MOTION-X**: GitHub / CAD link (shown as "Uploading soon" for now)
-- **Translead**: which CAD software; anything publicly shareable (default: keep as is)
+- **MOTION-X**: Google Drive folder (pitch deck, videos, renders) linked 2026-12-15
+- **Translead**: 2 product photos added 2026-12-15 (shared with permission); CAD software still unknown
 - **Hydraulic cylinder**: Fusion 360 was read off the screenshot: confirm
 - Confirm part shapes are as you want (from PROJECTS.md) and which 6 are featured.
 - Media goes in `public/projects/<slug>/` (e.g. `poster.webp`, `demo.mp4`), then set
-  `media.poster` / `media.video`. Keep demo videos short (≤10 s), muted, ~720p, < 2 MB.
+  `media.poster` / `media.video`. Keep demo videos short (â‰¤10 s), muted, ~720p, < 2 MB.

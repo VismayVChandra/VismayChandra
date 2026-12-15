@@ -11,7 +11,7 @@
     },
     "links": {
       "live": "",
-      "github": "Uploading soon",
+      "github": "https://drive.google.com/drive/folders/1uMj2MiOFREew_w-yEviHEIuwezgOx5Fh?usp=sharing",
       "writeup": ""
     },
     "slug": "motion-x",
@@ -50,8 +50,12 @@
   },
   {
     "media": {
-      "poster": "",
-      "video": ""
+      "poster": "/hardware/translead-medtech/1.webp",
+      "video": "",
+      "gallery": [
+        "/hardware/translead-medtech/2.webp"
+      ],
+      "caption": "Two views of the product with its mechanism exposed. Shared with Translead’s permission."
     },
     "links": {
       "live": "",

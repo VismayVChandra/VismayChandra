@@ -102,7 +102,9 @@ import { assetUrl, hardware } from '../../lib/data';
                   <dd>
                     {/^https?:\/\//.test(h.links.github) ? (
                       <a href={h.links.github} rel="noopener">
-                        GitHub
+                        {h.links.github.includes('drive.google.com')
+                          ? 'Pitch deck, videos & renders (Google Drive)'
+                          : 'GitHub'}
                       </a>
                     ) : (
                       <Val value={h.links.github} />
