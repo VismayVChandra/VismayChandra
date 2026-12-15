@@ -322,6 +322,10 @@ a:hover {
   font-weight: 600;
 }
 
+.reg-table td[data-label="Date"] {
+  white-space: nowrap;
+}
+
 /* Phones: each row becomes a small card, cells labelled from data-label */
 @media (max-width: 640px) {
   .reg-table thead {

@@ -12,10 +12,19 @@
     "id": "mechronins",
     "group": "award",
     "title": "1st place, Mechronins",
-    "issuer": "IEEE Impetus 26.0",
-    "date": "",
+    "issuer": "IMPETUS 26.0, IEEE UVCE",
+    "date": "Mar 2026",
     "for": "Hydraulic cylinder",
-    "image": ""
+    "image": "/certificates/mechronins.webp"
+  },
+  {
+    "id": "impetus-mock-placements",
+    "group": "award",
+    "title": "1st place, Mock Placements (Mechanical domain)",
+    "issuer": "IMPETUS 26.0, IEEE UVCE",
+    "date": "Mar 2026",
+    "for": "",
+    "image": "/certificates/impetus-mock-placements.webp"
   },
   {
     "id": "cansat",
@@ -24,16 +33,34 @@
     "issuer": "IN-SPACe CanSat Competition",
     "date": "",
     "for": "CAN-7USAT",
-    "image": ""
+    "image": "/certificates/cansat.webp"
   },
   {
     "id": "robo-rush-climbx",
     "group": "award",
-    "title": "1st place, CLIMBX",
-    "issuer": "Robo Rush AI, SRMIST Chennai",
-    "date": "",
+    "title": "1st place, ClimbX (Slope Challenge)",
+    "issuer": "RoboRush AI 2026, SRMIST Chennai",
+    "date": "Sep 2026",
     "for": "",
-    "image": ""
+    "image": "/certificates/robo-rush-climbx.webp"
+  },
+  {
+    "id": "robo-rush-obstacle",
+    "group": "award",
+    "title": "3rd place, Obstacle Odyssey",
+    "issuer": "RoboRush AI 2026, SRMIST Chennai",
+    "date": "Sep 2026",
+    "for": "",
+    "image": "/certificates/robo-rush-obstacle.webp"
+  },
+  {
+    "id": "fkcci-inno-manthan",
+    "group": "award",
+    "title": "Grand finale, business plan presentation",
+    "issuer": "FKCCI Inno Manthan 2026",
+    "date": "2026",
+    "for": "InnSelf",
+    "image": "/certificates/fkcci-inno-manthan.webp"
   },
   {
     "id": "sfic-2026",
@@ -57,28 +84,66 @@
   {
     "id": "marvel-level-1",
     "group": "training",
-    "title": "Level 1",
+    "title": "Level 1: Design and Prototyping",
     "issuer": "MARVEL R&D Lab, UVCE",
     "date": "",
     "for": "",
-    "image": ""
+    "image": "/certificates/marvel-level-1.webp"
   },
   {
     "id": "marvel-level-2",
     "group": "training",
-    "title": "Level 2",
+    "title": "Level 2: Design and Prototyping",
     "issuer": "MARVEL R&D Lab, UVCE",
     "date": "",
     "for": "",
-    "image": ""
+    "image": "/certificates/marvel-level-2.webp"
   },
   {
     "id": "marvel-level-3",
     "group": "training",
-    "title": "Level 3",
+    "title": "Level 3: Fellow of MARVEL UVCE",
     "issuer": "MARVEL R&D Lab, UVCE",
-    "date": "",
+    "date": "Oct 2026",
+    "for": "InnSelf",
+    "image": "/certificates/marvel-level-3.webp",
+    "note": "Completed the InnSelf project and awarded the title Fellow of MARVEL UVCE."
+  },
+  {
+    "id": "campus-champ-internship",
+    "group": "training",
+    "title": "Summer Internship I (60 hours)",
+    "issuer": "Campus Champ with UVCE",
+    "date": "Jul–Aug 2025",
     "for": "",
-    "image": ""
+    "image": "/certificates/campus-champ-internship.webp"
+  },
+  {
+    "id": "fusion-360-workshop",
+    "group": "workshop",
+    "title": "Fusion 360 workshop",
+    "issuer": "MARVEL R&D Lab, UVCE",
+    "date": "Aug 2025",
+    "for": "",
+    "image": "/certificates/fusion-360-workshop.webp",
+    "note": "Certificate of organisation."
+  },
+  {
+    "id": "marvel-open-day-2025",
+    "group": "event",
+    "title": "Organised the Industrial Robotic Arm exhibit",
+    "issuer": "MARVEL Open Day 2025, MARVEL R&D Lab",
+    "date": "Oct 2025",
+    "for": "Robotic arm",
+    "image": "/certificates/marvel-open-day-2025.webp"
+  },
+  {
+    "id": "marvel-open-day-2026",
+    "group": "event",
+    "title": "Presented InnSelf",
+    "issuer": "MARVEL Open Day 2026, MARVEL R&D Lab",
+    "date": "2026",
+    "for": "InnSelf",
+    "image": "/certificates/marvel-open-day-2026.webp"
   }
 ]

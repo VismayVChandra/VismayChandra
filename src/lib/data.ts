@@ -88,7 +88,7 @@ export interface Workshop {
   slides: string;
 }
 
-export type CertificateGroup = 'award' | 'training' | 'workshop';
+export type CertificateGroup = 'award' | 'training' | 'workshop' | 'event';
 
 export interface Certificate {
   id: string;
@@ -141,6 +141,7 @@ export const CERT_GROUPS: { key: CertificateGroup; title: string }[] = [
   { key: 'award', title: 'Awards' },
   { key: 'training', title: 'Training' },
   { key: 'workshop', title: 'Workshops conducted' },
+  { key: 'event', title: 'Exhibits & presentations' },
 ];
 
 /** BOM item number (1-based, in order). */

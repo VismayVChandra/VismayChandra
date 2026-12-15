@@ -296,7 +296,7 @@ intro, Ctrl K and the sitemap. Images: `incoming/certificates/<id>.png` → `pub
 Remaining TODOs:
 
 - **Files**: Translead images (only if the NDA allows)
-- **Certificates**: scans of each (wins, MARVEL Levels 1–3, workshop certificates); review for IDs/QR codes before publishing
+- **Certificates**: 13 scans added 2026-12-15 (register numbers and signatures painted out, rotated upright). Still without a scan: AAKRUTI Top 10, SFIC Top 5. Confirm the “Fellow of MARVEL” certificate is Level 3
 - **Workshops**: SOLIDWORKS and particle-accelerator details (organiser, date, duration, attendees, summary); photos
 - **Better screenshots (optional)**: Busgo (only a login screen), Damaru (a generated brief),
   innselfpro (current UI), Swell (a third screen)
