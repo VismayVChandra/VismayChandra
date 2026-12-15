@@ -297,7 +297,8 @@ Remaining TODOs:
 
 - **Files**: Translead images (only if the NDA allows)
 - **Certificates**: 13 scans added 2026-12-15 (register numbers and signatures painted out, rotated upright). AAKRUTI added later the same day; SFIC issues no certificate (noted on the row). The “Fellow of MARVEL” (InnSelf) certificate is Level 3: confirmed by Vismay.
-- **Workshops**: SOLIDWORKS and particle-accelerator details (organiser, date, duration, attendees, summary); photos
+- **Workshops**: ABCD and CERN filled from LinkedIn (2026-12-15) with photo collages. Still open:
+  Fusion 360 summary + photos, attendee counts, slides links
 - **Better screenshots (optional)**: Busgo (only a login screen), Damaru (a generated brief),
   innselfpro (current UI), Swell (a third screen)
 - **jokercad**: live URL (the old Vercel deploy returns 404)
