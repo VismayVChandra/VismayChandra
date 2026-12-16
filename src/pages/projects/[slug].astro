@@ -42,6 +42,8 @@ if (p.problem?.trim()) notes.push({ title: 'Problem', text: p.problem });
 if (p.built?.trim()) notes.push({ title: 'What I built', text: p.built });
 if (notes.length === 0) notes.push({ title: 'Overview', text: p.description });
 else if (p.description?.trim()) notes.push({ title: 'Summary', text: p.description });
+// Said plainly on every software sheet: these were built with AI coding tools.
+notes.push({ title: 'How it was built', text: site.softwareNote });
 const highlights = (p.highlights ?? []).filter((h) => h.trim() !== '');
 const itemNo = projects.indexOf(p) + 1;
 // Screenshots: the cover is View A, extra shots are View B, C… (missing files are skipped)
@@ -53,7 +55,7 @@ const phoneShots = portrait ? [p.media.poster, ...extraShots].filter((g): g is s
 const tagline = p.tagline.trim().replace(/[.!]$/, '');
 const metaDescription = isTodo(p.tagline)
   ? `${p.name}, a project by ${site.name}.`
-  : `${p.name}: ${tagline}. A software project by ${site.name}, mechanical engineer and developer.`;
+  : `${p.name}: ${tagline}. An AI-assisted software side project by ${site.name}, mechanical and product design engineer.`;
 ---
 
 <SheetLayout

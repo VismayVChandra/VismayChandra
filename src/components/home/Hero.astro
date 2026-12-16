@@ -36,9 +36,17 @@ const heroData = heroProjects.map((p) => ({
         <span class="label">Now</span>
         {site.recentRole.title} · {site.recentRole.org} · {site.recentRole.dates}
       </li>
+      <li>
+        <span class="label">Award</span>
+        {site.proof}
+      </li>
+      <li class="open">
+        <span class="label">Open to</span>
+        {site.availability.replace(/^Open to (\w)/, (_, c: string) => c.toUpperCase())}
+      </li>
     </ul>
     <div class="cta">
-      <a class="btn btn--primary" href="#projects">Parts list ↓</a>
+      <a class="btn btn--primary" href="#hardware">Design work ↓</a>
       <a class="btn" href="#contact">Contact</a>
     </div>
   </div>
@@ -64,8 +72,8 @@ const heroData = heroProjects.map((p) => ({
     </div>
     <DimensionLine label={`${heroProjects.length} OF ${projects.length} PARTS · EXPLODED VIEW`} class="viewport-dim" />
     <figcaption class="visually-hidden">
-      Exploded assembly of the {heroProjects.length} featured parts, one per project. The parts list below
-      describes each one.
+      Exploded assembly of the {heroProjects.length} featured software side projects, one part per project. The
+      software list further down describes each one.
     </figcaption>
   </figure>
 </section>
@@ -177,9 +185,13 @@ const heroData = heroProjects.map((p) => ({
     font-size: 0.9375rem;
   }
 
+  .facts .open {
+    color: var(--accent);
+  }
+
   .facts .label {
     display: inline-block;
-    min-width: 6ch;
+    min-width: 8ch;
     margin-right: var(--space-2);
   }
 

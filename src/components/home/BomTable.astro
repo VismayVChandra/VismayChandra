@@ -5,18 +5,21 @@
  * The whole row opens the project's detail sheet (stretched link on the name);
  * the external LINK cell sits above it and stays independently clickable.
  * On phones each row reflows into a card (explicit ARIA roles keep table semantics).
+ * The stack is left to each detail sheet: these are AI-assisted side projects, and
+ * a wall of framework names on the home page would oversell them.
  */
 import Balloon from '../drawing/Balloon.astro';
 import SectionLabel from '../drawing/SectionLabel.astro';
 import StatusStamp from '../StatusStamp.astro';
 import Val from '../Val.astro';
-import { isTodo, primaryLink, projectHref, projects, sheetOf } from '../../lib/data';
+import { primaryLink, projectHref, projects, sheetOf } from '../../lib/data';
 ---
 
 <section id="projects" class="bom-section" aria-labelledby="projects-title">
-  <SectionLabel letter="A" title="Projects" id="projects-title" note={`${projects.length} parts · software`} />
+  <SectionLabel letter="C" title="Software side projects" id="projects-title" note={`${projects.length} parts · AI-assisted`} />
   <p class="intro">
-    Bill of materials: everything I have built in software. The featured parts make up the assembly above.
+    Apps I have built with AI coding tools: I came up with each product and directed the build, and the
+    code was written with AI assistance. The featured parts make up the assembly at the top.
   </p>
 
   <div class="bom-wrap drawing-frame">
@@ -28,7 +31,6 @@ import { isTodo, primaryLink, projectHref, projects, sheetOf } from '../../lib/d
           <th role="columnheader" scope="col" class="c-part">Part no.</th>
           <th role="columnheader" scope="col" class="c-name">Name</th>
           <th role="columnheader" scope="col" class="c-desc">Description</th>
-          <th role="columnheader" scope="col" class="c-stack">Stack</th>
           <th role="columnheader" scope="col" class="c-status">Status</th>
           <th role="columnheader" scope="col" class="c-link">Link</th>
         </tr>
@@ -37,7 +39,6 @@ import { isTodo, primaryLink, projectHref, projects, sheetOf } from '../../lib/d
         {
           projects.map((p, i) => {
             const link = primaryLink(p);
-            const stack = p.stack.filter((s) => s.trim() !== '');
             return (
               <tr role="row" data-slug={p.slug} data-part={p.part}>
                 <td role="cell" class="c-item">
@@ -54,19 +55,6 @@ import { isTodo, primaryLink, projectHref, projects, sheetOf } from '../../lib/d
                 </th>
                 <td role="cell" class="c-desc" data-label="Description">
                   <Val value={p.tagline} />
-                </td>
-                <td role="cell" class="c-stack" data-label="Stack">
-                  {stack.length === 0 || stack.every(isTodo) ? (
-                    <Val value={stack[0] ?? ''} />
-                  ) : (
-                    <ul class="chips" role="list">
-                      {stack.map((s) => (
-                        <li>
-                          <Val value={s} />
-                        </li>
-                      ))}
-                    </ul>
-                  )}
                 </td>
                 <td role="cell" class="c-status" data-label="Status">
                   <StatusStamp status={p.status} />
@@ -289,7 +277,6 @@ import { isTodo, primaryLink, projectHref, projects, sheetOf } from '../../lib/d
       grid-template-areas:
         "item name part"
         "desc desc desc"
-        "stack stack stack"
         "status status status"
         "link link link";
       align-items: center;

@@ -2,8 +2,17 @@
   "name": "Vismay V Chandra",
   "shortName": "Vismay Chandra",
   "initials": "VVC",
-  "role": "Mechanical Engineer & Developer",
-  "tagline": "I design physical products and ship software. Same discipline, different material.",
+  "role": "Mechanical & Product Design Engineer",
+  "tagline": "I design physical products, from CAD model to working prototype.",
+  "proof": "Top 10 of 2,443 · SOLIDWORKS AAKRUTI 2026",
+  "softwareNote": "Built with AI coding tools: I came up with the product and directed the build, and the code itself was written with AI assistance.",
+  "skills": [
+    { "group": "CAD", "items": ["SOLIDWORKS", "Fusion 360", "Assemblies", "Engineering drawing", "GD&T"] },
+    { "group": "Design", "items": ["Product design", "Design calculations", "Design validation", "Material selection"] },
+    { "group": "Prototyping", "items": ["3D printing (FDM)", "Bambu Studio", "Iterative prototyping"] },
+    { "group": "Electronics", "items": ["ESP32", "Motor + ESC control"] },
+    { "group": "Software", "items": ["AI-assisted app building (web and Android)"] }
+  ],
   "location": "Bengaluru, India",
   "education": {
     "institution": "University Visvesvaraya College of Engineering (UVCE), Bengaluru",
@@ -12,7 +21,7 @@
     "year": "3rd year",
     "graduation": "2028"
   },
-  "bio": "Mechanical engineering student at UVCE, Bengaluru, who designs hardware and ships software. Product design intern at Translead MedTech (IISc-incubated). Builds and publishes apps, from a study companion to a technician marketplace live on Google Play.",
+  "bio": "Mechanical engineering student at UVCE, Bengaluru, focused on product design: CAD, prototyping and design validation. Product design intern at Translead MedTech (IISc-incubated). On the side, builds apps with AI coding tools, including a technician marketplace live on Google Play.",
   "spec": [
     {
       "key": "MATERIAL",
@@ -20,7 +29,7 @@
     },
     {
       "key": "FINISH",
-      "value": "Full-stack developer"
+      "value": "Product designer"
     },
     {
       "key": "TOLERANCE",

@@ -293,6 +293,15 @@ thumbnail once `image` names a file in `public/certificates/`. Linked from nav, 
 intro, Ctrl K and the sitemap. Images: `incoming/certificates/<id>.png` â†’ `public/certificates/<id>.webp`
 (same for `workshops/`) via `node scripts/optimize-images.mjs`.
 
+Repositioned 2026-12-16 (Vismay's call): the site targets mechanical / product design roles. Role is
+"Mechanical & Product Design Engineer"; home order is A Design work (hardware), B Workshops & talks,
+C Software side projects, D About, E Contact. The software projects were vibe-coded, and the site says
+so: the section intro and a "How it was built" note on every project sheet (`site.softwareNote`).
+The stack column is off the home table (still on each sheet). Hero shows an Award line
+(`site.proof`) and availability; About has a Skills block (`site.skills`). Still open: the hero 3D
+assembly is built from the featured software projects; moving it to the hardware needs hardware
+detail sheets first (each part links to a sheet).
+
 Remaining TODOs:
 
 - **Certificates**: 13 scans added 2026-12-15 (register numbers and signatures painted out, rotated upright). AAKRUTI added later the same day; SFIC issues no certificate (noted on the row). The â€œFellow of MARVELâ€ (InnSelf) certificate is Level 3: confirmed by Vismay.

@@ -49,6 +49,20 @@ const notes = [
 
       <p class="bio"><Val value={site.bio} /></p>
 
+      <div class="skills">
+        <h3 class="label">Skills</h3>
+        <dl>
+          {
+            site.skills.map((s) => (
+              <div>
+                <dt>{s.group}</dt>
+                <dd>{s.items.join(' · ')}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
       <div class="notes">
         <h3 class="label">Notes:</h3>
         <ol>
@@ -144,6 +158,40 @@ const notes = [
   .bio {
     max-width: 62ch;
     font-size: var(--fs-md);
+  }
+
+  .skills dl {
+    display: grid;
+    margin-top: var(--space-2);
+    border-top: var(--stroke-thin) solid var(--line-faint);
+  }
+
+  .skills dl > div {
+    display: grid;
+    grid-template-columns: 12ch 1fr;
+    gap: var(--space-3);
+    padding: var(--space-2) 0;
+    border-bottom: var(--stroke-thin) solid var(--line-faint);
+  }
+
+  .skills dt {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    padding-top: 0.15em;
+  }
+
+  .skills dd {
+    margin: 0;
+  }
+
+  @media (max-width: 420px) {
+    .skills dl > div {
+      grid-template-columns: 1fr;
+      gap: var(--space-1);
+    }
   }
 
   .notes ol {
