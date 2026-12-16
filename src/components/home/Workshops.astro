@@ -76,7 +76,10 @@ const albums = workshops
           <li>
             <figure>
               <div
-                class:list={['collage', { 'collage--single': a.photos.length === 1 }]}
+                class:list={[
+                  'collage',
+                  { 'collage--single': a.photos.length === 1, 'collage--pair': a.photos.length === 2 },
+                ]}
                 style={`--rows:${Math.max(a.photos.length - 1, 1)}`}
               >
                 {a.photos.map((src, k) => (
@@ -149,6 +152,18 @@ const albums = workshops
 
   .collage--single {
     grid-template-columns: 1fr;
+  }
+
+  /* Two photos: stacked, each a 4:3 frame (the shape most phone photos have),
+     so a wide group shot is not cropped into a narrow column. */
+  .collage--pair {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+    aspect-ratio: 2 / 3;
+  }
+
+  .collage.collage--pair > a:first-child {
+    grid-row: auto;
   }
 
   .collage > a {

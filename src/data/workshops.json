@@ -8,7 +8,7 @@
     "duration": "1 hour",
     "attendees": "",
     "summary": "A beginner's introduction to designing in Fusion 360: the basics of modelling a part, then putting simple parts together into an assembly.",
-    "photos": [],
+    "photos": ["/workshops/fusion-2.webp", "/workshops/fusion-1.webp"],
     "slides": ""
   },
   {
