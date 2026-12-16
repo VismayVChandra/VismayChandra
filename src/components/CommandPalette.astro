@@ -6,7 +6,7 @@
  * where it was. Options are rendered at build time from the JSON data, so the
  * palette never fetches anything.
  */
-import { assetUrl, CERT_SHEET, hardware, hasUrl, isTodo, projectHref, projects, sheetOf, site, TOTAL_SHEETS } from '../lib/data';
+import { assetUrl, CERT_SHEET, hardware, hardwareHref, hardwareSheetOf, hasUrl, isTodo, projectHref, projects, sheetOf, site, TOTAL_SHEETS } from '../lib/data';
 
 interface Cmd {
   kicker: string;
@@ -35,23 +35,23 @@ const groups: { label: string; items: Cmd[] }[] = [
     ],
   },
   {
-    label: 'Project sheets',
+    label: 'Design sheets',
+    items: hardware.map((h) => ({
+      kicker: `Sheet ${hardwareSheetOf(h)} of ${TOTAL_SHEETS} · ${h.partNo}`,
+      title: h.name,
+      hint: h.tagline,
+      href: hardwareHref(h),
+      keywords: clean([h.slug, ...h.type, ...h.tools, 'hardware mechanical']),
+    })),
+  },
+  {
+    label: 'Software sheets',
     items: projects.map((p) => ({
       kicker: `Sheet ${sheetOf(p)} of ${TOTAL_SHEETS} · ${p.partNo}`,
       title: p.name,
       hint: p.tagline,
       href: projectHref(p),
       keywords: clean([p.slug, ...p.type, ...p.stack, p.part]),
-    })),
-  },
-  {
-    label: 'Hardware',
-    items: hardware.map((h) => ({
-      kicker: h.partNo,
-      title: h.name,
-      hint: h.tagline,
-      href: `/#hw-${h.slug}`,
-      keywords: clean([h.slug, ...h.type, ...h.tools]),
     })),
   },
 ];

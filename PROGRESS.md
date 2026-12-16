@@ -302,6 +302,12 @@ The stack column is off the home table (still on each sheet). Hero shows an Awar
 assembly is built from the featured software projects; moving it to the hardware needs hardware
 detail sheets first (each part links to a sheet).
 
+Hardware detail sheets (2026-12-16): `/hardware/<slug>`, sheets 2–5 (software is now 6–17, the
+certificate register 18 of 18). Project and hardware sheets share `src/components/DetailSheet.astro`.
+Optional `calcs`, `iterations` and `drawings` arrays in hardware.json each add a section to the
+sheet (drawings are files under `public/`, e.g. PDFs). None are filled yet: waiting on Vismay's
+calculations, drawing sheets and iteration photos for MOTION-X and the hydraulic cylinder.
+
 Remaining TODOs:
 
 - **Certificates**: 13 scans added 2026-12-15 (register numbers and signatures painted out, rotated upright). AAKRUTI added later the same day; SFIC issues no certificate (noted on the row). The â€œFellow of MARVELâ€ (InnSelf) certificate is Level 3: confirmed by Vismay.

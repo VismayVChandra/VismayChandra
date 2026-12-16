@@ -69,6 +69,10 @@ export interface HardwareItem {
   links: { live?: string; github?: string; writeup?: string };
   part: PartKind;
   media: Media;
+  /** Optional engineering detail for the hardware sheet; each section shows only when filled. */
+  calcs?: { quantity: string; value: string; note?: string }[];
+  drawings?: { title: string; file: string }[];
+  iterations?: { title: string; text: string; image?: string }[];
   order: number;
 }
 
@@ -175,10 +179,11 @@ export function assetUrl(url: string | undefined | null): string | undefined {
 }
 
 /* ---------- Sheet numbering ----------
- * Sheet 1 is the assembly (home page); project k (in order) is sheet k + 1;
- * the certificate register is the last sheet.
+ * Sheet 1 is the assembly (home page). Design work comes first, so hardware
+ * item k is sheet k + 1, then the software projects follow, and the
+ * certificate register is the last sheet.
  */
-export const CERT_SHEET = projects.length + 2;
+export const CERT_SHEET = hardware.length + projects.length + 2;
 export const TOTAL_SHEETS = CERT_SHEET;
 
 export interface SheetRef {
@@ -187,22 +192,42 @@ export interface SheetRef {
   label: string;
 }
 
-const ASSEMBLY_SHEET: SheetRef = { sheet: 1, href: '/#projects', label: 'Assembly' };
+const ASSEMBLY_SHEET: SheetRef = { sheet: 1, href: '/', label: 'Assembly' };
+
+export function hardwareSheetOf(h: HardwareItem): number {
+  return hardware.indexOf(h) + 2;
+}
+
+export function hardwareHref(h: HardwareItem): string {
+  return `/hardware/${h.slug}`;
+}
 
 export function sheetOf(p: Project): number {
-  return projects.indexOf(p) + 2;
+  return hardware.length + projects.indexOf(p) + 2;
 }
 
 export function projectHref(p: Project): string {
   return `/projects/${p.slug}`;
 }
 
+/** Every detail sheet in order: hardware, then software. */
+const detailSheets: SheetRef[] = [
+  ...hardware.map((h) => ({ sheet: hardwareSheetOf(h), href: hardwareHref(h), label: h.name })),
+  ...projects.map((p) => ({ sheet: sheetOf(p), href: projectHref(p), label: p.name })),
+];
+
+function around(href: string): { prev: SheetRef; next: SheetRef } {
+  const i = detailSheets.findIndex((s) => s.href === href);
+  return { prev: detailSheets[i - 1] ?? ASSEMBLY_SHEET, next: detailSheets[i + 1] ?? ASSEMBLY_SHEET };
+}
+
 /** Previous / next sheets, wrapping through the assembly sheet at either end. */
 export function neighbours(p: Project): { prev: SheetRef; next: SheetRef } {
-  const i = projects.indexOf(p);
-  const ref = (q: Project | undefined): SheetRef =>
-    q ? { sheet: sheetOf(q), href: projectHref(q), label: q.name } : ASSEMBLY_SHEET;
-  return { prev: ref(projects[i - 1]), next: ref(projects[i + 1]) };
+  return around(projectHref(p));
+}
+
+export function hardwareNeighbours(h: HardwareItem): { prev: SheetRef; next: SheetRef } {
+  return around(hardwareHref(h));
 }
 
 /** Every outbound link a project has, in display order. */

@@ -1,0 +1,785 @@
+---
+/**
+ * One detail drawing sheet: DETAIL <partNo> · SCALE 2:1.
+ * Shared by the software project sheets (/projects/…) and the hardware
+ * sheets (/hardware/…). Every optional section shows only when it has data.
+ */
+import Media from './Media.astro';
+import Balloon from './drawing/Balloon.astro';
+import DimensionLine from './drawing/DimensionLine.astro';
+import StatusStamp from './StatusStamp.astro';
+import Val from './Val.astro';
+import { assetUrl, TOTAL_SHEETS, type Media as MediaData, type SheetRef } from '../lib/data';
+
+interface Link {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  partNo: string;
+  name: string;
+  tagline: string;
+  status: string;
+  sheet: number;
+  back: Link;
+  media: MediaData;
+  /** "screenshot" for apps, "photo" for hardware: used in alt text. */
+  viewNoun?: string;
+  notes: { title: string; text: string }[];
+  qc?: { title: string; rows: string[] };
+  calcs?: { quantity: string; value: string; note?: string }[];
+  iterations?: { title: string; text: string; image?: string }[];
+  drawings?: { title: string; file: string }[];
+  spec: { label: string; value: string | string[] }[];
+  links: Link[];
+  linksEmpty?: string;
+  launch?: Link & { verb?: string };
+  launchOff?: string;
+  prev: SheetRef;
+  next: SheetRef;
+}
+
+const {
+  partNo,
+  name,
+  tagline,
+  status,
+  sheet,
+  back,
+  media,
+  viewNoun = 'screenshot',
+  notes,
+  qc,
+  spec,
+  links,
+  linksEmpty,
+  launch,
+  launchOff,
+  prev,
+  next,
+} = Astro.props;
+
+const qcRows = (qc?.rows ?? []).filter((h) => h.trim() !== '');
+const calcs = (Astro.props.calcs ?? []).filter((c) => c.quantity.trim() !== '');
+const iterations = (Astro.props.iterations ?? []).filter((it) => it.title.trim() !== '');
+const drawings = (Astro.props.drawings ?? []).filter((d) => assetUrl(d.file));
+
+// Balloon numbers run on through every section on the sheet.
+let n = notes.length;
+const qcNo = qcRows.length > 0 ? ++n : 0;
+const calcNo = calcs.length > 0 ? ++n : 0;
+const iterNo = iterations.length > 0 ? ++n : 0;
+const drawNo = drawings.length > 0 ? ++n : 0;
+
+// Views: the cover is View A, extra shots are View B, C… (missing files are skipped)
+const VIEWS = 'ABCDEFGH';
+const extraShots = (media.gallery ?? []).filter((g) => assetUrl(g));
+const portrait = !!media.portrait && !media.video;
+const phoneShots = portrait ? [media.poster, ...extraShots].filter((g): g is string => !!assetUrl(g)) : [];
+---
+
+<article class="detail" aria-labelledby="detail-title">
+  <header class="detail-head">
+    <a class="back label" href={back.href}>
+      <span aria-hidden="true">←</span> {back.label}
+    </a>
+    <div class="title-row">
+      <svg class="detail-marker" width="52" height="52" viewBox="0 0 52 52" aria-hidden="true" focusable="false">
+        <circle cx="26" cy="26" r="24.5" />
+        <text x="26" y="26" text-anchor="middle" dominant-baseline="central">{partNo.split('-')[0]}</text>
+      </svg>
+      <div>
+        <p class="label detail-ref">
+          Detail {partNo} · Scale 2:1 · Sheet {sheet} of {TOTAL_SHEETS}
+        </p>
+        <h1 id="detail-title">{name}</h1>
+      </div>
+      <StatusStamp status={status} />
+    </div>
+    <p class="tagline"><Val value={tagline} /></p>
+  </header>
+
+  <figure class="preview">
+    <DimensionLine label={`VIEW ${partNo} · PREVIEW`} />
+    {
+      phoneShots.length > 0 ? (
+        <div class="preview-frame drawing-frame phone-row">
+          {phoneShots.map((src, i) => (
+            <div class="phone-view">
+              <span class="corner corner--tl label" aria-hidden="true">
+                View {VIEWS[i]}
+              </span>
+              <Media
+                poster={src}
+                alt={`${name} ${viewNoun} ${i + 1} of ${phoneShots.length}`}
+                ratio="9 / 19"
+                fit="contain"
+                tint={false}
+                eager={i === 0}
+              />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <>
+          <div class="preview-frame drawing-frame">
+            <span class="corner corner--tl label" aria-hidden="true">View A</span>
+            <Media
+              poster={media.poster}
+              video={media.video}
+              alt={`Preview of ${name}`}
+              ratio="16 / 10"
+              emptyLabel="Preview: TODO"
+              tint={false}
+              fit={media.portrait ? 'contain' : 'cover'}
+              eager
+              class="preview-media"
+            />
+          </div>
+          {extraShots.length > 0 && (
+            <ul class="gallery" role="list">
+              {extraShots.map((src, i) => (
+                <li class="drawing-frame gallery-view">
+                  <span class="corner corner--tl label" aria-hidden="true">
+                    View {VIEWS[i + 1]}
+                  </span>
+                  <a href={src} target="_blank" rel="noopener" class="gallery-link">
+                    <Media poster={src} alt={`${name} ${viewNoun} ${i + 2}`} ratio="16 / 10" tint={false} />
+                    <span class="visually-hidden"> (open full size in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      )
+    }
+    {media.caption && <figcaption class="preview-caption label">{media.caption}</figcaption>}
+  </figure>
+
+  <div class="body-grid">
+    <div class="notes">
+      {
+        notes.map((note, i) => (
+          <section aria-labelledby={`note-${i}`}>
+            <h2 id={`note-${i}`} class="note-head">
+              <Balloon n={i + 1} size={26} />
+              <span>{note.title}</span>
+            </h2>
+            <p>
+              <Val value={note.text} />
+            </p>
+          </section>
+        ))
+      }
+
+      {
+        qcRows.length > 0 && (
+          <section aria-labelledby="qc-title" class="qc">
+            <h2 id="qc-title" class="note-head">
+              <Balloon n={qcNo} size={26} />
+              <span>{qc?.title ?? 'Inspection report'}</span>
+            </h2>
+            <table class="qc-table">
+              <caption class="visually-hidden">Highlights for {name}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">No.</th>
+                  <th scope="col">Characteristic</th>
+                  <th scope="col">Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                {qcRows.map((h, i) => (
+                  <tr>
+                    <td class="qc-no">QC-{String(i + 1).padStart(2, '0')}</td>
+                    <td>
+                      <Val value={h} />
+                    </td>
+                    <td class="qc-ok">
+                      <span aria-hidden="true">✓ </span>OK
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+        )
+      }
+
+      {
+        calcs.length > 0 && (
+          <section aria-labelledby="calc-title">
+            <h2 id="calc-title" class="note-head">
+              <Balloon n={calcNo} size={26} />
+              <span>Design calculations</span>
+            </h2>
+            <table class="qc-table">
+              <caption class="visually-hidden">Design calculations for {name}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Quantity</th>
+                  <th scope="col">Value</th>
+                  <th scope="col">Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                {calcs.map((c) => (
+                  <tr>
+                    <td>{c.quantity}</td>
+                    <td class="calc-val">{c.value}</td>
+                    <td>{c.note ?? ''}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+        )
+      }
+
+      {
+        iterations.length > 0 && (
+          <section aria-labelledby="iter-title">
+            <h2 id="iter-title" class="note-head">
+              <Balloon n={iterNo} size={26} />
+              <span>Design iterations</span>
+            </h2>
+            <ol class="iters">
+              {iterations.map((it, i) => (
+                <li>
+                  <p class="label">
+                    Rev {String.fromCharCode(65 + i)} · {it.title}
+                  </p>
+                  {assetUrl(it.image) && <Media poster={it.image} alt={`${name}, revision ${String.fromCharCode(65 + i)}`} ratio="16 / 10" tint={false} />}
+                  <p>{it.text}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )
+      }
+
+      {
+        drawings.length > 0 && (
+          <section aria-labelledby="draw-title">
+            <h2 id="draw-title" class="note-head">
+              <Balloon n={drawNo} size={26} />
+              <span>Drawings</span>
+            </h2>
+            <ul class="drawing-list" role="list">
+              {drawings.map((d) => (
+                <li>
+                  <a href={assetUrl(d.file)} target="_blank" rel="noopener">
+                    {d.title} <span aria-hidden="true">↗</span>
+                    <span class="visually-hidden"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </div>
+
+    <aside class="side" aria-label="Specification and links">
+      <table class="spec">
+        <caption class="label">Specification</caption>
+        <tbody>
+          {
+            spec.map((row) =>
+              Array.isArray(row.value) ? (
+                row.value.length === 0 ? (
+                  <tr>
+                    <th scope="row">{row.label}</th>
+                    <td>
+                      <Val value="TODO" />
+                    </td>
+                  </tr>
+                ) : (
+                  row.value.map((v, i) => (
+                    <tr>
+                      <th scope="row">{i === 0 ? row.label : <span class="visually-hidden">{row.label}</span>}</th>
+                      <td>
+                        <span class="idx" aria-hidden="true">
+                          {String(i + 1).padStart(2, '0')}
+                        </span>
+                        <Val value={v} />
+                      </td>
+                    </tr>
+                  ))
+                )
+              ) : (
+                <tr>
+                  <th scope="row">{row.label}</th>
+                  <td>
+                    <Val value={row.value} />
+                  </td>
+                </tr>
+              ),
+            )
+          }
+        </tbody>
+      </table>
+
+      {
+        (links.length > 0 || linksEmpty) && (
+          <div class="links">
+            <h2 class="label">Links</h2>
+            {links.length > 0 ? (
+              <ul role="list">
+                {links.map((l) => (
+                  <li>
+                    <a href={l.href} target="_blank" rel="noopener noreferrer">
+                      {l.label} <span aria-hidden="true">↗</span>
+                      <span class="visually-hidden"> (opens in a new tab)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="todo">{linksEmpty}</p>
+            )}
+          </div>
+        )
+      }
+
+      {
+        launch ? (
+          <a class="launch btn btn--primary" href={launch.href} target="_blank" rel="noopener noreferrer">
+            {launch.verb ?? 'Launch'} <span aria-hidden="true">↗</span>
+            <span class="visually-hidden">
+              {name} ({launch.label}, opens in a new tab)
+            </span>
+          </a>
+        ) : (
+          launchOff && (
+            <p class="launch launch--off" aria-disabled="true">
+              {launchOff}
+            </p>
+          )
+        )
+      }
+    </aside>
+  </div>
+
+  <nav class="sheet-pager" aria-label="Other sheets">
+    <a class="pager pager--prev" href={prev.href} rel="prev">
+      <span class="label">
+        <span aria-hidden="true">←</span> See sheet {prev.sheet}
+      </span>
+      <span class="pager-name">{prev.label}</span>
+    </a>
+    <a class="pager pager--next" href={next.href} rel="next">
+      <span class="label">
+        See sheet {next.sheet} <span aria-hidden="true">→</span>
+      </span>
+      <span class="pager-name">{next.label}</span>
+    </a>
+  </nav>
+</article>
+
+<style>
+  .detail {
+    display: grid;
+    gap: var(--space-12);
+  }
+
+  .back {
+    display: inline-flex;
+    gap: 0.6ch;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: var(--space-4);
+    color: var(--ink-muted);
+    text-decoration: none;
+  }
+
+  .back:hover {
+    color: var(--accent);
+  }
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .title-row > div {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .detail-marker {
+    flex: none;
+    color: var(--ink);
+  }
+
+  .detail-marker circle {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.25;
+    stroke-dasharray: 6 3;
+  }
+
+  .detail-marker text {
+    fill: currentColor;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  h1 {
+    font-size: var(--fs-xl);
+    line-height: 1.05;
+  }
+
+  .tagline {
+    max-width: 60ch;
+    margin-top: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--fs-md);
+    color: var(--accent);
+  }
+
+  .preview {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .preview-frame {
+    padding: var(--space-8) var(--space-4) var(--space-4);
+  }
+
+  .preview-frame :global(.preview-media) {
+    max-height: 70vh;
+    width: 100%;
+  }
+
+  /* Extra screenshots: View B, View C… */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gallery-view {
+    padding: var(--space-8) var(--space-2) var(--space-2);
+    transition: border-color 0.2s var(--ease);
+  }
+
+  .gallery-view:hover,
+  .gallery-view:focus-within {
+    border-color: var(--accent);
+  }
+
+  .gallery-link {
+    display: block;
+  }
+
+  /* Phone apps: every screen side by side, uncropped */
+  .phone-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 260px));
+    justify-content: center;
+    gap: var(--space-6);
+    padding-top: var(--space-4);
+  }
+
+  .phone-view {
+    position: relative;
+    padding-top: var(--space-6);
+  }
+
+  .phone-view .corner {
+    top: 0;
+    left: 0;
+  }
+
+  .preview-caption {
+    color: var(--ink-muted);
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+
+  .corner {
+    position: absolute;
+    top: var(--space-2);
+    left: var(--space-4);
+    font-size: var(--fs-xs);
+  }
+
+  .body-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  .notes {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .note-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--fs-md);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .notes p {
+    max-width: 62ch;
+    font-size: var(--fs-md);
+    color: var(--ink-muted);
+  }
+
+  .qc-table {
+    width: 100%;
+    border: var(--stroke-med) solid var(--line);
+    background: var(--bg-raised);
+    box-shadow: var(--shadow);
+    font-size: 0.9375rem;
+  }
+
+  .qc-table th,
+  .qc-table td {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: var(--stroke-thin) solid var(--line-faint);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .qc-table td + td,
+  .qc-table th + th {
+    border-left: var(--stroke-thin) solid var(--line-faint);
+  }
+
+  .qc-table thead th {
+    border-bottom: var(--stroke-med) solid var(--line);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .qc-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .qc-no,
+  .qc-ok {
+    width: 1%;
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+  }
+
+  .qc-no {
+    color: var(--ink-muted);
+  }
+
+  .qc-ok {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .side {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .spec {
+    width: 100%;
+    border: var(--stroke-med) solid var(--line);
+    background: var(--bg-raised);
+    box-shadow: var(--shadow);
+  }
+
+  .spec caption {
+    padding-bottom: var(--space-2);
+    text-align: left;
+  }
+
+  .spec th,
+  .spec td {
+    padding: var(--space-2) var(--space-4);
+    border-bottom: var(--stroke-thin) solid var(--line-faint);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .spec tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  .spec th {
+    width: 38%;
+    border-right: var(--stroke-thin) solid var(--line-faint);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .spec td {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+
+  .idx {
+    margin-right: 1ch;
+    color: var(--ink-muted);
+    font-size: var(--fs-xs);
+  }
+
+  .links ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-6);
+    margin-top: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .links a {
+    display: inline-block;
+    padding-block: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+
+  .links .todo {
+    margin-top: var(--space-2);
+  }
+
+  .launch {
+    justify-content: center;
+    min-height: 64px;
+    font-size: var(--fs-md);
+    letter-spacing: 0.12em;
+  }
+
+  .launch--off {
+    display: grid;
+    place-items: center;
+    border: var(--stroke-thin) dashed var(--line);
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .sheet-pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+    padding-top: var(--space-6);
+    border-top: var(--stroke-thin) solid var(--line-faint);
+  }
+
+  .pager {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-4);
+    border: var(--stroke-thin) solid var(--line);
+    background: var(--bg-raised);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 0.15s var(--ease);
+  }
+
+  .pager:hover {
+    border-color: var(--accent);
+  }
+
+  .pager:hover .pager-name {
+    color: var(--accent);
+  }
+
+  .pager--next {
+    text-align: right;
+  }
+
+  .pager-name {
+    font-family: var(--font-mono);
+    font-size: var(--fs-md);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 860px) {
+    .body-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .detail-marker {
+      display: none;
+    }
+
+    .title-row {
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .preview-frame {
+      padding: var(--space-6) var(--space-2) var(--space-2);
+    }
+
+    .sheet-pager {
+      grid-template-columns: 1fr;
+    }
+
+    .pager--next {
+      text-align: left;
+    }
+  }
+
+  .calc-val {
+    font-family: var(--font-mono);
+    white-space: nowrap;
+  }
+
+  .iters {
+    display: grid;
+    gap: var(--space-6);
+    padding: 0;
+    list-style: none;
+  }
+
+  .iters li {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .drawing-list {
+    display: grid;
+    gap: var(--space-1);
+    padding: 0;
+    list-style: none;
+  }
+
+  .drawing-list a {
+    display: inline-block;
+    padding-block: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+</style>

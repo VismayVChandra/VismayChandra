@@ -1,0 +1,74 @@
+---
+/**
+ * Hardware / design sheet: one per entry in hardware.json.
+ * Optional calcs, iterations and drawings in the JSON each add a section.
+ */
+import SheetLayout from '../../layouts/SheetLayout.astro';
+import DetailSheet from '../../components/DetailSheet.astro';
+import { hardware, hardwareNeighbours, hardwareSheetOf, hasUrl, site, type HardwareItem } from '../../lib/data';
+
+export function getStaticPaths() {
+  return hardware.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+interface Props {
+  item: HardwareItem;
+}
+
+const { item: h } = Astro.props;
+const sheet = hardwareSheetOf(h);
+const { prev, next } = hardwareNeighbours(h);
+
+const links: { href: string; label: string }[] = [];
+if (hasUrl(h.links.github) && /^https?:\/\//.test(h.links.github)) {
+  links.push({
+    href: h.links.github,
+    label: h.links.github.includes('drive.google.com') ? 'Pitch deck, videos & renders (Google Drive)' : 'Files',
+  });
+}
+if (hasUrl(h.links.writeup)) links.push({ href: h.links.writeup, label: 'Write-up' });
+if (hasUrl(h.links.live)) links.push({ href: h.links.live, label: 'Live' });
+
+const spec: { label: string; value: string | string[] }[] = [
+  { label: 'Part no.', value: h.partNo },
+  { label: 'Type', value: h.type.join(' · ') },
+  { label: 'Status', value: h.status },
+  { label: 'Role', value: h.role },
+];
+if (h.team?.length) spec.push({ label: 'Team', value: h.team });
+if (h.mentor) spec.push({ label: 'Mentor', value: h.mentor });
+spec.push({ label: 'Tools', value: h.tools });
+
+const tagline = h.tagline.trim().replace(/[.!]$/, '');
+---
+
+<SheetLayout
+  title={`${h.name} (${h.partNo}): ${site.name}`}
+  description={`${h.name}: ${tagline}. Design work by ${site.name}, mechanical and product design engineer.`}
+  sheetTitle={h.name}
+  sheet={sheet}
+  scale="2:1"
+  imageAlt={`${site.name}: ${h.name}`}
+  ogType="article"
+>
+  <DetailSheet
+    partNo={h.partNo}
+    name={h.name}
+    tagline={h.tagline}
+    status={h.status}
+    sheet={sheet}
+    back={{ href: '/#hardware', label: 'Sheet 1 · Design work' }}
+    media={h.media}
+    viewNoun="photo"
+    notes={[{ title: 'Overview', text: h.description }]}
+    qc={{ title: 'Results', rows: h.highlights ?? [] }}
+    calcs={h.calcs}
+    iterations={h.iterations}
+    drawings={h.drawings}
+    spec={spec}
+    links={links}
+    launch={links[0] ? { ...links[0], verb: 'Open files' } : undefined}
+    prev={prev}
+    next={next}
+  />
+</SheetLayout>
